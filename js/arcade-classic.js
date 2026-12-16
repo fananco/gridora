@@ -16,14 +16,7 @@
     ["mortal-kombat", "\u0645\u0648\u0631\u062A\u0627\u0644 \u0643\u0648\u0645\u0628\u0627\u062A", "\uD83E\uDD4A"]
   ];
 
-  function gameUrl(id) { return "https://" + id + ".sharena-afnan.workers.dev/"; }
-
-  function openGame(id) {
-    var u = gameUrl(id);
-    var w = null;
-    try { w = window.open(u, "_blank"); } catch (e) {}
-    if (!w) { try { location.href = u; } catch (e2) {} }
-  }
+  function gameUrl(id) { return "./games/" + id + ".html"; }
 
   function buildSection() {
     var box = document.createElement("div");
@@ -37,19 +30,20 @@
     grid.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px";
     for (var i = 0; i < GAMES.length; i++) {
       (function (g) {
-        var b = document.createElement("button");
-        b.type = "button";
+        var b = document.createElement("a");
+        b.href = gameUrl(g[0]);
+        b.target = "_blank";
+        b.rel = "noopener";
         b.setAttribute("data-game", g[0]);
-        b.style.cssText = "display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;border:1px solid #3a4150;background:#161c26;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.3;cursor:pointer;text-align:right;min-height:46px";
+        b.style.cssText = "display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;border:1px solid #3a4150;background:#161c26;color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1.3;cursor:pointer;text-align:right;text-decoration:none;box-sizing:border-box;min-height:46px";
         b.innerHTML = '<span style="font-size:19px;line-height:1">' + g[2] + '</span><span style="flex:1;min-width:0">' + g[1] + '</span>';
-        b.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); openGame(g[0]); });
         grid.appendChild(b);
       })(GAMES[i]);
     }
     box.appendChild(grid);
     var note = document.createElement("div");
     note.style.cssText = "font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px";
-    note.textContent = "\u0627\u0644\u0623\u0644\u0639\u0627\u0628 \u0628\u062A\u0641\u062A\u062D \u0641\u064A \u062A\u0627\u0628 \u062C\u062F\u064A\u062F. \u0627\u0631\u062C\u0639\u064A \u0645\u0646 \u0632\u0631\u0627\u0631 \u00AB\uD83C\uDFD9\uFE0F \u0627\u0631\u062C\u0639\u064A \u0644\u0644\u0639\u0628\u0629\u00BB \u062C\u0648\u0647 \u0627\u0644\u0644\u0639\u0628\u0629 \u0648\u062A\u0631\u062C\u0639\u064A \u0647\u0646\u0627 \u0639\u0644\u0649 \u0637\u0648\u0644.";
+    note.textContent = "كل لعبة بتفتح في صفحة لوحدها. زر «العودة للمحل» بيرجعك لمحل الألعاب في جريدورا.";
     box.appendChild(note);
     return box;
   }
