@@ -1,0 +1,45 @@
+/* Gridora design tokens — v1 (2026-12-12)
+   3 brand primaries + 7 neutrals. Contrast checked against WCAG 2.1. */
+:root{
+  /* brand primaries */
+  --gr-teal:#7FD6C4;      /* primary action / brand */
+  --gr-teal-600:#5FC7B2;
+  --gr-teal-700:#3FA893;
+  --gr-on-teal:#06110E;   /* 11.3:1 on teal */
+  --gr-amber:#FFD166;     /* rewards, coins, offers */
+  --gr-amber-600:#F0B93F;
+  --gr-on-amber:#1A1206;  /* 12.9:1 on amber */
+  --gr-violet:#B388FF;    /* coupons, special */
+  --gr-violet-600:#9A6BFF;
+  --gr-on-violet:#12061F; /* 7.4:1 on violet */
+  /* neutrals */
+  --gr-bg:#0A0D13;
+  --gr-surface:#141A24;
+  --gr-surface-2:#1B2331;
+  --gr-line:#2A3442;
+  --gr-line-strong:#6B7A90; /* 3.1:1 on surface: interactive borders */
+  --gr-text:#F3F7FB;      /* 16.2:1 on surface */
+  --gr-text-2:#A9B6C7;    /* 8.5:1 */
+  --gr-text-3:#8B98AA;    /* 6.0:1 */
+  /* semantic */
+  --gr-danger:#FF7A7A;    /* 6.9:1 */
+  --gr-success:#5FE3A1;
+  /* spacing — multiples of 4 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px;
+  --sp-6:24px; --sp-7:32px; --sp-8:40px; --sp-9:48px; --sp-10:64px;
+  /* radius */
+  --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
+  /* type */
+  --font-head:"Baloo Bhaijaan 2","Cairo",system-ui,sans-serif;
+  --font-text:"Cairo","Noto Sans Arabic",system-ui,sans-serif;
+  --fs-cap:11px; --fs-sm:12px; --fs-base:14px; --fs-md:15px;
+  --fs-lg:17px; --fs-xl:20px; --fs-2xl:24px; --fs-3xl:32px;
+  --lh-tight:1.25; --lh-body:1.7;
+  /* elevation + focus */
+  --sh-1:0 2px 10px rgba(0,0,0,.35);
+  --sh-2:0 12px 32px rgba(0,0,0,.5);
+  --ring:0 0 0 3px rgba(127,214,196,.38);
+  /* control sizing */
+  --tap:44px;
+  --btn-h:44px;
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html dir="rtl" lang="ar-EG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دمياط الجديدة 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/map3d-shell.css">
+<link rel="stylesheet" href="css/map3d-style.css">
+<link rel="stylesheet" href="css/map3d-direct-entry.css">
+<style>
+body,button,input,select,textarea,.damietta-world,.damietta-world *{font-family:'Noto Sans Arabic','Noto Naskh Arabic','Cairo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif !important}
+#compassDist{font-variant-numeric:normal}
+html,body{margin:0!important;padding:0!important;height:100%!important;background:#0b0e14!important;overflow:hidden!important}
+.damietta-world{width:100vw!important;height:100dvh!important;min-height:0!important;max-width:none!important;border-radius:0!important;margin:0!important}
+.damietta-world #scene{width:100%!important;height:100%!important}
+.damietta-world #driveButtons.gr-pedals-only{justify-content:flex-end}
+.damietta-world #driveButtons.gr-pedals-only #arrows{display:none!important}
+#back-to-gridora{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:2147483600;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 18px;height:46px;border-radius:23px;border:2px solid #7fd6c4;background:rgba(9,22,20,0.94);color:#dcfff6;font-family:"Cairo",system-ui,sans-serif;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 12px 26px -14px #000;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body class="direct-entry">
+<button type="button" id="back-to-gridora">رجوع لجريدورا</button>
+<main class="damietta-world" aria-label="دمياط الجديدة 3D"></main>
+<button type="button" id="map-help" aria-label="تعليمات الجولة" aria-controls="map-help-sheet" aria-haspopup="dialog" hidden>؟</button>
+<dialog id="map-help-sheet" aria-labelledby="map-help-title">
+  <div class="map-help-head"><h1 id="map-help-title">تعليمات الجولة</h1><form method="dialog"><button type="submit" autofocus>إغلاق</button></form></div>
+  <div class="map-help-copy"><p class="file-p">افتحي «الخريطة» واضغطي على نقطة، وبعدها اختاري «من هنا». اختاري نقطة تانية واضغطي «إلى هنا». المسار والمسافة هيظهروا على الخريطة. لما تضغطي «ابدئي الرحلة»، الشخصية تبدأ من أقرب نقطة متاحة على الطريق. لو اخترتي الوجهة بس، الرحلة تبدأ من موقع الشخصية.</p>
+<p class="file-p">من «الإعدادات» اختاري وسيلة الحركة أو افتحي «التحكم» بين العصا وأزرار الاتجاه مع البنزين والفرامل. اسحبي يمين المشهد للنظر. على الكمبيوتر استخدمي الأسهم أو <bdi>WASD</bdi> واسحبي المشهد بالماوس. عشان تركبي، قرّبي من شارع واضغطي «عربية» أو «موتوسيكل»، وبعدين استخدمي نفس التحكم للتسارع واللف.</p>
+<p class="file-p">من الخريطة افتحي «الأماكن» وابحثي بالاسم. أماكن جريدورا الظاهرة هي اللي لقينا لها علامة موثّقة من مصدر مفتوح. وفيه طبقة منفصلة لمطاعم وكافيهات مسجّلة في <bdi>OpenStreetMap</bdi>، مش قائمة بكل مطاعم المدينة.</p>
+<p class="file-p">وإنتِ ماشية، اسم الشارع بيظهر في شريط الجولة لما الخريطة يكون فيها اسم. اللافتات بتوضح أسماء المعالم القريبة، وتقدري تختاري أنواعها من «الإعدادات».</p>
+<p class="file-p">الشخصية بتبان من ورا وإنتِ ماشية أو راكبة الموتوسيكل. ممكن تبدّلي لمنظور أول وإنتِ ماشية. الموسيقى والأصوات ليهم كتم عام؛ المرشد الصوتي ليه زرار منفصل. لو المتصفح ما عندوش صوت عربي، اتجاهات المرشد هتفضل مكتوبة.</p>
+<p class="file-p">البيانات: <a class="file-link" href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">OpenStreetMap</a> و<a class="file-link" href="https://github.com/microsoft/GlobalMLBuildingFootprints" rel="noopener noreferrer" target="_blank">Microsoft Building Footprints</a>، بترخيص <bdi>ODbL</bdi>. بعض علامات الفروع من <a class="file-link" href="https://docs.overturemaps.org/attribution/" rel="noopener noreferrer" target="_blank">Overture Maps / Meta</a>، بترخيص <bdi>CDLA-Permissive-2.0</bdi>.</p><p id="storage-note" hidden>لو الحفظ مش متاح في المتصفح، الاختيارات هتفضل للجولة دي بس.</p></div>
+</dialog>
+<p id="launch-error" role="alert" hidden>اللعبة ما قدرتش تفتح. جرّبي تحديث الصفحة، أو افتحيها في متصفح بيدعم WebGL 2.</p>
+<script src="js/map3d-surface.js"></script>
+<script src="js/map3d-launch.js"></script>
+<script>
+(function(){
+  var ss = window.speechSynthesis;
+  if (ss) {
+    var warm = function () { try { ss.getVoices(); } catch (e) {} };
+    warm();
+    try { ss.addEventListener('voiceschanged', warm); } catch (e) {}
+    var tries = 0;
+    var iv = setInterval(function () { warm(); if ((ss.getVoices() || []).length || ++tries > 20) clearInterval(iv); }, 300);
+  }
+  function watchVoiceStatus() {
+    var el = document.getElementById('voiceStatus');
+    if (!el) { setTimeout(watchVoiceStatus, 500); return; }
+    var clear = function () {
+      if (!el.textContent.trim()) return;
+      clearTimeout(el.__hide);
+      el.__hide = setTimeout(function () { el.textContent = ''; }, 6000);
+    };
+    clear();
+    try { new MutationObserver(clear).observe(el, { childList: true, characterData: true, subtree: true }); } catch (e) {}
+  }
+  watchVoiceStatus();
+})();
+</script>
+<script>
+var _bv=document.getElementById("back-to-gridora");
+function _bplace(){
+  var vv=window.visualViewport;
+  var visH=vv?vv.height:innerHeight, visTop=vv?vv.offsetTop:0;
+  var h=_bv.offsetHeight||46, bottom=16;
+  var rows=[document.getElementById('driveButtons'),document.querySelector('#hud .pill'),document.getElementById('landmarkCue')];
+  for(var i=0;i<rows.length;i++){
+    var el=rows[i]; if(!el||!el.getClientRects().length)continue;
+    var r=el.getBoundingClientRect(); if(!r.height)continue;
+    var clear=visTop+visH-r.top+18; if(clear>bottom)bottom=clear;
+  }
+  var top=visTop+visH-bottom-h;
+  if(top<8)top=8;
+  _bv.style.top=top+'px'; _bv.style.bottom='auto';
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',_bplace);visualViewport.addEventListener('scroll',_bplace);}
+addEventListener('resize',_bplace);
+function _bsync(){
+  var db=document.getElementById('driveButtons');
+  var run=document.getElementById('btnRun');
+  if(!db||!run)return;
+  var gas=db.querySelector('[data-drive=gas]');
+  var inCar=!!gas && gas.textContent.trim()==='\u0628\u0646\u0632\u064A\u0646';
+  var stickMode=false;
+  try{ stickMode=(globalThis.__DAM_AUDIO_PREFS__&&globalThis.__DAM_AUDIO_PREFS__['dam-controls']||localStorage.getItem('dam-controls')||'joy')==='joy'; }catch(e){}
+  if(inCar && stickMode){
+    db.classList.add('gr-pedals-only');
+    if(db.classList.contains('hidden')){ db.dataset.grForced='1'; db.classList.remove('hidden'); }
+  } else if(!inCar && db.dataset.grForced==='1'){
+    delete db.dataset.grForced; db.classList.add('hidden'); db.classList.remove('gr-pedals-only');
+  } else if(!stickMode){
+    db.classList.remove('gr-pedals-only');
+  }
+  var driving=!!db.getClientRects().length && !db.classList.contains('hidden');
+  run.style.display=driving?'none':'';
+}
+setInterval(function(){_bsync();_bplace();},600);
+_bsync();
+_bplace();
+document.getElementById("back-to-gridora").addEventListener("click",function(){
+  try{
+    if(window.parent&&window.parent!==window){window.parent.postMessage("gr-close-3d","*");return}
+  }catch(e){}
+  var sameOrigin=false;
+  try{sameOrigin=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(sameOrigin&&history.length>1){history.back();return}
+  location.assign("index.html");
+});
+</script>
+<script>
+(function(){
+  function kick(){ try{ dispatchEvent(new Event('resize')); }catch(e){} }
+  [60,250,600,1200,2500,4000].forEach(function(t){ setTimeout(kick,t); });
+  if(window.visualViewport){ visualViewport.addEventListener('resize',kick); visualViewport.addEventListener('scroll',kick); }
+  addEventListener('orientationchange',function(){ setTimeout(kick,350); });
+})();
+</script>
+</body></html>

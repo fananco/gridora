@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f19"><title>GRIDORA</title><style>html{background:#10252e}body{margin:0}</style><script src="js/venue-loader.js"></script></head><body><script src="data/venues.js"></script><script>(function(){var off=(location.protocol==="file:"||location.hostname==="localhost"||location.hostname==="127.0.0.1");if(!off)return;function note(){if(document.getElementById("gr-offline-note"))return;var d=document.createElement("div");d.id="gr-offline-note";d.dir="rtl";d.textContent="الفيديو ده بيتشغّل من الإنترنت — مش متاح في النسخة الأوفلاين";d.style.cssText="position:fixed;inset-inline:16px;bottom:16px;z-index:2147483000;background:rgba(9,22,20,.95);border:1px solid #7fd6c4;color:#dcfff6;font:700 13px/1.6 Cairo,system-ui,sans-serif;padding:10px 14px;border-radius:12px;text-align:center";document.body.appendChild(d);setTimeout(function(){d.remove()},6000);}document.addEventListener("error",function(e){var t=e.target;if(t&&(t.tagName==="VIDEO"||t.tagName==="SOURCE"||t.tagName==="IFRAME"))note();},true);})();</script><script>
+(function(){
+  const places={"cinema": "\u0627\u0644\u0633\u064a\u0646\u0645\u0627", "lantern": "\u0627\u0644\u0645\u0633\u0631\u062d", "boxing": "\u0627\u0644\u0628\u0648\u0643\u0633\u064a\u0646\u062c", "library": "\u0627\u0644\u0645\u0643\u062a\u0628\u0629", "academy": "\u0627\u0644\u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0629", "tennis": "\u0627\u0644\u0645\u0644\u0639\u0628"};
+  const place=new URL(location.href).searchParams.get('place');
+  let avatar=''; try{avatar=sessionStorage.getItem('gr-venue-avatar')||'';}catch(_){}
+  const loader=GridoraLoading.start(document,Object.hasOwn(places,place)?places[place]:'',avatar);
+  const back=()=>{try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}}catch(_){} if(!window.closed)location.replace('index.html');};
+  const load=async()=>{
+    if(!Object.hasOwn(places,place)){loader.fail(()=>location.replace('index.html'),back);return;}
+    GridoraLoading.start(document,places[place],avatar);
+    const ac=new AbortController(); const deadline=setTimeout(()=>ac.abort(),18000);
+    try{
+      const markup=(window.__GR_VENUE_DATA||{})[place];
+      if(!markup)throw Error('missing venue data');
+      if(!markup.includes('__grVenue.ready()'))throw Error('Invalid venue document');
+      document.open(); document.write(markup); document.close();
+    } catch(e){console.warn('Gridora venue failed to load:', e.message);loader.fail(load,back);}
+    finally{clearTimeout(deadline);}
+  };
+  GridoraLoading.paint(load);
+})();
+</script></body></html>
