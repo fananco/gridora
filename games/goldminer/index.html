@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05060f">
+<title>GOLD MINER</title>
+<style>:root {
+    --arc-accent: #ffe14d;
+    --arc-accent-2: #f5c400;
+    --arc-line: rgba(255, 255, 255, 0.1);
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #05060f;
+    overscroll-behavior: none;
+}
+
+body {
+    font-family: 'SF Arabic', 'Geeza Pro', 'Noto Kufi Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    color: #eaf0ff;
+}
+
+.arc-root {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100dvh;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+    max-width: 620px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.arc-hud {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: linear-gradient(180deg, #101736, #0b1026);
+    border: 1px solid rgba(90, 130, 255, 0.35);
+    border-radius: 16px;
+    padding: 6px 8px;
+    box-shadow: inset 0 0 20px rgba(60, 110, 255, 0.18);
+    flex: 0 0 auto;
+}
+
+.arc-stats {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 2px 6px;
+    min-width: 0;
+}
+
+.arc-k {
+    font-size: 9px;
+    color: #8fa4d8;
+    letter-spacing: 0.4px;
+}
+
+.arc-v {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.arc-coin .arc-v {
+    color: var(--arc-accent);
+}
+
+.arc-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.arc-tools {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--arc-line);
+    background: rgba(255, 255, 255, 0.05);
+    color: #dbe4ff;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.arc-tool b {
+    font-size: 11px;
+    color: var(--arc-accent);
+}
+
+.arc-tool:disabled {
+    opacity: 0.4;
+}
+
+.arc-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--arc-line);
+    background: rgba(255, 255, 255, 0.05);
+    color: #dbe4ff;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: inherit;
+}
+
+.arc-icon:active,
+.arc-tool:active {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.arc-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #05060f;
+    border: 1px solid rgba(90, 130, 255, 0.28);
+    box-shadow: 0 0 30px rgba(50, 90, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+}
+
+.arc-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.arc-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    background: radial-gradient(circle at 50% 40%, rgba(8, 12, 32, 0.88), rgba(3, 4, 10, 0.96));
+    overflow: auto;
+}
+
+.arc-overlay[hidden] {
+    display: none;
+}
+
+.arc-panel {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.arc-title {
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(255, 225, 77, 0.55);
+}
+
+.arc-title-sm {
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.arc-sub {
+    margin: 0;
+    font-size: 12px;
+    color: #9fb0dd;
+}
+
+.arc-wallet {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-wallet > div {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--arc-line);
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.arc-wallet b {
+    font-size: 15px;
+    color: #fff;
+}
+
+.arc-wallet span {
+    font-size: 10px;
+    color: #8fa4d8;
+}
+
+.arc-how {
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #b9c6e9;
+    margin: 0;
+    unicode-bidi: plaintext;
+}
+
+.arc-btn {
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.arc-btn:active {
+    transform: translateY(1px);
+}
+
+.arc-btn-main {
+    background: linear-gradient(180deg, var(--arc-accent), var(--arc-accent-2));
+    color: #1a1400;
+    box-shadow: 0 6px 20px rgba(255, 225, 77, 0.28);
+}
+
+.arc-btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #dbe4ff;
+    border-color: var(--arc-line);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.arc-btn-gold {
+    background: linear-gradient(180deg, #ffd166, #f0a500);
+    color: #231600;
+}
+
+.arc-chip {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 12, 30, 0.85);
+    border: 1px solid rgba(255, 209, 102, 0.55);
+    color: #ffe6a8;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+.arc-chip[hidden] {
+    display: none;
+}
+
+.arc-overlay-shop .arc-panel {
+    max-width: 380px;
+}
+
+.arc-shop-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.arc-balance {
+    font-size: 12px;
+    color: var(--arc-accent);
+    font-weight: 700;
+}
+
+.arc-items {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.arc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--arc-line);
+    border-radius: 12px;
+    padding: 6px 8px;
+    text-align: right;
+}
+
+.arc-item b {
+    font-size: 12px;
+    display: block;
+    color: #fff;
+}
+
+.arc-item span {
+    font-size: 10px;
+    color: #93a4cf;
+    display: block;
+}
+
+.arc-buy {
+    min-width: 58px;
+    border-radius: 10px;
+    padding: 7px 9px;
+    background: rgba(255, 225, 77, 0.14);
+    color: #ffe98a;
+    border: 1px solid rgba(255, 225, 77, 0.4);
+    font-weight: 700;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.arc-buy:disabled {
+    opacity: 0.38;
+}
+
+.arc-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.arc-pad {
+    display: grid;
+    direction: ltr;
+    grid-template-columns: repeat(3, 56px);
+    grid-template-rows: repeat(2, 46px);
+    gap: 6px;
+    justify-content: center;
+    flex: 0 0 auto;
+    touch-action: none;
+}
+
+.arc-dir {
+    border-radius: 14px;
+    border: 1px solid rgba(120, 160, 255, 0.3);
+    background: rgba(20, 30, 70, 0.75);
+    color: #cfe0ff;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    font-family: inherit;
+}
+
+.arc-dir:active {
+    background: rgba(90, 130, 255, 0.45);
+}
+
+.arc-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.arc-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.arc-down {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.arc-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.arc-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #5f6f9c;
+    padding: 0 4px;
+    flex: 0 0 auto;
+}
+
+@media (orientation: landscape) and (max-height: 720px) {
+    .arc-root {
+        display: grid;
+        grid-template-columns: minmax(170px, 280px) auto;
+        grid-template-rows: auto auto;
+        align-items: start;
+        justify-content: center;
+        column-gap: 10px;
+        max-width: 940px;
+    }
+
+    .arc-hud {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .arc-stats {
+        flex-direction: column;
+    }
+
+    .arc-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .arc-stage {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: min(70vw, 420px);
+        height: calc(100dvh - 20px);
+    }
+
+    .arc-pad,
+    .arc-foot {
+        display: none;
+    }
+}
+
+/* --- shared fixes: hidden d-pad, shop affordance, help lines --- */
+.arc-pad[hidden] {
+    display: none;
+}
+
+.arc-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: start;
+}
+
+.arc-lines .arc-how {
+    font-size: 11.5px;
+    line-height: 1.55;
+}
+
+.arc-lines .arc-how b {
+    color: #eaf0ff;
+    font-weight: 700;
+}
+
+.arc-btn-shop {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1.5px solid var(--arc-accent);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.06);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px;
+}
+
+.arc-item .arc-need {
+    color: #ffb86b;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.arc-overlay-shop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+.arc-x {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    border: 1px solid var(--arc-line);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cfe0ff;
+    font-size: 13px;
+    line-height: 1;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.arc-root { justify-content: center; }
+.arc-stage { flex: 1 1 auto; width: 100%; margin: 0 auto; }
+@media (orientation: landscape) and (max-height: 720px) {
+    .arc-stage { width: min(58vw, calc((100dvh - 20px) * 0.563)); height: calc(100dvh - 20px); }
+}
+
+/* --- start screen: never clip when the panel is taller than the viewport --- */
+.arc-overlay {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: auto;
+}
+
+.arc-panel {
+    margin: auto;
+}
+
+@media (orientation: landscape) and (max-height: 720px) {
+    .arc-overlay {
+        padding: 6px;
+    }
+
+    .arc-panel {
+        gap: 5px;
+        max-width: 300px;
+    }
+
+    .arc-title {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .arc-title-sm {
+        font-size: 15px;
+    }
+
+    .arc-lines {
+        gap: 2px;
+    }
+
+    .arc-lines .arc-how {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .arc-btn-main,
+    .arc-btn-gold,
+    .arc-btn-ghost,
+    .arc-btn-shop {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        font-size: 14px;
+    }
+}
+@media (orientation: landscape) and (max-height: 470px) {
+    .arc-overlay {
+        padding: 4px;
+    }
+
+    .arc-panel {
+        gap: 4px;
+        max-width: 290px;
+    }
+
+    .arc-title {
+        font-size: 18px;
+        letter-spacing: 0.5px;
+    }
+
+    .arc-sub {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .arc-wallet {
+        gap: 5px;
+    }
+
+    .arc-wallet b {
+        font-size: 15px;
+    }
+
+    .arc-wallet span {
+        font-size: 9px;
+    }
+
+    .arc-lines {
+        gap: 1px;
+    }
+
+    .arc-lines .arc-how {
+        font-size: 9.5px;
+        line-height: 1.32;
+    }
+
+    .arc-btn-main,
+    .arc-btn-gold,
+    .arc-btn-ghost,
+    .arc-btn-shop {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>(()=>{var u=Math.PI*2,R=360,G=640,it=class{constructor(){this.ctx=null,this.muted=!1}unlock(){if(!this.ctx){let h=window.AudioContext||window.webkitAudioContext;if(!h)return;try{this.ctx=new h}catch{this.ctx=null;return}}this.ctx.state==="suspended"&&this.ctx.resume()}setMuted(h){this.muted=h}tone(h,o,w,M,j,A){if(this.muted)return;let y=this.ctx;if(!y)return;let x=y.currentTime+(A||0),k=y.createOscillator(),W=y.createGain();k.type=w||"square",k.frequency.setValueAtTime(h,x),j&&k.frequency.exponentialRampToValueAtTime(Math.max(30,j),x+o),W.gain.setValueAtTime(1e-4,x),W.gain.exponentialRampToValueAtTime(M||.05,x+.012),W.gain.exponentialRampToValueAtTime(1e-4,x+o),k.connect(W),W.connect(y.destination),k.start(x),k.stop(x+o+.03)}shoot(){this.tone(420,.08,"square",.04,220)}grab(){this.tone(240,.07,"triangle",.06,150)}loot(h){let o=h>250?660:520;this.tone(o,.1,"triangle",.06,o*1.6),this.tone(o*1.5,.12,"square",.035,o*2.2,.06)}blast(){this.tone(150,.32,"sawtooth",.09,50),this.tone(90,.3,"square",.05,40,.03)}tick(){this.tone(760,.05,"square",.03,900)}start(){[523,659,784].forEach((h,o)=>this.tone(h,.14,"triangle",.05,h,o*.1))}level(){[392,523,659,784].forEach((h,o)=>this.tone(h,.16,"square",.05,h,o*.1))}over(){this.tone(420,.7,"sawtooth",.08,60)}coin(){this.tone(988,.08,"square",.05,1319)}ui(){this.tone(660,.05,"square",.04,880)}},Dt={goldS:{r:11,value:60,weight:1},goldM:{r:17,value:140,weight:2.4},goldL:{r:25,value:300,weight:4.2},rock:{r:17,value:30,weight:5.6},rockL:{r:27,value:45,weight:9},gem:{r:12,value:520,weight:.9},bag:{r:15,value:0,weight:2},bone:{r:13,value:25,weight:.9}},xt=[{id:"dyn",name:"\u062F\u064A\u0646\u0627\u0645\u064A\u062A",desc:"\u0628\u062A\u0641\u062C\u0651\u0631 \u0627\u0644\u062D\u062C\u0631 \u0627\u0644\u0644\u064A \u0645\u0627\u0633\u0643\u0627\u0647 \u0627\u0644\u0635\u0646\u0627\u0631\u0629.",price:120,kind:"consumable"},{id:"rope",name:"\u062D\u0628\u0644 \u0623\u0642\u0648\u0649",desc:"\u0627\u0644\u0633\u062D\u0628 \u0628\u064A\u0628\u0642\u0649 \u0623\u0633\u0631\u0639 \u0662\u0660\u066A \u0639\u0644\u0649 \u0637\u0648\u0644.",price:220,kind:"upgrade"},{id:"time",name:"\u0648\u0642\u062A \u0632\u064A\u0627\u062F\u0629",desc:"\u0628\u062A\u0632\u0648\u062F \u0661\u0660 \u062B\u0648\u0627\u0646\u064A \u0641\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649.",price:140,kind:"consumable"},{id:"cont",name:"\u0627\u0633\u062A\u0643\u0645\u0627\u0644",desc:"\u0628\u062A\u0643\u0645\u0651\u0644\u064A \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u0645\u0633\u062A\u0648\u0649.",price:260,kind:"continue"}],J=[{id:"classic",name:"\u0643\u0644\u0627\u0633\u064A\u0643",hex:"#ff9f43",price:0},{id:"red",name:"\u0623\u062D\u0645\u0631",hex:"#ff5a72",price:100},{id:"blue",name:"\u0623\u0632\u0631\u0642",hex:"#4aa8ff",price:150}];function St(b,h){let o={best:h.initial.best||0,total:h.initial.total||0,coins:h.initial.coins||0,owned:Object.assign({dyn:0,time:0,rope:!1,skin:"classic"},h.initial.owned||{})},w=()=>o.coins;function M(a){Object.assign(o,a),h.persist&&h.persist(a)}let j=()=>(J.find(a=>a.id===o.owned.skin)||J[0]).hex;b.innerHTML=`
+<div class="arc-root" dir="rtl">
+    <div class="arc-hud">
+        <div class="arc-stats">
+            <div class="arc-stat"><span class="arc-k">\u0627\u0644\u0646\u0642\u0637</span><span class="arc-v" data-f="score">0</span></div>
+            <div class="arc-stat"><span class="arc-k">\u0623\u0639\u0644\u0649</span><span class="arc-v" data-f="best">0</span></div>
+            <div class="arc-stat arc-coin"><span class="arc-k">\u0639\u0645\u0644\u0627\u062A</span><span class="arc-v" data-f="coins">0</span></div>
+            <div class="arc-stat"><span class="arc-k">\u0627\u0644\u0645\u0633\u062A\u0648\u0649</span><span class="arc-v" data-f="level">1</span></div>
+            <div class="arc-stat"><span class="arc-k">\u0627\u0644\u0648\u0642\u062A</span><span class="arc-v" data-f="time">60</span></div>
+        </div>
+        <div class="arc-bar">
+            <div class="arc-tools">
+                <button type="button" class="arc-tool" data-a="shop">\u{1F6D2} \u0627\u0644\u0645\u062D\u0641\u0638\u0629</button>
+                <button type="button" class="arc-tool" data-use="dyn">\u{1F4A5} <span data-f="dyn">0</span></button>
+                <button type="button" class="arc-tool" data-use="time">\u23F1 <span data-f="timeN">0</span></button>
+            </div>
+            <div class="arc-actions">
+                <button type="button" class="arc-icon" data-a="pause" aria-label="\u0648\u0642\u0641\u0629">\u275A\u275A</button>
+                <button type="button" class="arc-icon" data-a="sound" aria-label="\u0635\u0648\u062A">\u{1F50A}</button>
+                <button type="button" class="arc-icon" data-a="restart" aria-label="\u0645\u0646 \u0627\u0644\u0623\u0648\u0644">\u21BB</button>
+            </div>
+        </div>
+    </div>
+    <div class="arc-stage">
+        <canvas class="arc-canvas"></canvas>
+        <div class="arc-chip" hidden></div>
+        <div class="arc-overlay" hidden><div class="arc-panel"></div></div>
+    </div>
+    <div class="arc-foot"><span>fnanco</span><span class="arc-save">\u0627\u0644\u062A\u0642\u062F\u0645 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643</span></div>
+</div>`;let A=a=>b.querySelector(a),y=A(".arc-canvas"),x=A(".arc-stage"),k=A(".arc-overlay"),W=A(".arc-panel"),Y=A(".arc-chip"),t=y.getContext("2d"),O=(a,e)=>{let n=b.querySelector(`[data-f="${a}"]`);n&&(n.textContent=e)},p=new it,l={score:0,level:1,time:60,target:400},P=[],$=[],I=[],f=null,r={mode:"swing",ang:0,len:0,phase:0},U=0,d="idle",N=1,st=0,lt=0,E=0,Q=0,Z=0,rt=[],v={x:R/2,y:96},ct=545,Pt=a=>Math.min(.72,.5+a*.05),dt=a=>Math.max(30,62-a*4);for(let a=0;a<130;a+=1)rt.push({x:Math.random()*R,y:150+Math.random()*(G-160),r:1+Math.random()*3,a:.05+Math.random()*.12});function S(){O("score",l.score),O("best",Math.max(o.best,l.score)),O("coins",w()),O("level",l.level),O("time",Math.max(0,Math.ceil(l.time))),O("dyn",o.owned.dyn),O("timeN",o.owned.time)}function Ct(a){l.score+=a;let e=Math.floor((o.total+a)/100),n=Math.floor(o.total/100),s=e>n?e-n:0,i={total:o.total+a};s&&(i.coins=o.coins+s),l.score>o.best&&(i.best=l.score),M(i),S()}function _(){P=[],f=null,r={mode:"swing",ang:0,len:0,phase:0},$=[],I=[],l.time=dt(l.level);let a=10+Math.min(9,l.level),e=["goldS","goldM","goldM","goldL","gem","bag","bone"],n=2+Math.min(5,Math.floor(l.level/2));for(let m=0;m<n;m+=1)e.push(l.level>=4&&m%2===0?"rockL":"rock");let s={goldL:.55,gem:.6,bag:.35},i=0;for(;P.length<a&&i<900;){i+=1;let m=e[Math.floor(Math.random()*e.length)],T=Dt[m],C=24+Math.random()*(R-48),L=165+(G-215)*Math.pow(Math.random(),1-(s[m]||0)),z=Math.hypot(C-v.x,L-v.y),D=Math.atan2(C-v.x,L-v.y),c=z<=bt(D)-20;for(let q of P)if(Math.hypot(q.x-C,q.y-L)<q.r+T.r+10){c=!1;break}c&&P.push({x:C,y:L,r:T.r,type:m,value:T.value,weight:T.weight,spin:Math.random()*u,seed:Math.random()*10})}let g=P.reduce((m,T)=>m+(T.type==="bag"?150:T.value),0);l.target=Math.max(300,Math.round(g*Pt(l.level))),S()}function $t(){l.score=0,l.level=1,_(),d="playing",B(),at(),p.level()}function Lt(){l.level+=1,_(),d="playing",B(),yt(`\u0627\u0644\u0647\u062F\u0641 \u0627\u0644\u062C\u0627\u064A: ${l.target}`),setTimeout(()=>{d==="playing"&&at()},1600),p.level()}function ht(a){a?(d="clear",p.level(),kt()):(d="over",p.over(),M({best:Math.max(o.best,l.score)}),Tt())}function ft(){d==="playing"&&r.mode==="swing"&&(r.mode="out",p.shoot())}function qt(){let a=250*(o.owned.rope?1.2:1),e=f?f.weight:1;return a/Math.max(.7,e)}function Rt(){if(r.mode="swing",r.len=0,f){let a=f.type==="bag"?60+Math.floor(Math.random()*240):f.value;Ct(a),I.push({x:v.x,y:44,text:`+${a}`,t:0,life:1});for(let e=0;e<14;e+=1)$.push({x:v.x+(Math.random()-.5)*20,y:v.y+10,vx:(Math.random()-.5)*160,vy:-60-Math.random()*120,t:0,life:.6+Math.random()*.4,c:f.type==="gem"?"#8ff2ff":"#ffd166"});p.loot(a),f=null,l.score>=l.target&&ht(!0)}}function At(){if(!(d!=="playing"||!o.owned.dyn)&&f){o.owned=Object.assign({},o.owned,{dyn:o.owned.dyn-1}),M({owned:o.owned});for(let a=0;a<22;a+=1)$.push({x:f.x,y:f.y,vx:(Math.random()-.5)*260,vy:(Math.random()-.5)*260,t:0,life:.5+Math.random()*.4,c:a%2?"#ffb86b":"#ff5a72"});f=null,r.mode="back",E=10,p.blast(),S()}}function Wt(){d!=="playing"||!o.owned.time||(o.owned=Object.assign({},o.owned,{time:o.owned.time-1}),M({owned:o.owned}),l.time+=10,yt("+\u0661\u0660 \u062B\u0648\u0627\u0646\u064A"),setTimeout(()=>{d==="playing"&&at()},1100),p.coin(),S())}function tt(){let a=x.getBoundingClientRect(),e=Math.min(window.devicePixelRatio||1,2);y.width=Math.max(1,Math.round(a.width*e)),y.height=Math.max(1,Math.round(a.height*e)),y.style.width=`${a.width}px`,y.style.height=`${a.height}px`,N=Math.min(a.width/R,a.height/G)*e,st=(y.width-R*N)/2,lt=(y.height-G*N)/2}function Ot(a){if(d==="playing"){if(l.time-=a,l.time<=0){l.time=0,S(),ht(l.score>=l.target);return}if(Math.ceil(l.time)!==Math.ceil(l.time+a)&&l.time<=5&&p.tick(),r.phase+=a*1.2,r.mode==="swing")r.ang=Math.sin(r.phase)*1.32,r.len=46;else if(r.mode==="out"){r.len+=560*a;let n=ut();for(let s of P)if(Math.hypot(s.x-n.x,s.y-n.y)<s.r+9){f=s,P=P.filter(i=>i!==s),r.mode="back",p.grab();for(let i=0;i<9;i+=1)$.push({x:n.x,y:n.y,vx:(Math.random()-.5)*130,vy:(Math.random()-.5)*130,t:0,life:.3+Math.random()*.22,c:"#e2eaff"});break}r.mode==="out"&&r.len>=bt(r.ang)&&(r.mode="back")}else r.mode==="back"&&(r.len-=qt()*a,r.len<=46&&(r.len=46,Rt()));S()}U+=((f?1:0)-U)*Math.min(1,a*14);for(let n of $)n.t+=a,n.x+=n.vx*a,n.y+=n.vy*a,n.vy+=320*a;$=$.filter(n=>n.t<n.life);for(let n of I)n.t+=a;I=I.filter(n=>n.t<n.life),E>0&&(E=Math.max(0,E-a*26))}function ut(){return{x:v.x+Math.sin(r.ang)*r.len,y:v.y+Math.cos(r.ang)*r.len}}function bt(a){let e=Math.sin(a),n=Math.cos(a),s=e>.001?(R-10-v.x)/e:e<-.001?(10-v.x)/e:ct,i=(G-12-v.y)/Math.max(.2,n);return Math.min(ct,s,i)}let et=0;function pt(a,e,n,s){let i=[];for(let g=0;g<a;g+=1){let m=g/a*u+n,T=e*(1-s+s*1.7*(.5+.5*Math.sin(n*3.1+g*2.7)));i.push([Math.cos(m)*T,Math.sin(m)*T*.94])}return i}function F(a){t.beginPath(),t.moveTo(a[0][0],a[0][1]);for(let e=1;e<a.length;e+=1)t.lineTo(a[e][0],a[e][1]);t.closePath()}function gt(a,e,n,s){t.globalAlpha=s,t.strokeStyle="#fffdf0",t.lineWidth=Math.max(.9,n*.18),t.beginPath(),t.moveTo(a-n,e),t.lineTo(a+n,e),t.moveTo(a,e-n),t.lineTo(a,e+n),t.stroke(),t.globalAlpha=1}function Et(a){let e=a.r,n=pt(7,e,a.seed,.15),s=t.createLinearGradient(-e*.8,-e*.9,e*.7,e);s.addColorStop(0,"#fff7cc"),s.addColorStop(.4,"#ffd45e"),s.addColorStop(.75,"#e09a0c"),s.addColorStop(1,"#9a5c02"),F(n),t.fillStyle=s,t.shadowColor="rgba(255,196,60,0.5)",t.shadowBlur=13,t.fill(),t.shadowBlur=0,t.strokeStyle="rgba(110,64,0,0.32)",t.lineWidth=1;for(let g=0;g<n.length;g+=2)t.beginPath(),t.moveTo(0,0),t.lineTo(n[g][0]*.9,n[g][1]*.9),t.stroke();t.beginPath(),t.moveTo(0,0),t.lineTo(n[0][0]*.92,n[0][1]*.92),t.lineTo(n[n.length-1][0]*.92,n[n.length-1][1]*.92),t.closePath(),t.fillStyle="rgba(255,252,214,0.42)",t.fill(),F(n),t.strokeStyle="rgba(255,246,190,0.8)",t.lineWidth=1.2,t.stroke(),t.fillStyle="rgba(255,255,255,0.85)",t.beginPath(),t.ellipse(-e*.34,-e*.42,e*.22,e*.12,-.6,0,u),t.fill();let i=(Math.sin(et*2.4+a.seed*2)+1)/2;i>.5&&gt(e*.42,-e*.5,e*.34*i,i*.9)}function Bt(a){let e=a.r,n=pt(8,e,a.seed,.11),s=t.createLinearGradient(0,-e,0,e);s.addColorStop(0,"#a3adc2"),s.addColorStop(.42,"#6d7590"),s.addColorStop(1,"#2f3648"),F(n),t.fillStyle=s,t.shadowColor="rgba(0,0,0,0.45)",t.shadowBlur=9,t.fill(),t.shadowBlur=0,t.beginPath(),t.moveTo(n[0][0],n[0][1]),t.lineTo(0,-e*.12),t.lineTo(n[1][0],n[1][1]),t.lineTo(n[2][0]*.86,n[2][1]*.86),t.closePath(),t.fillStyle="rgba(214,224,244,0.2)",t.fill(),t.strokeStyle="rgba(20,24,38,0.55)",t.lineWidth=1.1,t.beginPath(),t.moveTo(-e*.52,-e*.26),t.lineTo(-e*.12,e*.14),t.lineTo(e*.34,e*.02),t.stroke(),t.beginPath(),t.moveTo(-e*.12,e*.14),t.lineTo(-e*.06,e*.62),t.stroke(),t.strokeStyle="rgba(150,166,196,0.4)",t.lineWidth=1.2,F(n),t.stroke()}function Gt(a){let e=a.r,n=t.createLinearGradient(-e*.6,-e*.8,e*.5,e);n.addColorStop(0,"#eafdff"),n.addColorStop(.45,"#63dcff"),n.addColorStop(1,"#1b6fc9"),t.beginPath(),t.moveTo(-e*.58,-e*.72),t.lineTo(e*.58,-e*.72),t.lineTo(e*.9,e*.02),t.lineTo(0,e*1),t.lineTo(-e*.9,e*.02),t.closePath(),t.fillStyle=n,t.shadowColor="rgba(110,230,255,0.55)",t.shadowBlur=14,t.fill(),t.shadowBlur=0,t.strokeStyle="rgba(255,255,255,0.65)",t.lineWidth=1,t.beginPath(),t.moveTo(-e*.58,-e*.72),t.lineTo(0,-e*.2),t.lineTo(e*.58,-e*.72),t.moveTo(0,-e*.2),t.lineTo(0,e*.95),t.moveTo(0,-e*.2),t.lineTo(-e*.9,e*.02),t.moveTo(0,-e*.2),t.lineTo(e*.9,e*.02),t.stroke(),t.beginPath(),t.moveTo(-e*.58,-e*.72),t.lineTo(0,-e*.2),t.lineTo(-e*.9,e*.02),t.closePath(),t.fillStyle="rgba(255,255,255,0.35)",t.fill();let s=(Math.sin(et*3+a.seed)+1)/2;s>.35&&gt(e*.3,-e*.62,e*.4*s,s)}function It(a){let e=a.r,n=t.createLinearGradient(-e*.7,-e*.7,e*.6,e);n.addColorStop(0,"#d8a067"),n.addColorStop(.55,"#b1752f"),n.addColorStop(1,"#5f3a18"),t.beginPath(),t.moveTo(-e*.5,-e*.5),t.quadraticCurveTo(-e*1,e*.15,-e*.72,e*.92),t.lineTo(e*.72,e*.92),t.quadraticCurveTo(e*1,e*.15,e*.5,-e*.5),t.closePath(),t.fillStyle=n,t.shadowColor="rgba(255,196,60,0.3)",t.shadowBlur=10,t.fill(),t.shadowBlur=0,t.strokeStyle="rgba(60,34,10,0.4)",t.lineWidth=1.1,t.beginPath(),t.moveTo(-e*.28,-e*.42),t.quadraticCurveTo(-e*.42,e*.2,-e*.3,e*.86),t.moveTo(e*.24,-e*.42),t.quadraticCurveTo(e*.4,e*.2,e*.28,e*.86),t.stroke(),t.fillStyle="#ffd45e",t.beginPath(),t.arc(-e*.16,-e*.56,e*.16,0,u),t.arc(e*.14,-e*.6,e*.14,0,u),t.fill(),t.fillStyle="#8a5a2c",t.beginPath(),t.roundRect?t.roundRect(-e*.46,-e*.72,e*.92,e*.24,3):t.rect(-e*.46,-e*.72,e*.92,e*.24),t.fill(),t.strokeStyle="rgba(255,236,190,0.35)",t.lineWidth=1,t.beginPath(),t.moveTo(-e*.6,e*.1),t.quadraticCurveTo(-e*.5,e*.6,-e*.42,e*.86),t.stroke()}function jt(a){let e=a.r;t.save(),t.rotate(a.seed),t.fillStyle="#efe6d2",t.shadowColor="rgba(0,0,0,0.35)",t.shadowBlur=6;let n=e*.34;t.beginPath(),t.roundRect?t.roundRect(-e*.62,-n/2,e*1.24,n,n/2):t.rect(-e*.62,-n/2,e*1.24,n),t.fill(),t.shadowBlur=0;for(let s of[-1,1])t.beginPath(),t.arc(s*e*.62,-e*.22,e*.24,0,u),t.arc(s*e*.62,e*.22,e*.24,0,u),t.fill();t.fillStyle="rgba(120,104,80,0.25)",t.beginPath(),t.ellipse(0,e*.1,e*.5,e*.09,0,0,u),t.fill(),t.restore()}function mt(a){t.save(),t.translate(a.x,a.y),a.type==="rock"||a.type==="rockL"?Bt(a):a.type==="gem"?Gt(a):a.type==="bag"?It(a):a.type==="bone"?jt(a):Et(a),t.restore()}function Nt(){let a=j(),e=f?Math.min(1,f.weight/4):0,n=r.mode==="back"&&f?.16:0,i=Math.sin(r.ang)*(.17+e*.3+n),g=r.mode==="swing"?Math.sin(r.phase*1.4)*.035:0;t.save(),t.translate(v.x,130),t.rotate(-(i+g)),t.lineCap="round",t.strokeStyle="#2a3560",t.lineWidth=7,t.beginPath(),t.moveTo(-6,-26),t.lineTo(-13,-13),t.lineTo(-17,-3),t.moveTo(6,-26),t.lineTo(13,-13),t.lineTo(17,-3),t.stroke(),t.strokeStyle="#151c33",t.lineWidth=8,t.beginPath(),t.moveTo(-22,-1),t.lineTo(-13,-1),t.moveTo(13,-1),t.lineTo(22,-1),t.stroke(),t.fillStyle="#33406e",t.beginPath(),t.roundRect?t.roundRect(-14,-52,28,28,8):t.rect(-14,-52,28,28),t.fill(),t.fillStyle="#2a3560",t.beginPath(),t.roundRect?t.roundRect(-13,-37,26,13,5):t.rect(-13,-37,26,13),t.fill(),t.strokeStyle=a,t.lineWidth=3,t.beginPath(),t.moveTo(-9,-50),t.lineTo(-6,-38),t.moveTo(9,-50),t.lineTo(6,-38),t.stroke(),t.strokeStyle="#e8a878",t.lineWidth=6,t.beginPath(),t.moveTo(-12,-48),t.lineTo(-9,-38),t.lineTo(-4,-33),t.moveTo(12,-48),t.lineTo(9,-38),t.lineTo(4,-33),t.stroke(),t.fillStyle="#f6c69b",t.beginPath(),t.arc(-3.6,-32.4,3.4,0,u),t.fill(),t.beginPath(),t.arc(3.6,-32.4,3.4,0,u),t.fill(),t.fillStyle="#f0b48a",t.beginPath(),t.arc(0,-64,10.5,0,u),t.fill(),t.fillStyle="#fff6ec",t.beginPath(),t.arc(-3.8,-65.5,2.6,0,u),t.fill(),t.beginPath(),t.arc(3.8,-65.5,2.6,0,u),t.fill(),t.fillStyle="#1a2036",t.beginPath(),t.arc(-3.6,-65.2,1.35,0,u),t.fill(),t.beginPath(),t.arc(4,-65.2,1.35,0,u),t.fill(),t.strokeStyle="rgba(120,60,40,0.75)",t.lineWidth=1.3,t.beginPath(),t.arc(.4,-60.5,3.2,.2*Math.PI,.8*Math.PI),t.stroke(),t.fillStyle=a,t.beginPath(),t.arc(0,-66,12.5,Math.PI,u),t.fill(),t.fillRect(-15,-67.5,30,4.6),t.fillStyle="rgba(255,255,255,0.28)",t.beginPath(),t.arc(-5.5,-70,3.2,Math.PI,u),t.fill(),t.fillStyle="rgba(255,240,150,0.22)",t.beginPath(),t.arc(0,-79,8,0,u),t.fill(),t.fillStyle="#6b5320",t.beginPath(),t.arc(0,-78.5,4.4,0,u),t.fill(),t.fillStyle="#fff3b0",t.beginPath(),t.arc(0,-78.5,3.4,0,u),t.fill(),t.fillStyle="#fffdf0",t.beginPath(),t.arc(-.8,-79.4,1.5,0,u),t.fill(),t.restore()}function Vt(){et=performance.now()/1e3,t.setTransform(1,0,0,1,0,0),t.clearRect(0,0,y.width,y.height),t.save(),t.translate(st,lt),E>0&&t.translate((Math.random()-.5)*E,(Math.random()-.5)*E),t.scale(N,N);let a=t.createLinearGradient(0,0,0,G);a.addColorStop(0,"#0a1030"),a.addColorStop(.16,"#141a33"),a.addColorStop(.3,"#2a1d16"),a.addColorStop(1,"#120b08"),t.fillStyle=a,t.fillRect(0,0,R,G),t.fillStyle="rgba(255,255,255,0.05)";for(let c of rt)t.globalAlpha=c.a,t.beginPath(),t.arc(c.x,c.y,c.r,0,u),t.fill();t.globalAlpha=1;let e=R-24,n=Math.min(1,l.score/l.target);t.fillStyle="rgba(255,255,255,0.1)",t.beginPath(),t.roundRect?t.roundRect(12,128,e,7,4):t.rect(12,128,e,7),t.fill(),t.fillStyle=j(),t.beginPath(),t.roundRect?t.roundRect(12,128,Math.max(6,e*n),7,4):t.rect(12,128,Math.max(6,e*n),7),t.fill();for(let c of P)mt(c);let s=ut(),i=Math.min(1,r.len/150),g=(1.5+Math.abs(Math.sin(r.ang))*8+(f?5:0))*i,m=(v.x+s.x)/2,T=(v.y+s.y)/2+g;if(t.lineCap="round",t.strokeStyle="rgba(60,72,110,0.9)",t.lineWidth=3.4,t.beginPath(),t.moveTo(v.x,v.y),t.quadraticCurveTo(m,T,s.x,s.y),t.stroke(),t.strokeStyle="rgba(228,236,255,0.95)",t.lineWidth=1.8,t.beginPath(),t.moveTo(v.x,v.y),t.quadraticCurveTo(m,T,s.x,s.y),t.stroke(),f){let c=f.r*.95;mt({...f,x:s.x+Math.sin(r.ang)*c,y:s.y+Math.cos(r.ang)*c})}let C=1-U,L=f?f.r:7;t.save(),t.translate(s.x,s.y),t.rotate(-r.ang),t.scale(1.2,1.2),t.strokeStyle="#e6edff",t.lineWidth=3.2,t.beginPath(),t.moveTo(0,-7),t.lineTo(0,2),t.stroke(),t.fillStyle="#b9c7ea",t.beginPath(),t.arc(0,3,3,0,u),t.fill();let z=(f?L*1:2.5)+C*(8.5+L*.5),D=(f?L*1.85:17)-C*4;t.strokeStyle="#eef3ff",t.lineWidth=4.4,t.lineCap="round",t.beginPath(),t.moveTo(-1,3),t.quadraticCurveTo(-9-C*4,9,-z,D),t.moveTo(1,3),t.quadraticCurveTo(9+C*4,9,z,D),t.stroke(),t.restore(),Nt();for(let c of $){let q=1-c.t/c.life;t.globalAlpha=q,t.fillStyle=c.c,t.beginPath(),t.arc(c.x,c.y,2.6*q+.8,0,u),t.fill()}t.globalAlpha=1;for(let c of I){let q=1-c.t/c.life;t.globalAlpha=q,t.font="bold 21px system-ui, sans-serif",t.textAlign="center",t.lineWidth=4,t.strokeStyle="rgba(6,8,18,0.75)",t.strokeText(c.text,c.x,c.y-c.t*26),t.fillStyle="#ffe9a8",t.fillText(c.text,c.x,c.y-c.t*26)}t.globalAlpha=1,t.restore()}function vt(a){let e=Math.min(.033,(a-Q)/1e3||0);Q=a,Ot(e),Vt(),Z=requestAnimationFrame(vt)}function B(){k.hidden=!0,k.classList.remove("arc-overlay-shop")}function V(a){W.innerHTML=a,k.hidden=!1,k.classList.remove("arc-overlay-shop")}function yt(a){Y.textContent=a,Y.hidden=!1}function at(){Y.hidden=!0}function wt(){V(`
+            <h1 class="arc-title">GOLD MINER</h1>
+            <p class="arc-sub">\u0627\u0631\u0645\u064A \u0627\u0644\u0635\u0646\u0627\u0631\u0629 \u0648\u0627\u0633\u062D\u0628\u064A \u0627\u0644\u062F\u0647\u0628 \u0642\u0628\u0644 \u0645\u0627 \u0627\u0644\u0648\u0642\u062A \u064A\u062E\u0644\u0635.</p>
+            <div class="arc-wallet">
+                <div><b>${o.best}</b><span>\u0623\u0639\u0644\u0649 \u0646\u062A\u064A\u062C\u0629</span></div>
+                <div><b>${o.total}</b><span>\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0646\u0642\u0637</span></div>
+                <div><b>${w()}</b><span>\u0639\u0645\u0644\u0627\u062A</span></div>
+            </div>
+            <div class="arc-lines">
+                <p class="arc-how">\u062F\u0648\u0633\u064A \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0639\u0634\u0627\u0646 \u062A\u0631\u0645\u064A \u0627\u0644\u0635\u0646\u0627\u0631\u0629\u060C \u0648\u0647\u064A \u0628\u062A\u062A\u062D\u0631\u0643 \u0644\u0648\u062D\u062F\u0647\u0627 \u064A\u0645\u064A\u0646 \u0648\u0634\u0645\u0627\u0644.</p>
+                <p class="arc-how">\u0627\u0644\u062D\u062C\u0631 \u0627\u0644\u062A\u0642\u064A\u0644 \u0628\u064A\u062A\u0633\u062D\u0628 \u0628\u0628\u0637\u0621\u060C \u0648\u0627\u0644\u062F\u0647\u0628 \u0627\u0644\u0643\u0628\u064A\u0631 \u0628\u064A\u0627\u062E\u062F \u0648\u0642\u062A \u0623\u0637\u0648\u0644.</p>
+                <p class="arc-how">\u0643\u0644 \u0645\u0633\u062A\u0648\u0649 \u0644\u0647 \u0647\u062F\u0641 \u0648\u0648\u0642\u062A\u060C \u0648\u0644\u0648 \u062E\u0644\u0651\u0635\u062A\u064A \u0627\u0644\u0647\u062F\u0641 \u0628\u062A\u0639\u062F\u064A \u0644\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647.</p>
+                <p class="arc-how">\u0643\u0644 \u0661\u0660\u0660 \u0646\u0642\u0637\u0629 = \u0639\u0645\u0644\u0629\u060C \u0648\u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0628\u062A\u0634\u062A\u0631\u064A \u062F\u064A\u0646\u0627\u0645\u064A\u062A\u060C \u062D\u0628\u0644 \u0623\u0642\u0648\u0649\u060C \u0648\u0648\u0642\u062A \u0632\u064A\u0627\u062F\u0629.</p>
+            </div>
+            <button type="button" class="arc-btn arc-btn-main" data-a="start">\u0627\u0628\u062F\u0623\u064A</button>
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062D\u0641\u0638\u0629 \u0648\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+        `)}function nt(){V(`
+            <h2 class="arc-title arc-title-sm">\u0648\u0642\u0641\u0629</h2>
+            <button type="button" class="arc-btn arc-btn-main" data-a="resume">\u0643\u0645\u0651\u0644\u064A</button>
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062D\u0641\u0638\u0629 \u0648\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+            <button type="button" class="arc-btn arc-btn-ghost" data-a="restart">\u0645\u0646 \u0627\u0644\u0623\u0648\u0644</button>
+        `)}function kt(){V(`
+            <h2 class="arc-title arc-title-sm">\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u062E\u0644\u0635!</h2>
+            <div class="arc-wallet">
+                <div><b>${l.score}</b><span>\u0646\u0642\u0637\u0643</span></div>
+                <div><b>${l.level+1}</b><span>\u0627\u0644\u0645\u0633\u062A\u0648\u0649</span></div>
+                <div><b>${Math.round(l.target*1.15)}</b><span>\u0627\u0644\u0647\u062F\u0641 \u0627\u0644\u062C\u0627\u064A</span></div>
+            </div>
+            <button type="button" class="arc-btn arc-btn-main" data-a="next">\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0644\u064A \u0628\u0639\u062F\u0647</button>
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+        `)}function Tt(){V(`
+            <h2 class="arc-title arc-title-sm">\u062E\u0644\u0635 \u0627\u0644\u0648\u0642\u062A</h2>
+            <div class="arc-wallet">
+                <div><b>${l.score}</b><span>\u0646\u0642\u0637\u0643</span></div>
+                <div><b>${o.best}</b><span>\u0623\u0639\u0644\u0649</span></div>
+                <div><b>${o.total}</b><span>\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0646\u0642\u0637</span></div>
+            </div>
+            <button type="button" class="arc-btn arc-btn-main" data-a="start">\u0627\u0644\u0639\u0628\u064A \u062A\u0627\u0646\u064A</button>
+            ${w()>=200?'<button type="button" class="arc-btn arc-btn-gold" data-a="cont">\u0627\u0633\u062A\u0643\u0645\u0644\u064A \xB7 200 \u0639\u0645\u0644\u0629</button>':""}
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+        `)}function H(){let a=w(),e=i=>a<i?`<span class="arc-need">\u0646\u0627\u0642\u0635\u0643 ${i-a} \u0639\u0645\u0644\u0629</span>`:"",n=xt.map(i=>{let g="",m=a<i.price;return i.id==="dyn"&&(g=`\u0645\u0639\u0627\u0643 ${o.owned.dyn}`),i.id==="time"&&(g=`\u0645\u0639\u0627\u0643 ${o.owned.time}`),i.kind==="upgrade"&&(g=o.owned.rope?"\u0645\u0639\u0627\u0643":"",m=o.owned.rope||a<i.price),i.kind==="continue"&&(m=d!=="over"||a<i.price),`
+                <div class="arc-item">
+                    <div><b>${i.name}</b><span>${i.desc}${g?" \xB7 "+g:""}</span>${m&&i.kind!=="continue"&&!o.owned.rope?e(i.price):""}</div>
+                    <button type="button" class="arc-buy" data-buy="${i.id}" ${m?"disabled":""}>${i.kind==="upgrade"&&o.owned.rope?"\u0645\u0639\u0627\u0643":i.price}</button>
+                </div>`}).join(""),s=J.map(i=>`
+            <div class="arc-item">
+                <div><b><i class="arc-dot" style="background:${i.hex}"></i> ${i.name}</b><span>${i.price===0?"\u0627\u0644\u0623\u0633\u0627\u0633\u064A":"\u0634\u0643\u0644 \u0644\u0644\u0645\u0639\u062F\u0651\u0646"}</span>${o.owned.skin===i.id||i.price===0||a>=i.price?"":`<span class="arc-need">\u0646\u0627\u0642\u0635\u0643 ${i.price-a} \u0639\u0645\u0644\u0629</span>`}</div>
+                <button type="button" class="arc-buy" data-skin="${i.id}" ${o.owned.skin===i.id||a<i.price?"disabled":""}>${o.owned.skin===i.id?"\u0645\u062E\u062A\u0627\u0631":i.price===0?"\u0645\u062C\u0627\u0646\u064A":i.price}</button>
+            </div>`).join("");V(`
+            <div class="arc-shop-head"><h2 class="arc-title arc-title-sm">\u0627\u0644\u0645\u062D\u0641\u0638\u0629</h2><span class="arc-balance">${a} \u0639\u0645\u0644\u0629</span><button type="button" class="arc-x" data-a="close-shop" aria-label="\u0642\u0641\u0644\u064A">\u2715</button></div>
+            <div class="arc-items">${n}${s}</div>
+            <button type="button" class="arc-btn arc-btn-ghost" data-a="close-shop">\u0642\u0641\u0644\u064A</button>
+        `),k.classList.add("arc-overlay-shop")}function Ft(a){let e=xt.find(n=>n.id===a);if(!(!e||w()<e.price)){if(e.kind==="consumable"){let n=a==="dyn"?"dyn":"time";M({coins:o.coins-e.price,owned:Object.assign({},o.owned,{[n]:o.owned[n]+1})})}else if(e.kind==="upgrade"){if(o.owned.rope)return;M({coins:o.coins-e.price,owned:Object.assign({},o.owned,{rope:!0})})}else e.kind==="continue"&&(M({coins:o.coins-e.price}),Mt());p.coin(),S(),H()}}function Ht(a){let e=J.find(n=>n.id===a);!e||o.owned.skin===a||w()<e.price||(M({coins:o.coins-e.price,owned:Object.assign({},o.owned,{skin:a})}),p.coin(),S(),H())}function Mt(){d==="over"&&(l.time=dt(l.level),d="playing",B())}function zt(){d==="paused"?nt():d==="over"?Tt():d==="clear"?kt():d==="idle"?wt():B()}function ot(){p.unlock(),p.start(),$t()}return k.addEventListener("click",a=>{let e=a.target.closest("button");if(!e)return;if(p.unlock(),e.dataset.buy)return Ft(e.dataset.buy);if(e.dataset.skin)return Ht(e.dataset.skin);let n=e.dataset.a;p.ui(),n==="start"?ot():n==="next"?Lt():n==="resume"?(d="playing",B()):n==="restart"?ot():n==="shop"?H():n==="close-shop"?zt():n==="cont"&&w()>=200&&(M({coins:o.coins-200}),Mt(),S())}),x.addEventListener("pointerdown",a=>{a.target.closest("button")||(p.unlock(),d==="playing"&&ft())}),b.querySelector('[data-a="pause"]').addEventListener("click",()=>{p.ui(),d==="playing"?(d="paused",nt()):d==="paused"&&(d="playing",B())}),b.querySelector('[data-a="sound"]').addEventListener("click",a=>{let e=!p.muted;p.setMuted(e),a.currentTarget.textContent=e?"\u{1F507}":"\u{1F50A}",e||p.ui()}),b.querySelector('[data-a="restart"]').addEventListener("click",()=>ot()),b.querySelector('[data-a="shop"]').addEventListener("click",()=>H()),b.querySelector('[data-use="dyn"]').addEventListener("click",()=>At()),b.querySelector('[data-use="time"]').addEventListener("click",()=>Wt()),window.addEventListener("keydown",a=>{let e=a.key.toLowerCase();e===" "||e==="arrowdown"?(a.preventDefault(),d==="playing"&&ft()):e==="p"?d==="playing"?(d="paused",nt()):d==="paused"&&(d="playing",B()):e==="m"&&p.setMuted(!p.muted)}),new ResizeObserver(()=>{tt()}).observe(x),window.addEventListener("resize",tt),tt(),_(),S(),wt(),Q=performance.now(),Z=requestAnimationFrame(vt),{destroy(){cancelAnimationFrame(Z)}}}var K=(b,h)=>{try{let o=window.localStorage.getItem(b);return o==null?h:JSON.parse(o)}catch{return h}},X=(b,h)=>{try{window.localStorage.setItem(b,JSON.stringify(h))}catch{}};St(document.getElementById("root"),{initial:{best:K("goldminer:best",0),total:K("goldminer:total",0),coins:K("goldminer:coins",0),owned:K("goldminer:owned",{dyn:0,time:0,rope:!1,skin:"classic"})},persist:b=>{"best"in b&&X("goldminer:best",b.best),"total"in b&&X("goldminer:total",b.total),"coins"in b&&X("goldminer:coins",b.coins),"owned"in b&&X("goldminer:owned",b.owned)}});})();
+</script>
+<script>
+/* Gridora — زر الرجوع لمحل الألعاب */
+(function(){
+  if (window.__gridoraBack) return; window.__gridoraBack = 1;
+  var GRIDORA_ARCADE = "https://fananco.github.io/gridora/";
+  function goBack(){
+    try { if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); } } catch(e){}
+    setTimeout(function(){ if (!window.closed) location.href = GRIDORA_ARCADE; }, 150);
+  }
+  function mount(){
+    if (document.getElementById("gridora-back")) return;
+    var b = document.createElement("button");
+    b.id = "gridora-back"; b.type = "button"; b.dir = "rtl";
+    b.textContent = "🏙️ ارجعي للعبة";
+    b.setAttribute("aria-label", "الرجوع لمحل الألعاب في جريدورا");
+    b.style.cssText = "position:fixed;left:8px;top:8px;z-index:2147483647;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;font:800 13.5px/1 system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;white-space:nowrap";
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); goBack(); });
+    (document.body || document.documentElement).appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
+</script>
+</body>
+</html>

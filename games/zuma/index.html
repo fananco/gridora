@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05060f">
+<title>ZUMA</title>
+<style>:root {
+    --arc-accent: #ffe14d;
+    --arc-accent-2: #f5c400;
+    --arc-line: rgba(255, 255, 255, 0.1);
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #05060f;
+    overscroll-behavior: none;
+}
+
+body {
+    font-family: 'SF Arabic', 'Geeza Pro', 'Noto Kufi Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    color: #eaf0ff;
+}
+
+.arc-root {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100dvh;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+    max-width: 620px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.arc-hud {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: linear-gradient(180deg, #101736, #0b1026);
+    border: 1px solid rgba(90, 130, 255, 0.35);
+    border-radius: 16px;
+    padding: 6px 8px;
+    box-shadow: inset 0 0 20px rgba(60, 110, 255, 0.18);
+    flex: 0 0 auto;
+}
+
+.arc-stats {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 2px 6px;
+    min-width: 0;
+}
+
+.arc-k {
+    font-size: 9px;
+    color: #8fa4d8;
+    letter-spacing: 0.4px;
+}
+
+.arc-v {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    line-height: 1.15;
+}
+
+.arc-coin .arc-v {
+    color: var(--arc-accent);
+}
+
+.arc-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.arc-tools {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--arc-line);
+    background: rgba(255, 255, 255, 0.05);
+    color: #dbe4ff;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.arc-tool b {
+    font-size: 11px;
+    color: var(--arc-accent);
+}
+
+.arc-tool:disabled {
+    opacity: 0.4;
+}
+
+.arc-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--arc-line);
+    background: rgba(255, 255, 255, 0.05);
+    color: #dbe4ff;
+    font-size: 12px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    font-family: inherit;
+}
+
+.arc-icon:active,
+.arc-tool:active {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.arc-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #05060f;
+    border: 1px solid rgba(90, 130, 255, 0.28);
+    box-shadow: 0 0 30px rgba(50, 90, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+}
+
+.arc-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.arc-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    background: radial-gradient(circle at 50% 40%, rgba(8, 12, 32, 0.88), rgba(3, 4, 10, 0.96));
+    overflow: auto;
+}
+
+.arc-overlay[hidden] {
+    display: none;
+}
+
+.arc-panel {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+}
+
+.arc-title {
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 18px rgba(255, 225, 77, 0.55);
+}
+
+.arc-title-sm {
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.arc-sub {
+    margin: 0;
+    font-size: 12px;
+    color: #9fb0dd;
+}
+
+.arc-wallet {
+    display: flex;
+    gap: 6px;
+}
+
+.arc-wallet > div {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--arc-line);
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.arc-wallet b {
+    font-size: 15px;
+    color: #fff;
+}
+
+.arc-wallet span {
+    font-size: 10px;
+    color: #8fa4d8;
+}
+
+.arc-how {
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #b9c6e9;
+    margin: 0;
+    unicode-bidi: plaintext;
+}
+
+.arc-btn {
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.arc-btn:active {
+    transform: translateY(1px);
+}
+
+.arc-btn-main {
+    background: linear-gradient(180deg, var(--arc-accent), var(--arc-accent-2));
+    color: #1a1400;
+    box-shadow: 0 6px 20px rgba(255, 225, 77, 0.28);
+}
+
+.arc-btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #dbe4ff;
+    border-color: var(--arc-line);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.arc-btn-gold {
+    background: linear-gradient(180deg, #ffd166, #f0a500);
+    color: #231600;
+}
+
+.arc-chip {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(8, 12, 30, 0.85);
+    border: 1px solid rgba(255, 209, 102, 0.55);
+    color: #ffe6a8;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 3;
+}
+
+.arc-chip[hidden] {
+    display: none;
+}
+
+.arc-overlay-shop .arc-panel {
+    max-width: 380px;
+}
+
+.arc-shop-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.arc-balance {
+    font-size: 12px;
+    color: var(--arc-accent);
+    font-weight: 700;
+}
+
+.arc-items {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.arc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--arc-line);
+    border-radius: 12px;
+    padding: 6px 8px;
+    text-align: right;
+}
+
+.arc-item b {
+    font-size: 12px;
+    display: block;
+    color: #fff;
+}
+
+.arc-item span {
+    font-size: 10px;
+    color: #93a4cf;
+    display: block;
+}
+
+.arc-buy {
+    min-width: 58px;
+    border-radius: 10px;
+    padding: 7px 9px;
+    background: rgba(255, 225, 77, 0.14);
+    color: #ffe98a;
+    border: 1px solid rgba(255, 225, 77, 0.4);
+    font-weight: 700;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.arc-buy:disabled {
+    opacity: 0.38;
+}
+
+.arc-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.arc-pad {
+    display: grid;
+    direction: ltr;
+    grid-template-columns: repeat(3, 56px);
+    grid-template-rows: repeat(2, 46px);
+    gap: 6px;
+    justify-content: center;
+    flex: 0 0 auto;
+    touch-action: none;
+}
+
+.arc-dir {
+    border-radius: 14px;
+    border: 1px solid rgba(120, 160, 255, 0.3);
+    background: rgba(20, 30, 70, 0.75);
+    color: #cfe0ff;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    font-family: inherit;
+}
+
+.arc-dir:active {
+    background: rgba(90, 130, 255, 0.45);
+}
+
+.arc-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.arc-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.arc-down {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.arc-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.arc-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #5f6f9c;
+    padding: 0 4px;
+    flex: 0 0 auto;
+}
+
+@media (orientation: landscape) and (max-height: 720px) {
+    .arc-root {
+        display: grid;
+        grid-template-columns: minmax(170px, 280px) auto;
+        grid-template-rows: auto auto;
+        align-items: start;
+        justify-content: center;
+        column-gap: 10px;
+        max-width: 940px;
+    }
+
+    .arc-hud {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .arc-stats {
+        flex-direction: column;
+    }
+
+    .arc-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .arc-stage {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        width: min(70vw, 420px);
+        height: calc(100dvh - 20px);
+    }
+
+    .arc-pad,
+    .arc-foot {
+        display: none;
+    }
+}
+
+/* --- shared fixes: hidden d-pad, shop affordance, help lines --- */
+.arc-pad[hidden] {
+    display: none;
+}
+
+.arc-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: start;
+}
+
+.arc-lines .arc-how {
+    font-size: 11.5px;
+    line-height: 1.55;
+}
+
+.arc-lines .arc-how b {
+    color: #eaf0ff;
+    font-weight: 700;
+}
+
+.arc-btn-shop {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1.5px solid var(--arc-accent);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.06);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px;
+}
+
+.arc-item .arc-need {
+    color: #ffb86b;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.arc-overlay-shop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+.arc-x {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    border: 1px solid var(--arc-line);
+    background: rgba(255, 255, 255, 0.06);
+    color: #cfe0ff;
+    font-size: 13px;
+    line-height: 1;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* --- start screen: never clip when the panel is taller than the viewport --- */
+.arc-overlay {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: auto;
+}
+
+.arc-panel {
+    margin: auto;
+}
+
+@media (orientation: landscape) and (max-height: 720px) {
+    .arc-overlay {
+        padding: 6px;
+    }
+
+    .arc-panel {
+        gap: 5px;
+        max-width: 300px;
+    }
+
+    .arc-title {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .arc-title-sm {
+        font-size: 15px;
+    }
+
+    .arc-lines {
+        gap: 2px;
+    }
+
+    .arc-lines .arc-how {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .arc-btn-main,
+    .arc-btn-gold,
+    .arc-btn-ghost,
+    .arc-btn-shop {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>(()=>{var M=Math.PI*2,lt=class{constructor(){this.ctx=null,this.muted=!1}unlock(){if(!this.ctx){let u=window.AudioContext||window.webkitAudioContext;if(!u)return;try{this.ctx=new u}catch{this.ctx=null;return}}this.ctx.state==="suspended"&&this.ctx.resume()}setMuted(u){this.muted=u}tone(u,i,y,E,T,m){if(this.muted)return;let z=this.ctx;if(!z)return;let g=z.currentTime+(m||0),q=z.createOscillator(),L=z.createGain();q.type=y||"square",q.frequency.setValueAtTime(u,g),T&&q.frequency.exponentialRampToValueAtTime(Math.max(30,T),g+i),L.gain.setValueAtTime(1e-4,g),L.gain.exponentialRampToValueAtTime(E||.05,g+.012),L.gain.exponentialRampToValueAtTime(1e-4,g+i),q.connect(L),L.connect(z.destination),q.start(g),q.stop(g+i+.03)}shoot(){this.tone(520,.07,"square",.04,320)}hit(){this.tone(300,.06,"triangle",.05,200)}pop(u){this.tone(420+u*90,.12,"triangle",.06,760+u*120),this.tone(700+u*90,.14,"square",.035,1100+u*140,.05)}combo(){[523,659,784,1046].forEach((u,i)=>this.tone(u,.12,"triangle",.05,u,i*.07))}bomb(){this.tone(160,.3,"sawtooth",.09,60)}coin(){this.tone(988,.08,"square",.05,1319)}over(){this.tone(420,.7,"sawtooth",.08,60)}level(){[392,523,659,784].forEach((u,i)=>this.tone(u,.16,"square",.05,u,i*.1))}ui(){this.tone(660,.05,"square",.04,880)}},$=[{id:"red",hex:"#ff5a72",glow:"#ff2d55"},{id:"blue",hex:"#4aa8ff",glow:"#1d7dff"},{id:"green",hex:"#57e389",glow:"#22c55e"},{id:"yellow",hex:"#ffd166",glow:"#f59e0b"},{id:"purple",hex:"#b07cff",glow:"#8b5cf6"},{id:"orange",hex:"#ff9f45",glow:"#f97316"}],Lt=[{id:"bomb",name:"\u0642\u0646\u0628\u0644\u0629",desc:"\u0628\u062A\u0641\u062C\u0651\u0631 \u0627\u0644\u0643\u0648\u0631 \u0627\u0644\u0644\u064A \u062D\u0648\u0627\u0644\u064A\u0647\u0627.",price:100,kind:"consumable"},{id:"slow",name:"\u062A\u0628\u0637\u064A\u0621 \u0627\u0644\u0648\u0642\u062A",desc:"\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0628\u062A\u0628\u0637\u0623 \u0644\u0644\u0646\u0635 \u0644\u0645\u062F\u0629 \u0668 \u062B\u0648\u0627\u0646\u064A.",price:120,kind:"consumable"},{id:"cont",name:"\u0627\u0633\u062A\u0643\u0645\u0627\u0644",desc:"\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u062A\u0631\u062C\u0639 \u0644\u0648\u0631\u0627 \u0648\u062A\u0643\u0645\u0651\u0644\u064A.",price:200,kind:"continue"},{id:"skin",name:"\u0634\u0643\u0644 \u0627\u0644\u0636\u0641\u062F\u0639",desc:"\u0644\u0648\u0646 \u062C\u062F\u064A\u062F \u0644\u0644\u0636\u0641\u062F\u0639.",price:100,kind:"skin"}],_=[{id:"classic",name:"\u0623\u062E\u0636\u0631",hex:"#57e389",price:0},{id:"aqua",name:"\u062A\u0631\u0643\u0648\u0627\u0632",hex:"#3ddbd9",price:100},{id:"gold",name:"\u062F\u0647\u0628\u064A",hex:"#ffd166",price:150}];function At(p,u){let i={best:u.initial.best||0,total:u.initial.total||0,coins:u.initial.coins||0,owned:Object.assign({bombs:0,slows:0,skin:"classic"},u.initial.owned||{})},y=new lt,E=!1;p.innerHTML=`
+    <div class="arc-root" dir="rtl">
+        <div class="arc-hud">
+            <div class="arc-stats">
+                <div class="arc-stat"><span class="arc-k">\u0627\u0644\u0646\u0642\u0637</span><span class="arc-v" data-f="score">0</span></div>
+                <div class="arc-stat"><span class="arc-k">\u0623\u0639\u0644\u0649</span><span class="arc-v" data-f="best">0</span></div>
+                <div class="arc-stat arc-coin"><span class="arc-k">\u0639\u0645\u0644\u0627\u062A</span><span class="arc-v" data-f="coins">0</span></div>
+                <div class="arc-stat"><span class="arc-k">\u0627\u0644\u0645\u0633\u062A\u0648\u0649</span><span class="arc-v" data-f="level">1</span></div>
+            </div>
+            <div class="arc-bar">
+                <div class="arc-tools">
+                    <button type="button" class="arc-tool" data-a="bomb">\u{1F4A3} <b data-f="bombs">0</b></button>
+                    <button type="button" class="arc-tool" data-a="slow">\u{1F422} <b data-f="slows">0</b></button>
+                </div>
+                <div class="arc-actions">
+                    <button type="button" class="arc-icon" data-a="pause" aria-label="\u0648\u0642\u0641\u0629">\u275A\u275A</button>
+                    <button type="button" class="arc-icon" data-a="sound" aria-label="\u0635\u0648\u062A">\u{1F50A}</button>
+                    <button type="button" class="arc-icon" data-a="restart" aria-label="\u0645\u0646 \u0627\u0644\u0623\u0648\u0644">\u21BB</button>
+                </div>
+            </div>
+        </div>
+        <div class="arc-stage">
+            <canvas class="arc-canvas"></canvas>
+            <div class="arc-chip" hidden></div>
+            <div class="arc-overlay" hidden><div class="arc-panel"></div></div>
+        </div>
+        <div class="arc-foot"><span>fnanco</span><span class="arc-save">\u0627\u0644\u062A\u0642\u062F\u0645 \u0645\u062D\u0641\u0648\u0638 \u0639\u0644\u0649 \u062C\u0647\u0627\u0632\u0643</span></div>
+    </div>`;let T=t=>p.querySelector(t),m=T(".arc-canvas"),z=T(".arc-stage"),g=T(".arc-overlay"),q=T(".arc-panel"),L=T(".arc-chip"),e=m.getContext("2d"),B=(t,a)=>{let n=p.querySelector(`[data-f="${t}"]`);n&&(n.textContent=a)},w=()=>i.coins;function A(t){Object.assign(i,t),u.persist&&u.persist(t)}let V=400,C=21,h={score:0,coins:0,level:1,active:!1},x=[],j=[],N=0,c=[],D=[],P=[],d={x:200,y:208,angle:-Math.PI/2,cur:0,next:1},rt=26,I=0,b="idle",R=0,S=null,Q=0,tt=0,H=1,et=0,nt=0,J=null,W=4,Ct=0,X=0;function dt(){let t=[];for(let v=0;v<=1100;v++){let O=v/1100,St=-Math.PI*.55+O*3.15*M,$t=182+-138*O;t.push({x:200+Math.cos(St)*$t,y:206+Math.sin(St)*$t*.97})}x=t,j=[0];let l=0;for(let v=1;v<t.length;v++)l+=Math.hypot(t[v].x-t[v-1].x,t[v].y-t[v-1].y),j.push(l);N=l}function F(t){if(t<=0)return{x:x[0].x,y:x[0].y,a:0};if(t>=N)return{x:x[x.length-1].x,y:x[x.length-1].y,a:0};let a=0,n=j.length-1;for(;a<n-1;){let l=a+n>>1;j[l]<=t?a=l:n=l}let o=j[n]-j[a]||1,s=(t-j[a])/o,r=x[a],f=x[n];return{x:r.x+(f.x-r.x)*s,y:r.y+(f.y-r.y)*s,a:Math.atan2(f.y-r.y,f.x-r.x)}}function at(t){dt();let a=Math.min(64,30+t*5);W=Math.min(6,3+Math.ceil(t/2)),rt=24+t*5,c=[];let n=[];for(let o=0;o<a;o++)if(o<W)n.push(o);else{let s=Math.floor(Math.random()*W);o>=2&&n[o-1]===s&&n[o-2]===s&&(s=(s+1)%W),n.push(s)}for(let o=a-1;o>=0;o--)c.push({color:n[o],s:C*(a-o)});c.sort((o,s)=>s.s-o.s),Ct=c.length,D=[],P=[],d.cur=Math.floor(Math.random()*W),d.next=Math.floor(Math.random()*W),I=0,X=0,h.coins=h.coins||0,k()}function st(){h.score=0,h.coins=0,h.level=1,h.active=!0,at(1),b="playing",G()}function k(){B("score",h.score),B("best",Math.max(i.best,h.score)),B("coins",w()),B("level",h.level),B("bombs",i.owned.bombs),B("slows",i.owned.slows)}function ut(t){h.score+=t;let a=Math.floor(h.score/100),n=Math.floor((h.score-t)/100),o=a>n?a-n:0;h.coins+=o;let s={total:i.total+t};o&&(s.coins=i.coins+o),h.score>i.best&&(s.best=h.score),A(s),k()}function ot(t){h.coins+=t,A({coins:i.coins+t}),k()}function Pt(){b="over",h.active=!1,y.over(),A({best:Math.max(i.best,h.score)}),h.coins=0,k(),wt()}function ft(t,a){let n=m.getBoundingClientRect();return{x:(t-n.left-et)/H,y:(a-n.top-nt)/H}}function ht(t){d.angle=Math.atan2(t.y-d.y,t.x-d.x)}function pt(t){if(b!=="playing"||t&&i.owned.bombs<=0)return;t&&(A({owned:Object.assign({},i.owned,{bombs:i.owned.bombs-1})}),k());let a=760;D.push({x:d.x+Math.cos(d.angle)*18,y:d.y+Math.sin(d.angle)*18,vx:Math.cos(d.angle)*a,vy:Math.sin(d.angle)*a,color:t?-1:d.cur}),d.cur=d.next,d.next=Math.floor(Math.random()*W),y.shoot()}m.addEventListener("pointerdown",t=>{t.preventDefault(),y.unlock(),b==="playing"&&(J=ft(t.clientX,t.clientY),ht(J),pt(!1),m.setPointerCapture(t.pointerId))}),m.addEventListener("pointermove",t=>{if(b!=="playing")return;let a=ft(t.clientX,t.clientY);J=a,(t.buttons||t.pointerType==="mouse")&&ht(a)}),m.addEventListener("contextmenu",t=>t.preventDefault());function Tt(t,a){let n=c[a],o=F(n.s),s=Math.cos(o.a)*(t.x-o.x)+Math.sin(o.a)*(t.y-o.y)>0,r=s?a:a+1,f=s?n.s+C:n.s-C,l={color:t.color,s:f};c.splice(r,0,l);for(let v=r+1;v<c.length;v++)c[v].s-=C;return r}function bt(t){if(t<0||t>=c.length)return!1;let a=c[t].color,n=t,o=t;for(;n-1>=0&&c[n-1].color===a;)n--;for(;o+1<c.length&&c[o+1].color===a;)o++;let s=o-n+1;if(s<3)return!1;X+=1;let r=s*60*X;ut(r),ot(s>=5?3:s>=4?2:1);for(let f=n;f<=o;f++){let l=F(c[f].s);vt(l.x,l.y,$[c[f].color].hex,10)}return c.splice(n,s),y.pop(Math.min(4,X)),S={text:`+${r}`,t:1,x:200,y:120},s>=5&&(R=.35),!0}function qt(){for(let t=0;t<c.length-2;t++)if(c[t].color===c[t+1].color&&c[t].color===c[t+2].color&&bt(t))return y.combo(),!0;return!1}function Rt(t,a){let n=C*3.2,o=0;for(let s=c.length-1;s>=0;s--){let r=F(c[s].s);Math.hypot(r.x-t,r.y-a)<n&&(vt(r.x,r.y,$[c[s].color].hex,6),c.splice(s,1),o++)}o&&(ut(o*25),ot(1),R=.5,y.bomb())}function vt(t,a,n,o){for(let s=0;s<o;s++){let r=Math.random()*M,f=30+Math.random()*130;P.push({x:t,y:a,vx:Math.cos(r)*f,vy:Math.sin(r)*f,life:.4+Math.random()*.4,max:.8,color:n,size:1.5+Math.random()*2.5})}P.length>400&&P.splice(0,P.length-400)}function Ot(t){if(b!=="playing"){yt(t);return}I>0&&(I-=t);let a=I>0?.45:1,n=rt*a;for(let o of c)o.s+=n*t;for(let o=1;o<c.length;o++){let s=c[o-1].s-C;c[o].s>s?c[o].s=s:c[o].s<s&&(c[o].s=Math.min(s,c[o].s+520*t))}for(;c.length&&c[c.length-1].s<-C;)c.pop();if(c.length&&c[0].s>=N-2){Pt();return}if(!c.length){b="clear",y.level(),ot(10+h.level*5),Dt(`\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${h.level} \u062E\u0644\u0635!`),setTimeout(()=>{b==="clear"&&(h.level+=1,at(h.level),b="playing",Ht())},1400);return}for(let o=D.length-1;o>=0;o--){let s=D[o];s.x+=s.vx*t,s.y+=s.vy*t;let r=-1,f=1e9;for(let l=0;l<c.length;l++){let v=F(c[l].s),O=Math.hypot(v.x-s.x,v.y-s.y);O<f&&(f=O,r=l)}if(r>=0&&f<C*.95){if(s.color===-1)Rt(s.x,s.y);else{let l=Tt(s,r);y.hit();let v=0;for(;bt(l)&&v++<8;)qt()}D.splice(o,1);continue}(s.x<-60||s.x>460||s.y<-60||s.y>460)&&D.splice(o,1)}yt(t),S&&(S.t-=t,S.t<=0&&(S=null)),R>0&&(R=Math.max(0,R-t)),k()}function yt(t){for(let a=P.length-1;a>=0;a--){let n=P[a];if(n.life-=t,n.life<=0){P.splice(a,1);continue}n.x+=n.vx*t,n.y+=n.vy*t,n.vx*=.95,n.vy*=.95}}function mt(){let t=m.getBoundingClientRect(),a=Math.min(2.5,window.devicePixelRatio||1),n=Math.max(1,Math.round(t.width*a)),o=Math.max(1,Math.round(t.height*a));(m.width!==n||m.height!==o)&&(m.width=n,m.height=o),H=Math.min(t.width/V,t.height/V),et=(t.width-V*H)/2,nt=(t.height-V*H)/2,m._dpr=a,m._cssW=t.width,m._cssH=t.height}function Et(){let t=m._dpr||1,a=m._cssW||1,n=m._cssH||1;e.setTransform(t,0,0,t,0,0),e.clearRect(0,0,a,n),e.fillStyle="#060a12",e.fillRect(0,0,a,n),e.save();let o=0,s=0;R>0&&(o=(Math.random()-.5)*6*R,s=(Math.random()-.5)*6*R),e.translate(et+o,nt+s),e.scale(H,H),e.lineCap="round",e.lineJoin="round",e.strokeStyle="rgba(70,110,190,0.20)",e.lineWidth=C+7,e.beginPath(),e.moveTo(x[0].x,x[0].y);for(let l=4;l<x.length;l+=4)e.lineTo(x[l].x,x[l].y);e.stroke(),e.strokeStyle="rgba(120,190,255,0.22)",e.lineWidth=1.5,e.setLineDash([5,7]),e.stroke(),e.setLineDash([]);let r=x[x.length-1],f=e.createRadialGradient(r.x,r.y,2,r.x,r.y,24);f.addColorStop(0,"#000"),f.addColorStop(1,"rgba(20,10,40,0)"),e.fillStyle=f,e.beginPath(),e.arc(r.x,r.y,24,0,M),e.fill();for(let l=c.length-1;l>=0;l--){let v=c[l],O=F(v.s);Y(O.x,O.y,$[v.color].hex,$[v.color].glow,10.5)}for(let l of D)l.color===-1?zt(l.x,l.y):Y(l.x,l.y,$[l.color].hex,$[l.color].glow,10.5);for(let l of P)e.globalAlpha=Math.max(0,l.life/l.max),e.fillStyle=l.color,e.beginPath(),e.arc(l.x,l.y,l.size,0,M),e.fill();e.globalAlpha=1,jt(),b==="playing"&&J&&(e.strokeStyle="rgba(255,255,255,0.18)",e.setLineDash([4,8]),e.lineWidth=1.5,e.beginPath(),e.moveTo(d.x+Math.cos(d.angle)*22,d.y+Math.sin(d.angle)*22),e.lineTo(d.x+Math.cos(d.angle)*190,d.y+Math.sin(d.angle)*190),e.stroke(),e.setLineDash([])),S&&(e.globalAlpha=Math.min(1,S.t*1.6),e.fillStyle="#ffe6a8",e.font="bold 18px system-ui, sans-serif",e.textAlign="center",e.fillText(S.text,S.x,S.y-(1-S.t)*26),e.globalAlpha=1),e.restore()}function Y(t,a,n,o,s){e.save(),e.shadowColor=o,e.shadowBlur=12;let r=e.createRadialGradient(t-s*.35,a-s*.4,s*.2,t,a,s);r.addColorStop(0,"#ffffff"),r.addColorStop(.28,n),r.addColorStop(1,o),e.fillStyle=r,e.beginPath(),e.arc(t,a,s,0,M),e.fill(),e.restore(),e.fillStyle="rgba(255,255,255,0.65)",e.beginPath(),e.arc(t-s*.32,a-s*.36,s*.22,0,M),e.fill()}function zt(t,a){e.save(),e.shadowColor="#ff9f45",e.shadowBlur=14,e.fillStyle="#1a1f2e",e.beginPath(),e.arc(t,a,11,0,M),e.fill(),e.strokeStyle="#ff9f45",e.lineWidth=2,e.stroke(),e.fillStyle="#ff9f45",e.beginPath(),e.arc(t+6,a-9,3,0,M),e.fill(),e.restore()}function jt(){let t=(_.find(a=>a.id===i.owned.skin)||_[0]).hex;e.save(),e.translate(d.x,d.y),e.rotate(d.angle),e.save(),e.shadowColor=t,e.shadowBlur=16,e.fillStyle=t,e.beginPath(),e.ellipse(0,0,20,17,0,0,M),e.fill(),e.restore(),e.fillStyle="#123",e.beginPath(),e.roundRect(10,-7,16,14,5),e.fill(),e.fillStyle=t,e.beginPath(),e.roundRect(12,-5,12,10,4),e.fill(),e.fillStyle="#fff",e.beginPath(),e.arc(-2,-10,5,0,M),e.arc(-2,10,5,0,M),e.fill(),e.fillStyle="#0b1020",e.beginPath(),e.arc(0,-10,2.4,0,M),e.arc(0,10,2.4,0,M),e.fill(),e.restore(),Y(d.x-8,d.y+34,$[d.cur].hex,$[d.cur].glow,9),e.globalAlpha=.75,Y(d.x+20,d.y+34,$[d.next].hex,$[d.next].glow,7),e.globalAlpha=1}function G(){g.hidden=!0}function U(t){q.innerHTML=t,g.hidden=!1,g.classList.remove("arc-overlay-shop")}function Dt(t){L.textContent=t,L.hidden=!1}function Ht(){L.hidden=!0}function it(){U(`
+            <h1 class="arc-title">ZUMA</h1>
+            <p class="arc-sub">\u0648\u0635\u0651\u0644\u064A \u0663 \u0643\u0648\u0631 \u0645\u0646 \u0646\u0641\u0633 \u0627\u0644\u0644\u0648\u0646 \u0639\u0634\u0627\u0646 \u062A\u0641\u062C\u0651\u0631\u064A\u0647\u0627.</p>
+            <div class="arc-wallet">
+                <div><b>${i.best}</b><span>\u0623\u0639\u0644\u0649 \u0646\u062A\u064A\u062C\u0629</span></div>
+                <div><b>${i.total}</b><span>\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0646\u0642\u0637</span></div>
+                <div><b>${w()}</b><span>\u0639\u0645\u0644\u0627\u062A</span></div>
+            </div>
+            <div class="arc-lines">
+                <p class="arc-how">\u062F\u0648\u0633\u064A \u0639\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0639\u0634\u0627\u0646 \u062A\u0636\u0631\u0628\u064A \u0627\u0644\u0643\u0648\u0631\u0629 \u0641\u064A \u0627\u062A\u062C\u0627\u0647 \u0625\u0635\u0628\u0639\u0643.</p>
+                <p class="arc-how">\u0643\u0644 \u0645\u0627 \u062A\u0641\u062C\u0651\u0631\u064A \u0623\u0633\u0631\u0639\u060C \u0627\u0644\u0643\u0648\u0645\u0628\u0648 \u0628\u064A\u0643\u0628\u0631 \u0648\u0627\u0644\u0646\u0642\u0637 \u0628\u062A\u0632\u064A\u062F.</p>
+                <p class="arc-how">\u0643\u0644 \u0661\u0660\u0660 \u0646\u0642\u0637\u0629 = \u0639\u0645\u0644\u0629\u060C \u0648\u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0628\u062A\u0634\u062A\u0631\u064A \u0642\u0646\u0628\u0644\u0629\u060C \u062A\u0628\u0637\u064A\u0621 \u0627\u0644\u0648\u0642\u062A\u060C \u0648\u0627\u0633\u062A\u0643\u0645\u0627\u0644.</p>
+            </div>
+            <button type="button" class="arc-btn arc-btn-main" data-a="start">\u0627\u0628\u062F\u0623\u064A</button>
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062D\u0641\u0638\u0629 \u0648\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+        `)}function gt(){U(`
+            <h2 class="arc-title arc-title-sm">\u0648\u0642\u0641\u0629</h2>
+            <button type="button" class="arc-btn arc-btn-main" data-a="resume">\u0643\u0645\u0651\u0644\u064A</button>
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062D\u0641\u0638\u0629 \u0648\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+            <button type="button" class="arc-btn arc-btn-ghost" data-a="restart">\u0645\u0646 \u0627\u0644\u0623\u0648\u0644</button>
+        `)}function wt(){U(`
+            <h2 class="arc-title arc-title-sm">\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u0648\u0635\u0644\u062A</h2>
+            <div class="arc-wallet">
+                <div><b>${h.score}</b><span>\u0646\u0642\u0637\u0643</span></div>
+                <div><b>${i.best}</b><span>\u0623\u0639\u0644\u0649</span></div>
+                <div><b>${i.total}</b><span>\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0646\u0642\u0637</span></div>
+            </div>
+            <button type="button" class="arc-btn arc-btn-main" data-a="start">\u0627\u0644\u0639\u0628\u064A \u062A\u0627\u0646\u064A</button>
+            ${w()>=200?'<button type="button" class="arc-btn arc-btn-gold" data-a="cont">\u0627\u0633\u062A\u0643\u0645\u0644\u064A \xB7 200 \u0639\u0645\u0644\u0629</button>':""}
+            <button type="button" class="arc-btn arc-btn-shop" data-a="shop">\u0627\u0644\u0645\u062A\u062C\u0631 \xB7 ${w()} \u0639\u0645\u0644\u0629</button>
+        `)}function ct(){let t=Lt.map(n=>{let o="",s=w()<n.price;if(n.kind==="consumable"&&(o=`\u0645\u0639\u0627\u0643 ${n.id==="bomb"?i.owned.bombs:i.owned.slows}`),n.kind==="continue"&&(s=b!=="over"||w()<n.price),n.kind==="skin"){let f=_.find(l=>l.id===i.owned.skin);o=`\u0645\u062E\u062A\u0627\u0631: ${f?f.name:"\u0623\u062E\u0636\u0631"}`,s=!0}let r=w()<n.price?`<span class="arc-need">\u0646\u0627\u0642\u0635\u0643 ${n.price-w()} \u0639\u0645\u0644\u0629</span>`:"";return`
+                <div class="arc-item">
+                    <div><b>${n.name}</b><span>${n.desc}${o?" \xB7 "+o:""}</span>${r}</div>
+                    <button type="button" class="arc-buy" data-buy="${n.id}" ${s?"disabled":""}>${n.price}</button>
+                </div>`}).join(""),a=_.map(n=>`
+            <div class="arc-item">
+                <div><b><i class="arc-dot" style="background:${n.hex}"></i> ${n.name}</b><span>${n.price===0?"\u0627\u0644\u0623\u0633\u0627\u0633\u064A":"\u0634\u0643\u0644 \u0644\u0644\u0636\u0641\u062F\u0639"}</span>${i.owned.skin===n.id||n.price===0||w()>=n.price?"":`<span class="arc-need">\u0646\u0627\u0642\u0635\u0643 ${n.price-w()} \u0639\u0645\u0644\u0629</span>`}</div>
+                <button type="button" class="arc-buy" data-skin="${n.id}" ${i.owned.skin===n.id||w()<n.price?"disabled":""}>${i.owned.skin===n.id?"\u0645\u062E\u062A\u0627\u0631":n.price===0?"\u0645\u062C\u0627\u0646\u064A":n.price}</button>
+            </div>`).join("");U(`
+            <div class="arc-shop-head"><h2 class="arc-title arc-title-sm">\u0627\u0644\u0645\u062D\u0641\u0638\u0629</h2><span class="arc-balance">${w()} \u0639\u0645\u0644\u0629</span><button type="button" class="arc-x" data-a="close-shop" aria-label="\u0642\u0641\u0644\u064A">\u2715</button></div>
+            <div class="arc-items">${t}${a}</div>
+            <button type="button" class="arc-btn arc-btn-ghost" data-a="close-shop">\u0642\u0641\u0644\u064A</button>
+        `),g.classList.add("arc-overlay-shop")}function Wt(t){let a=Lt.find(n=>n.id===t);if(!(!a||w()<a.price)){if(a.kind==="consumable"){let n=t==="bomb"?"bombs":"slows";A({coins:i.coins-a.price,owned:Object.assign({},i.owned,{[n]:i.owned[n]+1})})}else a.kind==="continue"&&(A({coins:i.coins-a.price}),xt());y.coin(),k(),a.kind!=="continue"?ct():G()}}function xt(){let t=N*.22;for(let a of c)a.s=Math.max(0,a.s-t);c.sort((a,n)=>n.s-a.s),b="playing",h.active=!0,G()}function Bt(t){let a=_.find(n=>n.id===t);!a||w()<a.price||(A({coins:i.coins-a.price,owned:Object.assign({},i.owned,{skin:t})}),y.coin(),k(),ct())}g.addEventListener("click",t=>{let a=t.target.closest("button");if(!a)return;let n=a.dataset.a;if(a.dataset.buy){Wt(a.dataset.buy);return}if(a.dataset.skin){Bt(a.dataset.skin);return}y.unlock(),y.ui(),n==="start"?(g.classList.remove("arc-overlay-shop"),st()):n==="resume"?(b="playing",G()):n==="restart"?(g.classList.remove("arc-overlay-shop"),st()):n==="shop"?ct():n==="close-shop"?(g.classList.remove("arc-overlay-shop"),b==="over"?wt():b==="paused"?gt():h.active||it()):n==="cont"&&(g.classList.remove("arc-overlay-shop"),A({coins:i.coins-200}),k(),xt())}),p.querySelector('[data-a="pause"]').addEventListener("click",()=>{b==="playing"?(b="paused",gt()):b==="paused"&&(b="playing",G()),y.ui()}),p.querySelector('[data-a="sound"]').addEventListener("click",t=>{E=!E,y.setMuted(E),t.currentTarget.textContent=E?"\u{1F507}":"\u{1F50A}",E||y.ui()}),p.querySelector('[data-a="restart"]').addEventListener("click",()=>{y.unlock(),g.classList.remove("arc-overlay-shop"),st()}),p.querySelector('[data-a="bomb"]').addEventListener("click",()=>{b==="playing"&&pt(!0)}),p.querySelector('[data-a="slow"]').addEventListener("click",()=>{b!=="playing"||i.owned.slows<=0||(A({owned:Object.assign({},i.owned,{slows:i.owned.slows-1})}),I=8,k(),y.coin())});function Mt(t){let a=Math.min(.05,Math.max(0,(t-tt)/1e3));tt=t,Ot(a),Et(),Q=requestAnimationFrame(Mt)}dt(),at(1),b="idle",mt(),k(),it();let kt=new ResizeObserver(()=>{requestAnimationFrame(mt)});return kt.observe(z),tt=performance.now(),Q=requestAnimationFrame(Mt),{destroy(){cancelAnimationFrame(Q),kt.disconnect(),p.innerHTML=""},hydrate(t){Object.assign(i,t),k(),b==="idle"&&it()}}}var K=(p,u)=>{try{let i=window.localStorage.getItem(p);return i==null?u:JSON.parse(i)}catch{return u}},Z=(p,u)=>{try{window.localStorage.setItem(p,JSON.stringify(u))}catch{}};At(document.getElementById("root"),{initial:{best:K("zuma:best",0),total:K("zuma:total",0),coins:K("zuma:coins",0),owned:K("zuma:owned",{bombs:0,slows:0,skin:"classic"})},persist:p=>{"best"in p&&Z("zuma:best",p.best),"total"in p&&Z("zuma:total",p.total),"coins"in p&&Z("zuma:coins",p.coins),"owned"in p&&Z("zuma:owned",p.owned)}});})();
+</script>
+<script>
+/* Gridora — زر الرجوع لمحل الألعاب */
+(function(){
+  if (window.__gridoraBack) return; window.__gridoraBack = 1;
+  var GRIDORA_ARCADE = "https://fananco.github.io/gridora/";
+  function goBack(){
+    try { if (window.opener && !window.opener.closed) { window.opener.focus(); window.close(); } } catch(e){}
+    setTimeout(function(){ if (!window.closed) location.href = GRIDORA_ARCADE; }, 150);
+  }
+  function mount(){
+    if (document.getElementById("gridora-back")) return;
+    var b = document.createElement("button");
+    b.id = "gridora-back"; b.type = "button"; b.dir = "rtl";
+    b.textContent = "🏙️ ارجعي للعبة";
+    b.setAttribute("aria-label", "الرجوع لمحل الألعاب في جريدورا");
+    b.style.cssText = "position:fixed;left:8px;top:8px;z-index:2147483647;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;font:800 13.5px/1 system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;white-space:nowrap";
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); goBack(); });
+    (document.body || document.documentElement).appendChild(b);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
+  else mount();
+})();
+</script>
+</body>
+</html>
