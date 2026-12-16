@@ -116,6 +116,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
     box-shadow:0 26px 70px rgba(0,0,0,.7),0 0 0 1px rgba(120,200,255,.18),0 0 40px rgba(77,215,255,.1)}
 }
 </style>
+<style>/* Keep the return link clear of the gameplay counters. */
+@media (max-width: 720px){.hud{top:43px}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1114,7 +1117,7 @@ requestAnimationFrame(loop);
     b.id = "gridora-back"; b.href = "../?place=arcade"; b.dir = "rtl";
     b.textContent = "🏙️ العودة للمحل";
     b.setAttribute("aria-label", "الرجوع لمحل الألعاب في جريدورا");
-    b.style.cssText = "position:fixed;left:8px;top:8px;z-index:2147483647;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;font:800 13.5px/1 system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;white-space:nowrap;text-decoration:none";
+    b.style.cssText = "position:fixed;left:calc(env(safe-area-inset-left,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2147483647;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;font:800 13.5px/1 system-ui,Tahoma,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;white-space:nowrap;text-decoration:none";
     (document.body || document.documentElement).appendChild(b);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
