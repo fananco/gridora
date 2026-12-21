@@ -57,6 +57,24 @@
     else el.appendChild(sec);
   }
 
+  /* Gridora AI — fix 1: the hub never starts a game by itself.
+     Tapping away the shop's intro card can land on the first game row, so the
+     list ignores taps for a moment after it is drawn, and nothing here ever
+     calls a game on its own. */
+  var HUB_ARM_MS = 600;
+  function guardHub(el) {
+    var list = el.querySelector("[data-list]");
+    if (!list || list.getAttribute("data-gr-guard") === "1") return;
+    list.setAttribute("data-gr-guard", "1");
+    var armedAt = Date.now();
+    list.addEventListener("click", function (e) {
+      if (Date.now() - armedAt < HUB_ARM_MS) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+  }
+
   function patchArcade() {
     var api = window.__city;
     if (!api || !api.arcadeApi) return false;
@@ -67,6 +85,7 @@
     A.renderHub = function (el, opts) {
       var out = orig.apply(this, arguments);
       try { injectInto(el); } catch (e) {}
+      try { guardHub(el); } catch (e) {}
       return out;
     };
     A.__grClassicWrapped = 1;
