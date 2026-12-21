@@ -570,6 +570,9 @@
     };
   }
 
+  // keep the counter honest even when the street tick is paused (shop interiors, welcome)
+  if (root.setInterval) root.setInterval(updateHud, 900);
+
   GRAI.street = {
     stepPeds: stepPeds,
     stats: stats,
