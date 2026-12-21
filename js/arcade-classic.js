@@ -133,11 +133,13 @@
   /* Gridora AI — fix 3: a chosen game fills the screen on its own and its
      back button brings the list back. */
   function isolateGame(desk) {
-    var frame = desk.querySelector("iframe");
+    var root = (desk.closest && desk.closest(".sh-desk")) || desk;
+    var frame = root.querySelector("iframe") || document.querySelector("iframe");
     if (!frame) return;
+    if (!root.contains(frame)) root = document.body;
     var hidden = [];
     var node = frame;
-    while (node && node !== desk) {
+    while (node && node !== root) {
       var parent = node.parentNode;
       if (!parent) break;
       var sibs = [].slice.call(parent.children);
@@ -151,7 +153,7 @@
     }
     if (!hidden.length) return;
     var iv = setInterval(function () {
-      if (desk.contains(frame)) return;
+      if (root.contains(frame)) return;
       clearInterval(iv);
       for (var j = 0; j < hidden.length; j++) hidden[j].style.display = "";
     }, 400);
