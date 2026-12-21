@@ -4,6 +4,7 @@
   window.__grClassicArcade = 1;
 
   var GAMES = [
+    ["xo", "\u0625\u0643\u0633 \u0623\u0648 \u2014 \u0630\u0643\u0627\u0621 \u0645\u062D\u0644\u064A", "\uD83E\uDDE0"],
     ["pacman", "\u0628\u0627\u0643 \u0645\u0627\u0646", "\uD83D\uDFE1"],
     ["zuma", "\u0632\u0648\u0645\u0627", "\uD83D\uDD2E"],
     ["goldminer", "\u0645\u0646\u0642\u0651\u0628 \u0627\u0644\u0630\u0647\u0628", "\u26CF\uFE0F"],
