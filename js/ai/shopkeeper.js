@@ -80,14 +80,15 @@
       chip = document.createElement("div");
       chip.setAttribute("data-ai-mode", "1");
       chip.style.cssText =
-        "display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:4px 9px;" +
-        "border-radius:999px;font-size:11px;font-weight:800;line-height:1.6;" +
-        "font-family:inherit;direction:rtl";
+        "display:block;margin:0 0 8px;padding:5px 10px;max-width:100%;box-sizing:border-box;" +
+        "border-radius:12px;font-size:11px;font-weight:800;line-height:1.6;" +
+        "font-family:inherit;direction:rtl;position:relative;z-index:2";
       p.insertBefore(chip, p.firstChild);
     }
     var llm = mode === "llm";
     var blocked = mode === "llm-blocked" || (guard && guard.ok === false);
-    chip.style.background = blocked ? "rgba(255,90,74,.16)" : llm ? "rgba(127,214,196,.16)" : "rgba(255,209,102,.14)";
+    // solid, not translucent: the game prints its own note under the panel, the chip must stay readable
+    chip.style.background = blocked ? "#2b1414" : llm ? "#0d2b27" : "#2a2210";
     chip.style.border = "1px solid " + (blocked ? "#ff5a4a88" : llm ? "#7fd6c488" : "#ffd16688");
     chip.style.color = blocked ? "#ffb3aa" : llm ? "#bff6ea" : "#ffe4a3";
     var label = blocked
