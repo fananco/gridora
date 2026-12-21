@@ -29,8 +29,13 @@
       for (var k = 0; k + 1 < p.length; k += 2) { xs.push(p[k]); zs.push(p[k + 1]); }
     }
     if (!xs.length) return false;
-    var minx = Math.min.apply(null, xs), maxx = Math.max.apply(null, xs);
-    var minz = Math.min.apply(null, zs), maxz = Math.max.apply(null, zs);
+    var minx = Infinity, maxx = -Infinity, minz = Infinity, maxz = -Infinity;
+    for (var mi = 0; mi < xs.length; mi++) {
+      if (xs[mi] < minx) minx = xs[mi];
+      if (xs[mi] > maxx) maxx = xs[mi];
+      if (zs[mi] < minz) minz = zs[mi];
+      if (zs[mi] > maxz) maxz = zs[mi];
+    }
     span = Math.max(maxx - minx, maxz - minz) * 1.05;
     ox = (minx + maxx) / 2; oz = (minz + maxz) / 2;
     scale = BIG / span;
@@ -74,7 +79,7 @@
     }
 
     /* venues */
-    var pins = api.pins ? api.pins() : [];
+    var pins = typeof api.pins === "function" ? api.pins() : (api.pins || []);
     for (var n = 0; n < pins.length; n++) {
       var pin = pins[n];
       if (!pin || !isFinite(pin.x) || !isFinite(pin.z)) continue;
