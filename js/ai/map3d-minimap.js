@@ -8,7 +8,7 @@
   window.__GRIDORA_MINIMAP__ = 1;
 
   var SIZE = 104;          /* css pixels of the visible square */
-  var VIEW_M = 260;        /* metres across the visible square */
+  var VIEW_M = 380;        /* metres across the visible square */
   var BIG = 1400;          /* offscreen canvas resolution, px */
   var api = null;
   var base = null, bctx = null;
