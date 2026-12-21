@@ -35008,11 +35008,11 @@ function Pf(e) {
         let te = g(l.pending);
         !l.ride && dd(z.x, z.y, te.x, te.y) < 40 && (l.pending.venue ? ((l.pending = null), (l.target = null), K("دوسي على زر «ادخلي» اللي تحت")) : y(l.pending));
       }
-      for (let te of l.peds)
+      if (!(window.GRAI && window.GRAI.street && window.GRAI.street.stepPeds(l, C))) {for (let te of l.peds)
         (te.axis === "y"
           ? ((te.y += te.dir * te.sp * C), te.y > u - 60 && (te.dir = -1), te.y < 120 && (te.dir = 1), (te.ang = te.dir > 0 ? 0 : -Math.PI))
           : ((te.x += te.dir * te.sp * C), te.x > rt.w - 40 && (te.dir = -1), te.x < 40 && (te.dir = 1), (te.ang = te.dir > 0 ? -Math.PI / 2 : Math.PI / 2)),
-          (te.walk = 1));
+          (te.walk = 1));}
       for (let te of l.cars) ((te.x += te.dir * te.sp * C), te.ridden || (te.dir > 0 && te.x > rt.w + 300 && (te.x = -300), te.dir < 0 && te.x < -300 && (te.x = rt.w + 300)));
       if (l.ride) {
         let v = l.ride,
@@ -36121,7 +36121,7 @@ function Pf(e) {
     }),
   };
   return (
-    typeof window < "u" && (window.__city = Pt),
+    typeof window < "u" && ((window.__city = Pt), (window.__GR_SHOPDATA = Ei)),
     {
       destroy() {
         ((At = !1),
