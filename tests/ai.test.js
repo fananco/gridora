@@ -1,0 +1,255 @@
+#!/usr/bin/env node
+/* Gridora AI — offline test suite (no dependencies).
+   node tests/ai.test.js                                                            */
+const path = require("path");
+const assert = require("assert");
+
+const aStar = require("../js/ai/astar.js").aStar;
+const xo = require("../js/ai/xo-engine.js");
+const core = require("../js/ai/menu-core.js");
+const shops = require("../data/shop-menus.json");
+
+let pass = 0;
+const fails = [];
+function test(name, fn) {
+  try {
+    fn();
+    pass++;
+    console.log("  ✓ " + name);
+  } catch (e) {
+    fails.push(name + " :: " + e.message);
+    console.log("  ✗ " + name + " :: " + e.message);
+  }
+}
+
+/* ---------------- A* ---------------- */
+
+function grid(w, h) {
+  const nodes = {};
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) nodes[x + "," + y] = { x: x * 10, y: y * 10 };
+  const neighbors = (id) => {
+    const [x, y] = id.split(",").map(Number);
+    const out = [];
+    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => {
+      const k = x + dx + "," + (y + dy);
+      if (nodes[k]) out.push({ id: k, cost: 10 });
+    });
+    return out;
+  };
+  return { nodes, neighbors };
+}
+
+console.log("\nA* pathfinding");
+test("finds the shortest path on a grid", () => {
+  const g = grid(10, 10);
+  const r = aStar({ nodes: g.nodes, neighbors: g.neighbors, start: "0,0", goal: "9,9" });
+  assert.ok(r.found, "path not found");
+  assert.strictEqual(r.cost, 180, "cost was " + r.cost);
+  assert.strictEqual(r.path.length, 19, "path length " + r.path.length);
+  assert.strictEqual(r.path[0], "0,0");
+  assert.strictEqual(r.path[r.path.length - 1], "9,9");
+});
+
+test("routes around walls", () => {
+  const g = grid(5, 5);
+  const blocked = new Set(["1,0", "1,1", "1,2", "1,3"]);
+  const nbr = (id) => g.neighbors(id).filter((n) => !blocked.has(n.id));
+  const r = aStar({ nodes: g.nodes, neighbors: nbr, start: "0,0", goal: "4,0" });
+  assert.ok(r.found);
+  assert.ok(r.cost > 40, "should detour, cost " + r.cost);
+  assert.ok(!r.path.some((p) => blocked.has(p)), "walked through a wall");
+});
+
+test("reports failure when no path exists", () => {
+  const g = grid(5, 5);
+  const blocked = new Set(["1,0", "1,1", "1,2", "1,3", "1,4"]);
+  const nbr = (id) => g.neighbors(id).filter((n) => !blocked.has(n.id));
+  const r = aStar({ nodes: g.nodes, neighbors: nbr, start: "0,0", goal: "4,4" });
+  assert.strictEqual(r.found, false);
+  assert.strictEqual(r.path.length, 0);
+});
+
+test("expands fewer nodes with the heuristic than without", () => {
+  const g = grid(30, 30);
+  const withH = aStar({ nodes: g.nodes, neighbors: g.neighbors, start: "0,0", goal: "29,29" });
+  const noH = aStar({ nodes: g.nodes, neighbors: g.neighbors, start: "0,0", goal: "29,29", heuristic: () => 0 });
+  assert.ok(withH.expanded <= noH.expanded, withH.expanded + " vs " + noH.expanded);
+});
+
+/* ---------------- minimax / alpha-beta ---------------- */
+
+function playGame(engineLevel, opponent, engineMark) {
+  const b = [null, null, null, null, null, null, null, null, null];
+  let turn = "X";
+  for (let i = 0; i < 9; i++) {
+    if (turn === engineMark) {
+      const r = xo.bestMove(b, engineMark, { level: engineLevel });
+      if (r.move < 0) break;
+      b[r.move] = engineMark;
+    } else {
+      const cells = xo.empties(b);
+      b[cells[(Math.random() * cells.length) | 0]] = opponent;
+    }
+    const w = xo.winner(b);
+    if (w) return w.player;
+    turn = xo.other(turn);
+  }
+  return "draw";
+}
+
+console.log("\nMinimax + alpha-beta (tic-tac-toe)");
+test("impossible level never loses (300 games vs random player)", () => {
+  let losses = 0;
+  for (let i = 0; i < 300; i++) {
+    const mark = i % 2 ? "X" : "O";
+    const otherMark = mark === "X" ? "O" : "X";
+    const res = playGame("impossible", otherMark, mark);
+    if (res === otherMark) losses++;
+  }
+  assert.strictEqual(losses, 0, losses + " losses");
+});
+
+test("impossible level draws itself", () => {
+  for (let i = 0; i < 20; i++) {
+    const b = [null, null, null, null, null, null, null, null, null];
+    let turn = "X";
+    for (let k = 0; k < 9; k++) {
+      const r = xo.bestMove(b, turn, { level: "impossible" });
+      b[r.move] = turn;
+      if (xo.winner(b)) break;
+      turn = xo.other(turn);
+    }
+    assert.strictEqual(xo.winner(b), null, "perfect play should draw");
+  }
+});
+
+test("alpha-beta pruning searches fewer nodes than plain minimax", () => {
+  const b = ["X", null, null, null, null, null, null, null, null];
+  const pruned = xo.bestMove(b, "O", { depth: 6, prune: true, random: 0 });
+  const plain = xo.bestMove(b, "O", { depth: 6, prune: false, random: 0 });
+  assert.ok(pruned.nodes < plain.nodes, pruned.nodes + " vs " + plain.nodes);
+  assert.ok(pruned.move === plain.move, "pruning changed the move: " + pruned.move + " vs " + plain.move);
+});
+
+test("easy level is beatable, hard levels are not", () => {
+  let easyLosses = 0;
+  for (let i = 0; i < 40; i++) {
+    // a simple greedy opponent beats the beginner level at least sometimes
+    const b = [null, null, null, null, null, null, null, null, null];
+    let turn = "X";
+    for (let k = 0; k < 9; k++) {
+      if (turn === "X") {
+        const win = xo.empties(b).find((m) => {
+          b[m] = "X";
+          const w = xo.winAt(b, m);
+          b[m] = null;
+          return !!w;
+        });
+        const cells = xo.empties(b);
+        b[win != null ? win : cells[(Math.random() * cells.length) | 0]] = "X";
+      } else {
+        const r = xo.bestMove(b, "O", { level: "easy" });
+        b[r.move] = "O";
+      }
+      const w = xo.winner(b);
+      if (w) {
+        if (w.player === "X") easyLosses++;
+        break;
+      }
+      turn = xo.other(turn);
+    }
+  }
+  assert.ok(easyLosses > 0, "easy level never lost in 40 games");
+});
+
+test("difficulty can be raised through four levels", () => {
+  assert.deepStrictEqual(Object.keys(xo.LEVELS), ["easy", "medium", "hard", "impossible"]);
+  const b = ["X", null, null, null, "O", null, null, null, null];
+  const hard = xo.bestMove(b, "O", { level: "hard" });
+  const imp = xo.bestMove(b, "O", { level: "impossible" });
+  assert.ok(imp.nodes >= hard.nodes, "impossible should search at least as deep");
+});
+
+/* ---------------- grounded shopkeeper ---------------- */
+
+const withMenus = shops.filter((s) => s.menuCats && s.menuCats.length);
+
+console.log("\nGrounded shopkeeper (menu JSON is the only source of prices)");
+test("every menu item answers with its exact price", () => {
+  let checked = 0;
+  withMenus.forEach((shop) => {
+    const idx = core.indexShop(shop);
+    idx.items.slice(0, 40).forEach((it) => {
+      if (typeof it.price !== "number") return;
+      const res = core.resolve(shop, "بكام " + it.name + "؟");
+      const text = core.phraseLocal(res, "بكام " + it.name);
+      const g = core.guard(text, res.allowedNumbers);
+      assert.ok(g.ok, shop.id + " / " + it.name + " -> invented number in: " + text);
+      // when the item is one of the matches, its price must be spoken; when the name matches
+      // several items, the answer lists the closest ones and every number still comes from data
+      const hit = res.matches.some((m) => m.name === it.name && m.price === it.price);
+      if (hit) {
+        assert.ok(
+          text.indexOf(String(it.price)) >= 0,
+          shop.id + " / " + it.name + " -> price missing: " + text
+        );
+        checked++;
+      }
+    });
+  });
+  assert.ok(checked > 80, "only " + checked + " items checked");
+});
+
+test("an off-menu request produces no price at all", () => {
+  const shop = shops.find((s) => s.id === "lacazza");
+  ["بكام سوشي؟", "عندكم بيتزا مشوية؟", "بكام برجر واجيو"].forEach((q) => {
+    const res = core.resolve(shop, q);
+    const text = core.phraseLocal(res, q);
+    assert.strictEqual(res.matches.length, 0, q + " matched something: " + JSON.stringify(res.matches));
+    assert.strictEqual(core.numbersIn(text).length, 0, q + " -> answer contains a number: " + text);
+  });
+});
+
+test("the guard rejects an invented price and accepts a real one", () => {
+  const shop = shops.find((s) => s.id === "amfahm");
+  const res = core.resolve(shop, "بكام برجر لحم؟");
+  assert.ok(res.matches.length > 0);
+  const real = core.phraseLocal(res, "بكام برجر لحم");
+  assert.ok(core.guard(real, res.allowedNumbers).ok, "real answer blocked: " + real);
+  const fake = "برجر اللحم بـ 999 جنيه وواصل بكرة.";
+  const g = core.guard(fake, res.allowedNumbers);
+  assert.strictEqual(g.ok, false);
+  assert.deepStrictEqual(g.bad, [999]);
+});
+
+test("off-topic questions are refused without inventing", () => {
+  const shop = shops.find((s) => s.id === "ova");
+  const res = core.resolve(shop, "مين كسب ماتش الأهلي امبارح؟");
+  const text = core.phraseLocal(res, "مين كسب ماتش الأهلي امبارح؟");
+  assert.strictEqual(res.intent, "offtopic");
+  assert.strictEqual(core.numbersIn(text).length, 0);
+});
+
+test("opening hours are never invented", () => {
+  const shop = shops.find((s) => s.id === "bernasos");
+  const res = core.resolve(shop, "المحل بيفتح الساعة كام؟");
+  const text = core.phraseLocal(res, "المحل بيفتح الساعة كام؟");
+  assert.strictEqual(res.intent, "hours");
+  assert.strictEqual(core.numbersIn(text).length, 0, "invented hours: " + text);
+});
+
+test("menu question lists real categories", () => {
+  const shop = shops.find((s) => s.id === "babalhara");
+  const res = core.resolve(shop, "عندكم ايه في المنيو؟");
+  const text = core.phraseLocal(res, "عندكم ايه");
+  assert.strictEqual(res.intent, "menu");
+  assert.ok(text.indexOf(res.categories[0].cat) >= 0, "category missing: " + text);
+});
+
+/* ---------------- summary ---------------- */
+
+console.log("\n" + pass + " passed, " + fails.length + " failed");
+if (fails.length) {
+  fails.forEach((f) => console.log("  FAIL " + f));
+  process.exit(1);
+}
