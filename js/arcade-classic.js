@@ -75,6 +75,60 @@
     }, true);
   }
 
+  /* Gridora AI — fix 2: the hub's XO row opens the local AI board
+     (minimax + alpha-beta, four levels) instead of the old in-game board. */
+  var AI_GAMES = { xo: { url: "./games/xo.html", title: "إكس أو — ذكاء محلي" } };
+
+  function openAiGame(desk, id) {
+    var spec = AI_GAMES[id];
+    if (!spec) return;
+    var prev = desk.style.display;
+    var wrap = document.createElement("div");
+    wrap.setAttribute("data-ai-game", id);
+    wrap.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:#080a0e;display:flex;flex-direction:column;direction:rtl";
+    var bar = document.createElement("div");
+    bar.style.cssText = "display:flex;align-items:center;gap:10px;padding:10px 12px;background:#101623;border-bottom:1px solid #232a33;flex:0 0 auto";
+    var back = document.createElement("button");
+    back.type = "button";
+    back.setAttribute("data-ai-back", "1");
+    back.textContent = "→ رجوع للألعاب";
+    back.style.cssText = "border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;border-radius:20px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;flex:0 0 auto";
+    var ttl = document.createElement("div");
+    ttl.textContent = spec.title;
+    ttl.style.cssText = "font-weight:900;font-size:14px;color:#e6d9ff";
+    bar.appendChild(back);
+    bar.appendChild(ttl);
+    var fr = document.createElement("iframe");
+    fr.src = spec.url;
+    fr.setAttribute("allow", "autoplay");
+    fr.setAttribute("title", spec.title);
+    fr.style.cssText = "flex:1;width:100%;border:0;display:block;background:#0c1119";
+    wrap.appendChild(bar);
+    wrap.appendChild(fr);
+    document.body.appendChild(wrap);
+    desk.style.display = "none";
+    back.addEventListener("click", function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      desk.style.display = prev;
+    });
+  }
+
+  function routeHub(el) {
+    var list = el.querySelector("[data-list]");
+    if (!list || list.getAttribute("data-gr-route") === "1") return;
+    list.setAttribute("data-gr-route", "1");
+    list.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+      if (!btn || !list.contains(btn)) return;
+      if (/إكس\s*أو/.test(btn.innerText || "")) {
+        e.preventDefault();
+        e.stopPropagation();
+        openAiGame(el, "xo");
+        return;
+      }
+    }, true);
+  }
+
   function patchArcade() {
     var api = window.__city;
     if (!api || !api.arcadeApi) return false;
@@ -86,6 +140,7 @@
       var out = orig.apply(this, arguments);
       try { injectInto(el); } catch (e) {}
       try { guardHub(el); } catch (e) {}
+      try { routeHub(el); } catch (e) {}
       return out;
     };
     A.__grClassicWrapped = 1;
