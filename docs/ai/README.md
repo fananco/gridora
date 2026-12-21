@@ -83,3 +83,5 @@ node tests/ai.test.js        # A* + alpha-beta + حارس الأسعار على 
 - **إكس أو في الأركيد جوه اللعبة** سايب زي ما هو (نسخة أفنان). الجديد صفحة `games/xo.html` ومضافة
   ككارت في الأركيد. لو عايز تبدّل القديم: `node tools/patch-street.js --arcade-xo`.
 - مفيش بوت شطرنج جديد — اللعبة فيها محرك شطرنج بـ alpha-beta بالفعل من قبل، فمكررناهوش.
+
+- الفرع الحالي: `ai/gridora-ai-layer` على `fananco/gridora`، ومعاه نسخة محلية على `Basel-Nada` للطوارئ.
