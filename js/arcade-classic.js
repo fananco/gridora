@@ -126,7 +126,35 @@
         openAiGame(el, "xo");
         return;
       }
+      setTimeout(function () { isolateGame(el); }, 0);
     }, true);
+  }
+
+  /* Gridora AI — fix 3: a chosen game fills the screen on its own and its
+     back button brings the list back. */
+  function isolateGame(desk) {
+    var frame = desk.querySelector("iframe");
+    if (!frame) return;
+    var hidden = [];
+    var node = frame;
+    while (node && node !== desk) {
+      var parent = node.parentNode;
+      if (!parent) break;
+      var sibs = [].slice.call(parent.children);
+      for (var i = 0; i < sibs.length; i++) {
+        var c = sibs[i];
+        if (c === node || c.style.display === "none") continue;
+        hidden.push(c);
+        c.style.display = "none";
+      }
+      node = parent;
+    }
+    if (!hidden.length) return;
+    var iv = setInterval(function () {
+      if (desk.contains(frame)) return;
+      clearInterval(iv);
+      for (var j = 0; j < hidden.length; j++) hidden[j].style.display = "";
+    }, 400);
   }
 
   function patchArcade() {
