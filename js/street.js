@@ -34256,7 +34256,8 @@ function Pf(e) {
         : C === 0 && (l.visit || 1) > 1
           ? "welcome" + ((l.visit || 1) >= 3 ? "3" : "2")
           : E[C];
-    et.say(l.shop.id, D, z[Math.min(C, z.length - 1)], l.muted);
+    /* Gridora AI: greetings go through the same voice chain as the replies */
+    grSpeak(l.shop.id, z[Math.min(C, z.length - 1)], l.muted);
   }
   let v = { el: null, input: null, out: null, btn: null, hist: [], busy: !1 };
   if (1) { /* Gridora AI: chat panel always available */
@@ -35091,7 +35092,7 @@ function Pf(e) {
       re = z
         ? z[D]
         : "\u0645\u0639 \u0627\u0644\u0633\u0644\u0627\u0645\u0629! \u0645\u0633\u062A\u0646\u064A\u064A\u0646\u0643 \u062A\u0627\u0646\u064A \u0642\u0631\u064A\u0628 \u{1F44B}";
-    ((l.farewell = re), (l.dlg = { line: 0, chars: 0, typed: !1 }), l.silent || et.say(C.id, "bye" + D, re, l.muted));
+    ((l.farewell = re), (l.dlg = { line: 0, chars: 0, typed: !1 }), l.silent || grSpeak(C.id, re, l.muted));
   }
   function laneY(dir) {
     return ot.y0 + (dir > 0 ? 0.75 : 0.25) * (ot.y1 - ot.y0);
