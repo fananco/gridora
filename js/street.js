@@ -27165,16 +27165,40 @@ function sn(e, t, i, r, a, n, s = {}) {
     o.wave && o.wave.isRunning() && o.wave.time > 2.2 && (o.wave.fadeOut(0.3), o.loco !== "walk" && o.idle.reset().fadeIn(0.3).play()),
     (function () {
       if (!o.walk) return;
-      if (!o.__logged || a - o.__logged > 1) { o.__logged = a; try { console.log("DUR " + e + " " + o.walk.getClip().duration + " a " + a + " wk " + (s.walk || 0) + " loco " + o.loco); } catch (_) {} }
       let wk = Math.max(0, Math.min(1, s.walk || 0)),
         want = wk > 0.05 ? "walk" : "idle";
       if (o.loco !== want) {
         o.loco = want;
         want === "walk"
-          ? (o.walk.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(0.16).play(), o.idle.fadeOut(0.16))
-          : (o.walk.fadeOut(0.2), o.idle.reset().fadeIn(0.2).play());
+          ? (o.walk.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(0.26).play(), o.idle.fadeOut(0.26))
+          : (o.walk.fadeOut(0.3), o.idle.reset().fadeIn(0.3).play());
       }
-      if (want === "walk") { if (typeof s.phase === "number") { let dur = (o.walk.getClip() && o.walk.getClip().duration) || 1, ph = (((s.phase + a * 1.15) % 1) + 1) % 1; o.walk.time = ph * dur; o.walk.setEffectiveTimeScale(1); o.walk.setEffectiveWeight(1); o.idle.setEffectiveWeight(0); o.mixer.update(0); } else { o.walk.setEffectiveTimeScale(0.85 + 0.85 * wk); } } else if (typeof s.phase === "number") { o.walk.setEffectiveWeight(0); o.idle.setEffectiveWeight(1); o.mixer.update(0); }
+      if (want === "walk") {
+        if (typeof s.phase === "number") {
+          /* Gridora AI: peds step at one constant cadence in every direction.
+             0.8 cycles/s = a 1.25 s stride, calm next to the old position-derived
+             phase which ran up to ~5 cycles/s walking east and nearly froze west. */
+          let dur = (o.walk.getClip() && o.walk.getClip().duration) || 1,
+            ph = (((s.phase + a * 0.8) % 1) + 1) % 1;
+          o.walk.time = ph * dur;
+          o.walk.setEffectiveTimeScale(1);
+          o.walk.setEffectiveWeight(1);
+          o.idle.setEffectiveWeight(0);
+          o.mixer.update(0);
+        } else {
+          /* player: ease the playback rate instead of snapping it, and run the
+             walk clip near its authored pace (1.05x = a 1.27 s cycle) */
+          let tgt = 0.62 + 0.43 * wk,
+            ts = typeof o.__ts === "number" ? o.__ts : tgt;
+          ts += (tgt - ts) * Math.min(1, c * 3.5);
+          o.__ts = ts;
+          o.walk.setEffectiveTimeScale(ts);
+        }
+      } else if (typeof s.phase === "number") {
+        o.walk.setEffectiveWeight(0);
+        o.idle.setEffectiveWeight(1);
+        o.mixer.update(0);
+      }
     })(),
     (o.root.visible = !0),
     (o.root.rotation.y = s.full ? s.yaw || 0 : (s.yaw || 0) * 0.6),
@@ -32977,6 +33001,17 @@ function ub(e, t, i, r) {
   })(l + Math.PI, "#26324a"),
     e.restore());
 }
+/* Gridora AI: one stable walk-cycle offset per pedestrian. */
+var __grPh = typeof WeakMap === "function" ? new WeakMap() : null;
+function qph(t) {
+  var p = __grPh ? __grPh.get(t) : t && t.__grPh;
+  if (typeof p !== "number") {
+    p = Math.random();
+    if (__grPh) __grPh.set(t, p);
+    else if (t) t.__grPh = p;
+  }
+  return p;
+}
 function pb(e, t, i) {
   if (_t.on && t.kind === "me") {
     (ub(e, t.x, t.y + 3, !0),
@@ -32984,7 +33019,7 @@ function pb(e, t, i) {
       e.beginPath(),
       e.rect(t.x - 60, t.y - 200, 120, 169),
       e.clip(),
-      sn(e, t.x - _t.face * 7, t.y + 3 + 20, 0.4, i, "me", { yaw: (_t.face * Math.PI) / 2, full: !0, talk: 0, walk: t.walk || 0 }),
+      sn(e, t.x - _t.face * 7, t.y + 3 + 20, 0.4, i, "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 }),
       e.restore(),
       e.save(),
       e.translate(t.x, t.y + 3),
@@ -33027,7 +33062,7 @@ function pb(e, t, i) {
     e.ellipse(t.x, t.y + 4, 24, 8, 0, 0, Math.PI * 2),
     e.fill(),
     e.restore());
-  sn(e, t.x, t.y + 3, 0.4, i, t.kind || "books", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0, phase: ((((t.x * 0.037 + t.y * 0.011) % 1) + 1) % 1) });
+  sn(e, t.x, t.y + 3, 0.4, i, t.kind || "books", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0, phase: qph(t) });
 }
 var fb = [
   { x: 260, y: 772, dir: 1, sp: 42, palette: { body: "#3d5a7a", skin: "#e8b98d", hair: "#241a14" } },
