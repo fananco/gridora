@@ -60,6 +60,7 @@
       tag: idx.tag,
       addr: idx.addr,
       offer: idx.offer,
+      npc: idx.npcName || (shop.npc && shop.npc.name) || "",
       cats: idx.cats.map(function (c) {
         return {
           cat: c.cat,

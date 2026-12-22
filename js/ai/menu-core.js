@@ -209,6 +209,10 @@
         prices.push(n);
       });
     });
+    // suggestions offered when nothing matched quote real prices from the same menu
+    idx.items.slice(0, 6).forEach(function (m) {
+      if (typeof m.price === "number" && isFinite(m.price)) prices.push(m.price);
+    });
 
     return {
       intent: intent,
@@ -270,7 +274,7 @@
     var m = res.matches || [];
 
     if (res.intent === "greeting") {
-      return "أهلاً بيك في " + name + "! أنا مساعد المحل. تحب تعرف إيه من المنيو؟";
+      return "أهلاً بيك في " + name + "! أنا " + (shop.npcName || "صاحب المكان") + ". تحب تعرف إيه من المنيو؟";
     }
     if (res.intent === "thanks") {
       return "العفو! لو عايز تعرف سعر أي حاجة في " + name + " أنا موجود.";
@@ -297,6 +301,11 @@
     }
     if (res.intent === "location") {
       return shop.addr ? name + " في " + shop.addr + "." : "العنوان مش متسجل في بيانات " + name + " عندي.";
+    }
+
+    if (/مش عايز|مش عاوز|مش محتاج|لا شكرا|لا شكرًا|مفيش داعي/.test(question || "")) {
+      return "تمام يا فندم، تحت أمرك في أي وقت. " +
+        (shop.offer ? "لو حبيت، عندنا " + shop.offer : "تحب تشوف العرض اللي عندنا؟");
     }
 
     if (m.length) {
@@ -334,10 +343,14 @@
       );
     }
 
-    return (
-      "أنا مساعد " + name + " بس — أقدر أساعدك في المنيو والأسعار والطلبات، " +
-      "ومش هقول أي سعر مش موجود في بيانات المحل."
-    );
+    var who = shop.npcName || "صاحب المكان";
+    if (/أحسن|ولا|افضل|أفضل|يفرق/.test(question || "") && (res.sample || []).length >= 2) {
+      var a = res.sample[0];
+      var b = res.sample[1];
+      return who + " هنا. " + a.name + " بـ " + egp(a.price) + " و" + b.name + " بـ " + egp(b.price) +
+        ". على حسب مزاجك: تحب أجربلك أنهي واحد؟";
+    }
+    return who + " تحت أمرك في " + name + ". اسألني عن أي حاجة في المنيو وأنا أقولك سعرها وأجهزهالك.";
   }
 
   /* ---------- fact card for the LLM prompt ---------- */

@@ -34,6 +34,7 @@ const MOCK = process.env.GRIDORA_LLM_MOCK || ""; // "invent" | "good" — test h
 /* Repeat questions must not spend quota: same shop + same question + same last
    turn returns the stored reply for half an hour. */
 const CACHE = new Map();
+let GREET_TICK = 0;
 const CACHE_TTL = 30 * 60 * 1000;
 function cacheKey(shopId, question, history) {
   const last = (history || []).filter(function (h) { return h && h.text; }).slice(-1)[0];
@@ -87,15 +88,37 @@ function pickShop(body) {
   return { id: id, name: id, cats: [] };
 }
 
-const SYSTEM = [
-  "أنت شخصية بائع مصري في محل حقيقي داخل لعبة Gridora.",
-  "بتتكلم بالعامية المصرية، ردودك قصيرة (سطرين بحد أقصى) وودودة.",
-  "قاعدة صارمة: كل رقم وكل سعر وكل منتج لازم يكون موجود حرفيًا في «بيانات المحل» اللي جاية.",
-  "لو السؤال عن حاجة مش في البيانات، قول إنها مش موجودة في المنيو واسأله عن حاجة تانية.",
-  "متخترعش أسعار ولا مواعيد ولا عروض. لو مش موجودة في البيانات قول إنك مش متأكد.",
-].join("\n");
+const OPENERS = [
+  "ابدأ بترحيب قصير جدًا من عندك، من غير ما تكرر «يا هلا» في كل مرة.",
+  "ابدأ على طول بالرد من غير ترحيب لو الزبون سأل سؤال محدد.",
+  "ابدأ بجملة قصيرة تخص اللي طلبه، مش ترحيب عام.",
+];
 
-async function callGemini(facts, question, history, strict) {
+function systemFor(shop) {
+  const npc = (shop && shop.npc) || "";
+  const name = (shop && shop.name) || "";
+  const tag = (shop && shop.tag) || "";
+  const offer = (shop && shop.offer) || "";
+  const who = npc ? "اسمك " + npc + " وانت " + (tag || "صاحب المكان") + " في " + name + "." : "انت " + (tag || "صاحب المكان") + " في " + name + ".";
+  return [
+    who,
+    "بتتكلم مصري طبيعي زي صاحب محل حقيقي، ردودك قصيرة (سطرين بحد أقصى) ودافية ومش رسمية.",
+    "قاعدة صارمة: كل رقم وكل سعر وكل منتج لازم يكون موجود حرفيًا في «بيانات المحل» اللي جاية.",
+    "متخترعش أسعار ولا مواعيد ولا عروض، ومتقولش إنك مش متأكد من حاجة موجودة في البيانات.",
+    "لو طلب حاجة مش في المنيو، قوله بلطف إنها مش عندك واقترح أقرب حاجة موجودة فعلًا.",
+    "لو قال «غالي»، طمنه إن السعر من المنيو واذكر المقاس أو اللي بتحبه فيه، من غير ما تخترع خصم.",
+    "لو قال «مش عايز» أو رفض، متزنش عليه: اقترح بديل واحد بس واسأله.",
+    "لو طلب كمية، أكدها بالرقم اللي في البيانات واسأله عن الإضافات.",
+    "لو سأل يقارن صنفين، قارن بينهم من البيانات في سطر واحد وقول رأيك كمحل.",
+    offer ? "في عرض حالي: " + offer + " — اذكره لو مناسب للسؤال." : "",
+    "دائمًا اختم بسؤال صغير يقرّب الخطوة الجاية (تحب أجهزه؟ تحب أضيف حاجة معاه؟).",
+    "ممنوع تمامًا إنك تقول إنك نموذج أو بوت أو ذكاء اصطناعي أو نسخة تجريبية أو ديمو، وممنوع تشرح إنك بتشتغل إزاي. انت صاحب المحل وخلاص.",
+    "لو الزبون بيتكلم عادي، رد عليه كلام بشري قصير واسأله سؤال.",
+    OPENERS[Math.floor(Math.random() * OPENERS.length)],
+  ].filter(Boolean).join("\n");
+}
+
+async function callGemini(facts, question, history, strict, shop) {
   if (MOCK) {
     // test hook: "invent" returns a reply with a price that is NOT in the menu
     if (MOCK === "invent") return "تمام يا فندم، الطلب ده بـ 999 جنيه وواصل بكرة الصبح.";
@@ -131,7 +154,7 @@ async function callGemini(facts, question, history, strict) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
+      systemInstruction: { parts: [{ text: systemFor(shop) }] },
       contents: turns,
       generationConfig: { temperature: strict ? 0.2 : 0.5, maxOutputTokens: 220 },
     }),
@@ -149,20 +172,39 @@ async function callGemini(facts, question, history, strict) {
 /* When the customer is clearly ordering one menu item, the answer carries an
    action the page executes (it puts the item in that shop's cart). Prices in the
    action come from the menu, never from the model. */
-function orderAction(res) {
+const QTY_WORDS = {
+  "واحد": 1, "اتنين": 2, "إتنين": 2, "اثنين": 2, "تلاتة": 3, "ثلاثة": 3, "٣": 3,
+  "اربعة": 4, "أربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7, "تمانية": 8, "تسعة": 9, "عشرة": 10
+};
+
+function qtyFrom(question) {
+  const q = String(question || "");
+  const digits = q.match(/(?:^|\s)([0-9]{1,2})(?:\s|$)/);
+  if (digits) {
+    const n = parseInt(digits[1], 10);
+    if (n >= 1 && n <= 20) return n;
+  }
+  for (const w of Object.keys(QTY_WORDS)) {
+    if (q.indexOf(w) >= 0) return QTY_WORDS[w];
+  }
+  return 1;
+}
+
+function orderAction(res, question) {
   if (!res || res.intent !== "order") return null;
   const m = (res.matches || [])[0];
   if (!m || typeof m.price !== "number" || !isFinite(m.price)) return null;
   if ((res.matches || []).length !== 1) return null;
-  return { type: "order", item: m.name, price: m.price, qty: 1 };
+  return { type: "order", item: m.name, price: m.price, qty: qtyFrom(question) };
 }
 
 async function handle(body) {
   const shop = pickShop(body);
+  if (shop && !shop.npc && body.menuData && body.menuData.npc) shop.npc = body.menuData.npc;
   const question = String(body.question || "").slice(0, 400);
   const idx = core.indexShop(shop);
   const res = core.resolve(idx, question);
-  const action = orderAction(res);
+  const action = orderAction(res, question);
   const facts = core.factCard(res, idx);
   const allowed = res.allowedNumbers;
 
@@ -177,13 +219,16 @@ async function handle(body) {
 
   if (!KEY && !MOCK) return local;
 
+  const isGreeting = /السلام|ازيك|إزيك|هاي|هلا|صباح|مساء|hi\b|hello/i.test(question);
   const ck = cacheKey(idx.id || shop.id || "", question, body.history);
-  const cached = cacheGet(ck);
-  if (cached) return Object.assign({}, cached, { cached: true });
+  if (!isGreeting) {
+    const cached = cacheGet(ck);
+    if (cached) return Object.assign({}, cached, { cached: true });
+  }
 
   let text = "";
   try {
-    text = await callGemini(facts, question, body.history, false);
+    text = await callGemini(facts, question, body.history, false, shop);
   } catch (e) {
     const msg = String((e && e.message) || "");
     const quota = /429|quota|RESOURCE_EXHAUSTED|rate/i.test(msg);
@@ -200,7 +245,7 @@ async function handle(body) {
   if (!check.ok) {
     retried = true;
     try {
-      const second = await callGemini(facts, question, body.history, true);
+      const second = await callGemini(facts, question, body.history, true, shop);
       const check2 = core.guard(second, allowed);
       if (check2.ok) {
         text = second;
@@ -230,7 +275,7 @@ async function handle(body) {
     guard: { ok: true, blocked: false, bad: [], numbers: check.numbers, retried: retried },
     intent: res.intent,
   };
-  cachePut(ck, out);
+  if (!isGreeting) cachePut(ck, out);
   return out;
 }
 
