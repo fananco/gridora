@@ -34266,7 +34266,7 @@ function Pf(e) {
       (C.className = "sh-ask"),
       (C.style.cssText = "display:none;margin-top:10px;font-family:inherit"),
       (C.innerHTML =
-        '<div data-out style="min-height:20px;padding:10px 12px;border-radius:12px;background:#12161d;color:#fff;font-size:15px;line-height:1.7;margin-bottom:8px;display:none"></div><div style="display:flex;gap:8px"><input data-in maxlength="200" placeholder="\u0627\u0633\u0623\u0644 \u0627\u0644\u0634\u062E\u0635\u064A\u0629: \u0639\u0646\u062F\u0643\u0645 \u0625\u064A\u0647\u061F" style="flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid #3a4150;background:#0b0d12;color:#fff;font-size:15px;font-family:inherit"/><button data-btn style="padding:0 18px;border-radius:12px;border:0;background:#7fd6c4;color:#08110f;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer">\u0627\u0633\u0623\u0644</button></div><button data-retry style="display:none;margin:6px 0;padding:8px 16px;border-radius:10px;border:1px solid #7fd6c4;background:transparent;color:#7fd6c4;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">\u062D\u0627\u0648\u0644 \u062A\u0627\u0646\u064A</button><div style="margin-top:6px;font-size:11px;opacity:.6;color:inherit">\u0627\u0644\u0631\u062F \u0648\u0627\u0644\u0635\u0648\u062A \u0645\u0648\u0644\u0651\u062F\u064A\u0646 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A \u0645\u0646 \u0628\u064A\u0627\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629\u060C \u0648\u0645\u0645\u0643\u0646 \u064A\u063A\u0644\u0637.</div>'),
+        '<div data-out style="min-height:20px;padding:10px 12px;border-radius:12px;background:#12161d;color:#fff;font-size:15px;line-height:1.7;margin-bottom:8px;display:none"></div><div style="display:flex;gap:8px"><input data-in maxlength="200" placeholder="\u0627\u0633\u0623\u0644 \u0627\u0644\u0634\u062E\u0635\u064A\u0629: \u0639\u0646\u062F\u0643\u0645 \u0625\u064A\u0647\u061F" style="flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid #3a4150;background:#0b0d12;color:#fff;font-size:15px;font-family:inherit"/><button data-btn style="padding:0 18px;border-radius:12px;border:0;background:#7fd6c4;color:#08110f;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer">\u0627\u0633\u0623\u0644</button></div><button data-retry style="display:none;margin:6px 0;padding:8px 16px;border-radius:10px;border:1px solid #7fd6c4;background:transparent;color:#7fd6c4;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer">\u062D\u0627\u0648\u0644 \u062A\u0627\u0646\u064A</button>'),
       e.appendChild(C),
       (v.el = C),
       (v.input = C.querySelector("[data-in]")),
@@ -34381,7 +34381,7 @@ function Pf(e) {
         '<span style="font-size:9px;opacity:.6;color:#fff;max-width:110px;text-align:center;line-height:1.6">' +
         (C.arcade
           ? "\u0645\u062D\u0644 \u0645\u0646 \u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628"
-          : "\u0627\u0644\u0645\u062D\u0644 \u062D\u0642\u064A\u0642\u064A \xB7 \u0645\u0634 \u0634\u0631\u064A\u0643 \u0641\u064A \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628") +
+          : "") +
         "</span>"),
       (b.el.innerHTML =
         '<button type="button" data-rail-toggle title="\u0623\u0632\u0631\u0627\u0631 \u0627\u0644\u0645\u062D\u0644 (\u0641\u062A\u062D/\u0642\u0641\u0644)" aria-label="\u0623\u0632\u0631\u0627\u0631 \u0627\u0644\u0645\u062D\u0644" style="' +
@@ -35724,7 +35724,7 @@ function Pf(e) {
     let z =
         "\u0623\u0647\u0644\u0627\u064B \u0628\u064A\u0643\u064A \u0641\u064A " +
         C.name +
-        "! \u0623\u0646\u0627 \u0634\u062E\u0635\u064A\u0629 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0641\u064A " +
+        "! \u0623\u0646\u0627 فريق المكان \u0641\u064A " +
         (C.id === "ova" ? "\u0627\u0644\u0644\u0639\u0628\u0629 \u062F\u064A" : "\u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628") +
         ". \u0627\u0644\u0645\u062D\u0644 \u0646\u0641\u0633\u0647 \u062D\u0642\u064A\u0642\u064A\u060C \u0644\u0643\u0646 \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0644\u064A \u062C\u0627\u064A \u0645\u062C\u0631\u062F \u0645\u062B\u0627\u0644.",
       D = l.visit || 1,
@@ -35870,7 +35870,7 @@ function Pf(e) {
       i.beginPath(),
       i.arc(r - te - 6, Ue / 2, 4.5, 0, Math.PI * 2),
       i.fill(),
-      ut(i, "\u0641\u064A\u062F\u064A\u0648 \u062A\u0631\u062D\u064A\u0628\u064A \xB7 \u062A\u062C\u0631\u064A\u0628\u064A", r - te - 18, Ue / 2 + 4.5, {
+      ut(i, "فيديو ترحيبي", r - te - 18, Ue / 2 + 4.5, {
         size: 12,
         weight: 700,
         color: "rgba(255,255,255,0.85)",
