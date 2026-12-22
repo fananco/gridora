@@ -27158,7 +27158,7 @@ function sn(e, t, i, r, a, n, s = {}) {
     (VS(n), Fo(e, t, i, r, a, n, s));
     return;
   }
-  let c = Math.min(0.1, Math.max(0, a - (o.lastT || a - 0.016)));
+  let c = o.lastT === a ? 0 : Math.min(0.1, Math.max(0, a - (o.lastT || a - 0.016)));
   ((qp = a),
     (o.lastT = a),
     o.mixer.update(c),
@@ -27173,7 +27173,7 @@ function sn(e, t, i, r, a, n, s = {}) {
           ? (o.walk.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(0.16).play(), o.idle.fadeOut(0.16))
           : (o.walk.fadeOut(0.2), o.idle.reset().fadeIn(0.2).play());
       }
-      if (want === "walk") o.walk.setEffectiveTimeScale(0.85 + 0.85 * wk);
+      if (want === "walk") { o.walk.setEffectiveTimeScale(0.45 + 0.35 * wk); if (typeof s.phase === "number") { let dur = (o.walk.getClip() && o.walk.getClip().duration) || 1, ph = (((s.phase + a * 0.75) % 1) + 1) % 1; o.walk.time = ph * dur; o.walk.setEffectiveWeight(1); o.idle.setEffectiveWeight(0); o.mixer.update(0); } } else if (typeof s.phase === "number") { o.walk.setEffectiveWeight(0); o.idle.setEffectiveWeight(1); o.mixer.update(0); }
     })(),
     (o.root.visible = !0),
     (o.root.rotation.y = s.full ? s.yaw || 0 : (s.yaw || 0) * 0.6),
@@ -33026,7 +33026,7 @@ function pb(e, t, i) {
     e.ellipse(t.x, t.y + 4, 24, 8, 0, 0, Math.PI * 2),
     e.fill(),
     e.restore());
-  sn(e, t.x, t.y + 3, 0.4, i, t.kind || "books", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 });
+  sn(e, t.x, t.y + 3, 0.4, i, t.kind || "books", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0, phase: ((((t.x * 0.037 + t.y * 0.011) % 1) + 1) % 1) });
 }
 var fb = [
   { x: 260, y: 772, dir: 1, sp: 42, palette: { body: "#3d5a7a", skin: "#e8b98d", hair: "#241a14" } },
