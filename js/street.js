@@ -32931,9 +32931,9 @@ function hb(e,t) {
 var _t = { on: !1, rot: 0, face: 1, ph: 0 };
 function ub(e, t, i, r) {
   let a = _t.face,
-    n = 15,
-    s = 30;
-  (e.save(), e.translate(t, i), e.scale(a, 1), (e.fillStyle = "rgba(0,0,0,0.28)"), e.beginPath(), e.ellipse(0, 1, 30, 5, 0, 0, 7), e.fill());
+    n = 18,
+    s = 40;
+  (e.save(), e.translate(t, i), e.scale(a, 1), (e.fillStyle = "rgba(0,0,0,0.28)"), e.beginPath(), e.ellipse(0, 1, 38, 6, 0, 0, 7), e.fill());
   let o = (m) => {
     ((e.strokeStyle = "#11151c"),
       (e.lineWidth = 3.2),
@@ -33018,9 +33018,9 @@ function pb(e, t, i) {
     (ub(e, t.x, t.y + 3, !0),
       e.save(),
       e.beginPath(),
-      e.rect(t.x - 60, t.y - 200, 120, 169),
+      e.rect(t.x - 76, t.y - 230, 152, 206),
       e.clip(),
-      sn(e, t.x - _t.face * 7, t.y + 3 + 20, 0.4, i, "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 }),
+      sn(e, t.x - _t.face * 9, t.y + 3 + 18, 0.56, i, "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 }),
       e.restore(),
       e.save(),
       e.translate(t.x, t.y + 3),
@@ -33840,6 +33840,16 @@ function Pf(e) {
       K("\u0646\u0632\u0644\u062A\u064A \u00B7 E \u062A\u0631\u0643\u0628\u064A \u062A\u0627\u0646\u064A"));
   }
   function toggleVeh(kind) {
+    /* Gridora AI: the bicycle is not a vehicle in l.ride, it is the _t.on pose,
+       so mounting a moto/car used to leave the bicycle pose on underneath.
+       Every ride now releases the others first. */
+    if (_t.on) {
+      _t.on = false;
+      try {
+        var bb = document.querySelector('[aria-label*="\u0627\u0644\u0639\u062c\u0644\u0629"]');
+        bb && (bb.style.borderColor = "#3a4150");
+      } catch (e) {}
+    }
     if (l.ride) {
       let same = l.ride.kind === kind;
       Vd();
@@ -34606,6 +34616,7 @@ function Pf(e) {
         "font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid #3a4150;background:rgba(16,20,28,0.88);color:#fff;font-weight:800;font-size:15px;padding:4px 8px;"),
       C.addEventListener("click", (z) => {
         (z.stopPropagation(),
+          l.ride && Vd(),
           (_t.on = !_t.on),
           (C.style.borderColor = _t.on ? "#7fd6c4" : "#3a4150"),
           K(
@@ -34969,7 +34980,9 @@ function Pf(e) {
       let z = l.player,
         D = 0,
         re = 0,
-        oe = 105, /* Gridora AI: 340 was ~19 km/h; 105 px/s reads as a person walking */
+        /* Gridora AI: 105 px/s is a person walking. The bicycle is its own ride
+           type (the _t.on flag, drawn by ub/pb), so it gets its own speed. */
+        oe = _t.on ? 380 : 105,
         px0 = z.x,
         py0 = z.y;
       if (
