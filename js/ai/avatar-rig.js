@@ -210,8 +210,11 @@
       var qa = new Float32Array(4), pa = new Float32Array(3), accQ = new Float32Array(4), accP = new Float32Array(3);
       for (var ji = 0; ji < nJ; ji++) {
         var nd = joints[ji], t = rest[nd].t, q = rest[nd].q, first = true, wsum = 0;
-        var names = ["idle", "walk", "run"];
-        for (var ci = 0; ci < 3; ci++) {
+        /* every loaded clip has to be blended, including "sit": the hardcoded
+           idle/walk/run list left the seated clip unsampled, so a riding player
+           was drawn in the rest (standing) pose. */
+        var names = Object.keys(clips);
+        for (var ci = 0; ci < names.length; ci++) {
           var name = names[ci], cl = clips[name];
           if (!cl) continue;
           var w = (WEIGHTS[name] || 0) / total;
