@@ -27174,7 +27174,7 @@ function sn(e, t, i, r, a, n, s = {}) {
           ? (o.walk.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).fadeIn(0.16).play(), o.idle.fadeOut(0.16))
           : (o.walk.fadeOut(0.2), o.idle.reset().fadeIn(0.2).play());
       }
-      if (want === "walk") { if (typeof s.phase === "number") { let dur = (o.walk.getClip() && o.walk.getClip().duration) || 1, ph = (((s.phase + a * 0.6) % 1) + 1) % 1; o.walk.time = ph * dur; o.walk.setEffectiveTimeScale(1); o.walk.setEffectiveWeight(1); o.idle.setEffectiveWeight(0); o.mixer.update(0); } else { o.walk.setEffectiveTimeScale(0.85 + 0.85 * wk); } } else if (typeof s.phase === "number") { o.walk.setEffectiveWeight(0); o.idle.setEffectiveWeight(1); o.mixer.update(0); }
+      if (want === "walk") { if (typeof s.phase === "number") { let dur = (o.walk.getClip() && o.walk.getClip().duration) || 1, ph = (((s.phase + a * 1.15) % 1) + 1) % 1; o.walk.time = ph * dur; o.walk.setEffectiveTimeScale(1); o.walk.setEffectiveWeight(1); o.idle.setEffectiveWeight(0); o.mixer.update(0); } else { o.walk.setEffectiveTimeScale(0.85 + 0.85 * wk); } } else if (typeof s.phase === "number") { o.walk.setEffectiveWeight(0); o.idle.setEffectiveWeight(1); o.mixer.update(0); }
     })(),
     (o.root.visible = !0),
     (o.root.rotation.y = s.full ? s.yaw || 0 : (s.yaw || 0) * 0.6),
@@ -34933,7 +34933,7 @@ function Pf(e) {
       let z = l.player,
         D = 0,
         re = 0,
-        oe = _t.on ? 340 : 190,
+        oe = 105, /* Gridora AI: 340 was ~19 km/h; 105 px/s reads as a person walking */
         px0 = z.x,
         py0 = z.y;
       if (

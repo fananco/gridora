@@ -19,7 +19,7 @@
   var STEP = 40;
   var CROSSINGS = [1240, 1360]; // the cross street (ot.x0..ot.x1), snapped to lane nodes
   var MAX_AGENTS = 12;
-  var SPEED = 150; // px/s walking speed for AI peds
+  var SPEED = 105; // px/s walking speed for AI peds (~1.6 m/s at this street scale)
 
   var g = {
     graph: null,
@@ -31,7 +31,7 @@
     searches: 0,
     overlay: null,
     hud: null,
-    showPaths: true,
+    showPaths: (function () { try { return localStorage.getItem("gr-ai-paths") === "1"; } catch (e) { return false; } })(),
     enabled: true,
     attached: false,
   };
@@ -501,6 +501,7 @@
       t.onclick = function (e) {
         e.stopPropagation();
         g.showPaths = !g.showPaths;
+        try { localStorage.setItem("gr-ai-paths", g.showPaths ? "1" : "0"); } catch (e) {}
         updateHud();
       };
   }
@@ -587,7 +588,11 @@
     },
     togglePaths: function (v) {
       g.showPaths = v == null ? !g.showPaths : !!v;
+      try { localStorage.setItem("gr-ai-paths", g.showPaths ? "1" : "0"); } catch (e) {}
       updateHud();
+    },
+    pathsOn: function () {
+      return !!g.showPaths;
     },
     agents: function () {
       return g.agents;

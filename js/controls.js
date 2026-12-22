@@ -146,6 +146,33 @@
       '<button type="button" data-mode="joy" style="flex:1;min-width:0;padding:9px 6px;border-radius:10px;border:1px solid #3a4150;background:#151a24;color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer">عصا التحكم</button>' +
       "</div>" +
       '<div style="font-size:11px;opacity:.62;line-height:1.7;margin-top:7px">بيتحفظ على جهازك. على الكمبيوتر: الأسهم أو WASD.</div>';
+    var paths = document.createElement("div");
+    paths.style.cssText = "margin-top:10px;padding-top:9px;border-top:1px solid #232a36";
+    paths.innerHTML =
+      '<div style="display:flex;align-items:center;gap:8px">' +
+      '<span style="flex:1;font-size:12.5px;font-weight:800">خط مسارات الوكلاء</span>' +
+      '<button type="button" data-gr-paths style="min-width:74px;padding:7px 10px;border-radius:9px;border:1px solid #3a4150;background:#151a24;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer">مقفول</button>' +
+      '</div>' +
+      '<div style="font-size:10.5px;opacity:.6;line-height:1.6;margin-top:6px">الخط المتقطع اللي بيوضح مسار كل وكيل. مقفول افتراضيًا، وبيتحفظ على جهازك.</div>';
+    d.appendChild(paths);
+    var pbtn = paths.querySelector("[data-gr-paths]");
+    function paintPaths() {
+      var on = false;
+      try { on = !!(window.GRAI && window.GRAI.pathsOn && window.GRAI.pathsOn()); } catch (e) {}
+      pbtn.textContent = on ? "مفتوح" : "مقفول";
+      pbtn.style.background = on ? "#7fd6c4" : "#151a24";
+      pbtn.style.color = on ? "#08110f" : "#fff";
+      pbtn.style.borderColor = on ? "#7fd6c4" : "#3a4150";
+    }
+    pbtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      try { if (window.GRAI && window.GRAI.togglePaths) window.GRAI.togglePaths(); } catch (e) {}
+      paintPaths();
+    });
+    paintPaths();
+    setInterval(paintPaths, 1200);
+
     var btns = d.querySelectorAll("[data-mode]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function (ev) {
