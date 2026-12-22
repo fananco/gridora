@@ -9,7 +9,7 @@
   window.__GRIDORA_MINIMAP__ = 1;
 
   var SIZE = 104;        /* css px of the small map (a circle, under the thumbstick) */
-  var VIEW_M = 430;      /* metres across the small map */
+  var VIEW_M = 330;      /* metres across the small map */
   var BIG = 1400;        /* offscreen base resolution */
   var PILL = 36;
 
@@ -95,8 +95,8 @@
       bctx.closePath();
       bctx.fillStyle = "#131e29";
       bctx.fill();
-      bctx.strokeStyle = "#466c8c";
-      bctx.lineWidth = 3.4;
+      bctx.strokeStyle = "#3d6079";
+      bctx.lineWidth = 2.6;
       bctx.stroke();
     }
 
@@ -109,8 +109,8 @@
         var rx = px(pts[m]), rz = pz(pts[m + 1]);
         m ? bctx.lineTo(rx, rz) : bctx.moveTo(rx, rz);
       }
-      bctx.strokeStyle = named ? "#a9c6de" : "#5f7f9b";
-      bctx.lineWidth = named ? 3 : 1.7;
+      bctx.strokeStyle = named ? "#8fb0c9" : "#567792";
+      bctx.lineWidth = named ? 2.6 : 1.5;
       bctx.stroke();
     }
     return true;
