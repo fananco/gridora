@@ -158,7 +158,7 @@
     var pbtn = paths.querySelector("[data-gr-paths]");
     function paintPaths() {
       var on = false;
-      try { on = !!(window.GRAI && window.GRAI.pathsOn && window.GRAI.pathsOn()); } catch (e) {}
+      try { on = !!(window.GRAI && window.GRAI.street && window.GRAI.street.pathsOn && window.GRAI.street.pathsOn()); } catch (e) {}
       pbtn.textContent = on ? "مفتوح" : "مقفول";
       pbtn.style.background = on ? "#7fd6c4" : "#151a24";
       pbtn.style.color = on ? "#08110f" : "#fff";
@@ -167,7 +167,7 @@
     pbtn.addEventListener("click", function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      try { if (window.GRAI && window.GRAI.togglePaths) window.GRAI.togglePaths(); } catch (e) {}
+      try { if (window.GRAI && window.GRAI.street && window.GRAI.street.togglePaths) window.GRAI.street.togglePaths(); } catch (e) {}
       paintPaths();
     });
     paintPaths();
