@@ -25,9 +25,30 @@ try {
   MENUS = {};
 }
 
-const MODEL = process.env.GRIDORA_MODEL || process.env.GEMINI_MODEL || "gemini-2.0-flash";
+/* gemini-2.5-flash-lite is retired for new keys; 3.5-flash-lite answers the same
+   shop questions at the lowest cost and speaks Egyptian Arabic well. */
+const MODEL = process.env.GRIDORA_MODEL || process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GRIDORA_LLM_KEY || "";
 const MOCK = process.env.GRIDORA_LLM_MOCK || ""; // "invent" | "good" — test hooks only
+
+/* Repeat questions must not spend quota: same shop + same question + same last
+   turn returns the stored reply for half an hour. */
+const CACHE = new Map();
+const CACHE_TTL = 30 * 60 * 1000;
+function cacheKey(shopId, question, history) {
+  const last = (history || []).filter(function (h) { return h && h.text; }).slice(-1)[0];
+  return shopId + "|" + question.trim().toLowerCase() + "|" + (last ? String(last.text).slice(0, 120) : "");
+}
+function cacheGet(k) {
+  const hit = CACHE.get(k);
+  if (!hit) return null;
+  if (Date.now() - hit.at > CACHE_TTL) { CACHE.delete(k); return null; }
+  return hit.value;
+}
+function cachePut(k, v) {
+  if (CACHE.size > 300) CACHE.clear();
+  CACHE.set(k, { at: Date.now(), value: v });
+}
 
 function cors(res) {
   res.setHeader("access-control-allow-origin", "*");
@@ -39,7 +60,30 @@ function cors(res) {
 function pickShop(body) {
   const id = String(body.shop || "");
   if (MENUS[id]) return MENUS[id];
-  if (body.menuData && body.menuData.cats) return body.menuData;
+  if (body.menuData && body.menuData.cats) {
+    /* the browser sends {cats:[{cat, items:[{name, price, priceText}]}]};
+       indexShop reads menuCats with [name, priceText, price] rows */
+    const m = body.menuData;
+    return {
+      id: m.id,
+      name: m.name,
+      tag: m.tag,
+      addr: m.addr,
+      offer: m.offer,
+      menuCats: m.cats.map(function (c) {
+        return {
+          cat: c.cat || c.n || "",
+          items: (c.items || []).map(function (i) {
+            return [
+              i.name || i.n || "",
+              i.priceText || (i.price != null ? i.price + " \u062c" : ""),
+              typeof i.price === "number" ? i.price : undefined,
+            ];
+          }),
+        };
+      }),
+    };
+  }
   return { id: id, name: id, cats: [] };
 }
 
@@ -102,16 +146,29 @@ async function callGemini(facts, question, history, strict) {
   return text;
 }
 
+/* When the customer is clearly ordering one menu item, the answer carries an
+   action the page executes (it puts the item in that shop's cart). Prices in the
+   action come from the menu, never from the model. */
+function orderAction(res) {
+  if (!res || res.intent !== "order") return null;
+  const m = (res.matches || [])[0];
+  if (!m || typeof m.price !== "number" || !isFinite(m.price)) return null;
+  if ((res.matches || []).length !== 1) return null;
+  return { type: "order", item: m.name, price: m.price, qty: 1 };
+}
+
 async function handle(body) {
   const shop = pickShop(body);
   const question = String(body.question || "").slice(0, 400);
   const idx = core.indexShop(shop);
   const res = core.resolve(idx, question);
+  const action = orderAction(res);
   const facts = core.factCard(res, idx);
   const allowed = res.allowedNumbers;
 
   const local = {
     text: core.phraseLocal(res, question),
+    action: action,
     mode: "local-server",
     model: null,
     guard: { ok: true, blocked: false, bad: [], numbers: [] },
@@ -120,11 +177,22 @@ async function handle(body) {
 
   if (!KEY && !MOCK) return local;
 
+  const ck = cacheKey(idx.id || shop.id || "", question, body.history);
+  const cached = cacheGet(ck);
+  if (cached) return Object.assign({}, cached, { cached: true });
+
   let text = "";
   try {
     text = await callGemini(facts, question, body.history, false);
   } catch (e) {
-    return Object.assign({}, local, { error: String(e && e.message).slice(0, 160) });
+    const msg = String((e && e.message) || "");
+    const quota = /429|quota|RESOURCE_EXHAUSTED|rate/i.test(msg);
+    return Object.assign({}, local, {
+      error: quota ? "quota" : msg.slice(0, 160),
+      note: quota
+        ? "\u0627\u0644\u0643\u0648\u062a\u0629 \u0628\u062a\u0627\u0639\u0629 \u0627\u0644\u0645\u0648\u062f\u064a\u0644 \u062e\u0644\u0635\u062a \u0645\u0624\u0642\u062a\u064b\u0627\u060c \u0648\u0627\u0644\u0628\u0627\u0626\u0639 \u0628\u064a\u0631\u062f \u0645\u0646 \u0627\u0644\u0645\u0646\u064a\u0648 \u0645\u0628\u0627\u0634\u0631\u0629."
+        : "",
+    });
   }
 
   let check = core.guard(text, allowed);
@@ -145,6 +213,7 @@ async function handle(body) {
     // the model invented a price: drop it and answer from the data instead
     return {
       text: core.phraseLocal(res, question),
+      action: action,
       mode: "llm-blocked",
       model: MODEL,
       guard: { ok: false, blocked: true, bad: check.bad, numbers: check.numbers, retried: retried },
@@ -153,13 +222,16 @@ async function handle(body) {
     };
   }
 
-  return {
+  const out = {
     text: text,
+    action: action,
     mode: "llm",
     model: MODEL,
     guard: { ok: true, blocked: false, bad: [], numbers: check.numbers, retried: retried },
     intent: res.intent,
   };
+  cachePut(ck, out);
+  return out;
 }
 
 module.exports = async function handler(req, res) {

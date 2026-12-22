@@ -28,6 +28,14 @@
       var ls = root.localStorage.getItem("gridora-ai-endpoint");
       if (ls) return ls;
     } catch (e) {}
+    /* our own serverless shopkeeper, unless the page is a static mirror */
+    try {
+      var h = (root.location && root.location.hostname) || "";
+      /* the key lives only in the Vercel function; every other origin (the GitHub
+         Pages mirror) calls that same function across origins. */
+      if (/github\.io$/.test(h)) return "https://gridora-ai.vercel.app/api/shopkeeper";
+      if (h) return "/api/shopkeeper";
+    } catch (e) {}
     return "";
   }
 

@@ -29811,7 +29811,11 @@ function of(e, t) {
         "\u0627\u0644\u062A\u0648\u0644\u064A\u062F \u0628\u064A\u062A\u0645 \u0639\u0646 \u0637\u0631\u064A\u0642 \u062E\u062F\u0645\u0629 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064A \u062E\u0627\u0631\u062C\u064A\u0629 (Flux \u0639\u0644\u0649 Cloudflare\u060C \u0648Pollinations \u0643\u0627\u062D\u062A\u064A\u0627\u0637\u064A): \u0627\u0644\u0648\u0635\u0641 \u0627\u0644\u0646\u0635\u064A \u0628\u0633 \u0647\u0648 \u0627\u0644\u0644\u064A \u0628\u064A\u062A\u0628\u0639\u062A\u060C \u0645\u0641\u064A\u0634 \u0635\u0648\u0631 \u0645\u0646 \u0645\u0648\u0628\u0627\u064A\u0644\u0643. \u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u0645\u0648\u0644\u0651\u062F\u0629 \u0645\u0645\u0643\u0646 \u062A\u064A\u062C\u064A \u0628\u062A\u0641\u0627\u0635\u064A\u0644 \u063A\u0631\u064A\u0628\u0629. \u0645\u0648\u0644\u0651\u062F\u0629 \u0628\u0627\u0644\u0640 AI.",
       );
     let h = l.querySelector("[data-res]"),
-      p = typeof location < "u" && /\.workers\.dev$/.test(location.hostname) ? "/api/image" : "https://gridora.sharena-afnan.workers.dev/api/image",
+      /* Gridora AI: our own serverless image endpoint on our own key. The GitHub
+         Pages mirror calls the same function across origins; the key never ships. */
+      p = typeof location < "u" && /(^|\.)vercel\.app$/.test(location.hostname) || (typeof location < "u" && location.hostname === "localhost")
+        ? "/api/image"
+        : "https://gridora-ai.vercel.app/api/image",
       g = 0,
       S = (y, E) => {
         ((h.innerHTML = ""),
@@ -29862,6 +29866,12 @@ function of(e, t) {
         let x = new AbortController(),
           v = setTimeout(() => x.abort(), 4e4),
           M = await fetch(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: y }), signal: x.signal });
+        if (M.status === 429 || M.status === 503) {
+          let A = null;
+          try { A = await M.json(); } catch (e) {}
+          f((A && A.message) || "\u0627\u0644\u062e\u062f\u0645\u0629 \u0645\u0634\u063a\u0648\u0644\u0629 \u062f\u0644\u0648\u0642\u062a\u064a.");
+          return;
+        }
         if ((clearTimeout(v), M.ok)) {
           let A = await M.json();
           if (A && A.image) {
@@ -34278,6 +34288,21 @@ function Pf(e) {
       ((D[C] = z), localStorage.setItem("sh-cart-v1", JSON.stringify(D)));
     } catch {}
   }
+  /* Gridora AI: the shopkeeper's order action lands in this shop's cart. */
+  try {
+    (window.GRAI = window.GRAI || {}), (window.GRAI.shop = window.GRAI.shop || {});
+    window.GRAI.shop.order = function (id, item, qty) {
+      if (!id || !item) return false;
+      try {
+        let c = w(id) || {};
+        c[item] = (c[item] || 0) + (qty || 1);
+        L(id, c);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    };
+  } catch (e) {}
   function q(C) {
     let z = String(C.length > 2 ? C[2] : C[1]).match(/\d+/);
     return z ? parseInt(z[0], 10) : 0;
@@ -34826,6 +34851,16 @@ function Pf(e) {
       if (!l.shop || l.shop.id !== z) return;
       (v.hist.push({ role: "user", text: C }, { role: "model", text: D.text }),
         (v.out.textContent = D.text),
+        /* Gridora AI: an order in the answer actually lands in this shop's cart */
+        (function () {
+          try {
+            var a = D.action;
+            if (a && a.type === "order" && window.GRAI && window.GRAI.shop && window.GRAI.shop.order) {
+              if (window.GRAI.shop.order(z, a.item, a.qty || 1))
+                v.out.textContent = D.text + "\n\u2705 " + a.item + " \u0627\u062a\u0636\u0627\u0641 \u0644\u0644\u0633\u0644\u0629";
+            }
+          } catch (e) {}
+        })(),
         window.GRAI && window.GRAI.shop && window.GRAI.shop.badge(D.mode, D.guard),
         (v.input.value = ""),
         (v.lastQ = null),
