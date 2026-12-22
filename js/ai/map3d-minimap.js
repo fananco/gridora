@@ -342,14 +342,14 @@
     strip.dir = "rtl";
     strip.style.cssText = [
       "position:fixed", "left:50%", "top:74px", "transform:translateX(-50%)", "z-index:2147482100",
-      "max-width:calc(100vw - 20px)", "display:none", "align-items:center", "gap:8px",
-      "padding:7px 10px", "border-radius:12px", "background:rgba(8,20,26,.94)",
+      "max-width:calc(100vw - 84px)", "display:none", "align-items:center", "gap:8px", "white-space:nowrap",
+      "padding:6px 9px", "border-radius:12px", "background:rgba(8,20,26,.94)",
       "border:1.5px solid rgba(127,214,196,.75)", "color:#dcfff6",
       "font:700 12px/1.35 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
       "box-shadow:0 8px 20px -10px #000"
     ].join(";");
     strip.innerHTML =
-      '<span data-gr-dest style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>' +
+      '<span data-gr-dest style="max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>' +
       '<span data-gr-meta style="color:#9ff0d8;font-weight:800"></span>' +
       '<button data-gr-x type="button" aria-label="إلغاء المسار" style="all:unset;cursor:pointer;padding:2px 6px;border-radius:8px;background:rgba(255,255,255,.1);color:#ffd7cf;font-weight:900">×</button>';
     strip.querySelector("[data-gr-x]").addEventListener("click", function (e) {
