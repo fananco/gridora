@@ -75,6 +75,20 @@
     out[12] = t[0]; out[13] = t[1]; out[14] = t[2]; out[15] = 1;
     return out;
   }
+  function slerpQ(a, b, t, out) {
+    var ax = a[0], ay = a[1], az = a[2], aw = a[3];
+    var bx = b[0], by = b[1], bz = b[2], bw = b[3];
+    var dot = ax * bx + ay * by + az * bz + aw * bw;
+    if (dot < 0) { bx = -bx; by = -by; bz = -bz; bw = -bw; dot = -dot; }
+    var s0, s1;
+    if (dot > 0.9995) { s0 = 1 - t; s1 = t; }
+    else { var th = Math.acos(dot), sn = Math.sin(th); s0 = Math.sin((1 - t) * th) / sn; s1 = Math.sin(t * th) / sn; }
+    out[0] = ax * s0 + bx * s1; out[1] = ay * s0 + by * s1; out[2] = az * s0 + bz * s1; out[3] = aw * s0 + bw * s1;
+    var l = Math.hypot(out[0], out[1], out[2], out[3]) || 1;
+    out[0] /= l; out[1] /= l; out[2] /= l; out[3] /= l;
+    return out;
+  }
+
   function sampleTrack(tr, time, out) {
     var times = tr.times, values = tr.values, n = times.length;
     if (!n) return out;
@@ -83,6 +97,7 @@
     var t0 = times[i], t1 = i < n - 1 ? times[i + 1] : times[i];
     var f = t1 > t0 ? Math.min(1, Math.max(0, (time - t0) / (t1 - t0))) : 0;
     var stride = tr.stride, a = i * stride, b = (i < n - 1 ? i + 1 : i) * stride;
+    if (stride === 4) return slerpQ([values[a], values[a + 1], values[a + 2], values[a + 3]], [values[b], values[b + 1], values[b + 2], values[b + 3]], f, out);
     for (var k = 0; k < stride; k++) out[k] = values[a + k] + (values[b + k] - values[a + k]) * f;
     return out;
   }
@@ -106,7 +121,16 @@
         var times = accessor(g, smp.input), values = accessor(g, smp.output);
         dur = Math.max(dur, times[times.length - 1] || 0);
         if (ji === undefined) return;
-        if (ch.target.path === "rotation") tracks.rot[ji] = { times: times, values: values, stride: 4 };
+        if (ch.target.path === "rotation") {
+          for (var k = 1; k < times.length; k++) {
+            var a0 = (k - 1) * 4, b0 = k * 4;
+            if (values[a0] * values[b0] + values[a0 + 1] * values[b0 + 1] + values[a0 + 2] * values[b0 + 2] + values[a0 + 3] * values[b0 + 3] < 0) {
+              values[b0] = -values[b0]; values[b0 + 1] = -values[b0 + 1];
+              values[b0 + 2] = -values[b0 + 2]; values[b0 + 3] = -values[b0 + 3];
+            }
+          }
+          tracks.rot[ji] = { times: times, values: values, stride: 4 };
+        }
         else if (ch.target.path === "translation") tracks.pos[ji] = { times: times, values: values, stride: 3 };
       });
       clips[name] = { tracks: tracks, dur: dur || 1, time: 0 };
@@ -156,23 +180,52 @@
     var skinM = new Float32Array(nJ * 16), nodeWorld = {}, nodeLocal = {};
     var qa = new Float32Array(4), pa = new Float32Array(3);
 
+    var WEIGHTS = { idle: 1, walk: 0, run: 0 };
+    var BLEND = 0.16;
     function poseBones(dt, speed) {
       var target = speed < 0.25 ? "idle" : (speed < 3.2 ? "walk" : "run");
       if (!clips[target]) target = "idle";
       RIG.clip = target;
+      var step = Math.min(1, dt / BLEND);
+      Object.keys(WEIGHTS).forEach(function (k) { WEIGHTS[k] += ((k === target ? 1 : 0) - WEIGHTS[k]) * step; });
+      var total = 0;
       Object.keys(clips).forEach(function (k) {
         var c = clips[k], rate = 1;
         if (k === "walk") rate = Math.max(0.6, Math.min(1.8, speed / 1.5));
         if (k === "run") rate = Math.max(0.7, Math.min(1.6, speed / 4.5));
-        if (k === target) c.time = (c.time + dt * rate) % c.dur;
+        c.time = (c.time + dt * rate) % c.dur;
+        total += WEIGHTS[k] || 0;
       });
+      if (total <= 0) { WEIGHTS[target] = 1; total = 1; }
       for (var i = 0; i < nodes.length; i++) nodeLocal[i] = null;
-      var tr = clips[target].tracks, ct = clips[target].time;
+      var qa = new Float32Array(4), pa = new Float32Array(3), accQ = new Float32Array(4), accP = new Float32Array(3);
       for (var ji = 0; ji < nJ; ji++) {
-        var nd = joints[ji], t = rest[nd].t, q = rest[nd].q;
-        if (tr.rot[ji]) { sampleTrack(tr.rot[ji], ct, qa); q = [qa[0], qa[1], qa[2], qa[3]]; }
-        if (tr.pos[ji]) { sampleTrack(tr.pos[ji], ct, pa); t = [pa[0], pa[1], pa[2]]; }
-        nodeLocal[nd] = fromTRS(t, q, rest[nd].s);
+        var nd = joints[ji], t = rest[nd].t, q = rest[nd].q, first = true, wsum = 0;
+        var names = ["idle", "walk", "run"];
+        for (var ci = 0; ci < 3; ci++) {
+          var name = names[ci], cl = clips[name];
+          if (!cl) continue;
+          var w = (WEIGHTS[name] || 0) / total;
+          if (w < 0.001) continue;
+          var tr = cl.tracks, has = false;
+          if (tr.rot[ji]) { sampleTrack(tr.rot[ji], cl.time, qa); has = true; }
+          if (tr.pos[ji]) { sampleTrack(tr.pos[ji], cl.time, pa); has = true; }
+          if (!has) continue;
+          if (first) {
+            accQ.set(tr.rot[ji] ? qa : q); accP.set(tr.pos[ji] ? pa : t);
+            wsum = w; first = false;
+          } else {
+            var f = w / (wsum + w);
+            slerpQ(accQ, tr.rot[ji] ? qa : q, f, accQ);
+            accP[0] += ((tr.pos[ji] ? pa[0] : t[0]) - accP[0]) * f;
+            accP[1] += ((tr.pos[ji] ? pa[1] : t[1]) - accP[1]) * f;
+            accP[2] += ((tr.pos[ji] ? pa[2] : t[2]) - accP[2]) * f;
+            wsum += w;
+          }
+        }
+        nodeLocal[nd] = first
+          ? fromTRS(t, q, rest[nd].s)
+          : fromTRS([accP[0], accP[1], accP[2]], [accQ[0], accQ[1], accQ[2], accQ[3]], rest[nd].s);
       }
       for (var d = 0; d < nodes.length; d++) nodeWorld[d] = null;
       function worldOf(nd) {
@@ -230,6 +283,22 @@
       nrmAttr.needsUpdate = true;
       if (geo.computeBoundingSphere) geo.computeBoundingSphere();
     }
+
+    // debug hook: pose a named clip at a given time and report the skinned bounds,
+    // used to prove no bone flips a limb out of the body during a run cycle
+    RIG.debugPose = function (speed, time) {
+      var target = speed < 0.25 ? "idle" : (speed < 3.2 ? "walk" : "run");
+      if (!clips[target]) target = "idle";
+      Object.keys(WEIGHTS).forEach(function (k) { WEIGHTS[k] = k === target ? 1 : 0; });
+      clips[target].time = (time || 0) % clips[target].dur;
+      poseBones(0.016, speed);
+      skinVerts();
+      var P = posAttr.array, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      for (var i = 0; i < P.length; i += 3) {
+        for (var k = 0; k < 3; k++) { if (P[i + k] < lo[k]) lo[k] = P[i + k]; if (P[i + k] > hi[k]) hi[k] = P[i + k]; }
+      }
+      return { clip: target, lo: lo.map(function (v) { return Math.round(v * 1000) / 1000; }), hi: hi.map(function (v) { return Math.round(v * 1000) / 1000; }) };
+    };
 
     var last = { x: 0, z: 0, ok: false }, speedSmooth = 0, scaled = false;
     RIG.pose = function (p, dt) {

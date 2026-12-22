@@ -9,9 +9,8 @@
   "use strict";
   var CAP = 2.0;        // ceiling for the render ratio
   var FLOOR = 1.15;     // never go below this
-  var STEP = 0.15;      // how much one adjustment moves
-  var SLOW_MS = 27;     // median frame above this = drop
-  var FAST_MS = 17;     // median frame below this = try climbing
+  var FALLBACK = 1.35;  // the single step down, taken at most once per session
+  var SLOW_MS = 26;     // median frame above this counts as too slow
   var NORMAL_MAX_TEX = 5;
   var NORMAL_MAX_PX = 1024;
   var state = { ratio: null, adjusts: 0, textures: 0, normals: 0, median: null };
@@ -128,22 +127,35 @@
   }
 
   function watch() {
-    var samples = [], lastEval = 0, last = 0;
+    // One decision per session, made early while he is still, and only ever downward.
+    // Re-sizing the drawing buffer while he plays is what caused the black flashes,
+    // so after this single measurement the resolution never changes again.
+    var samples = [], last = 0, t0 = 0, decided = false, moved = false, start = null;
     function tick(t) {
+      if (!t0) t0 = t;
       if (last) samples.push(t - last);
       last = t;
-      if (!lastEval) lastEval = t;
-      if (window.__GRIDORA_Q_LOCK__) { samples = []; lastEval = t; return; }
-      if (t - lastEval >= 1200) {
-        lastEval = t;
+      if (decided) { requestAnimationFrame(tick); return; }
+      if (window.__GRIDORA_Q_LOCK__) { samples = []; t0 = t; requestAnimationFrame(tick); return; }
+      try {
+        var pl = api() && api().player;
+        if (pl && pl.pos) {
+          if (!start) start = { x: pl.pos.x, z: pl.pos.z };
+          if (Math.hypot(pl.pos.x - start.x, pl.pos.z - start.z) > 0.4) moved = true;
+        }
+      } catch (e) {}
+      if (t - t0 >= 1200) {
         if (samples.length >= 3) {
           samples.sort(function (x, y) { return x - y; });
           var med = samples[Math.floor(samples.length / 2)];
           state.median = Math.round(med * 10) / 10;
-          if (med > SLOW_MS && state.ratio > FLOOR) { setRatio(state.ratio - STEP); state.adjusts++; }
-          else if (med < FAST_MS && state.ratio < CAP) { setRatio(state.ratio + STEP); state.adjusts++; }
+          if (med > SLOW_MS) {
+            if (!moved) { setRatio(FALLBACK); state.adjusts++; }
+            state.skipped = moved ? "moving" : null;
+          }
+          decided = true;
         }
-        samples = [];
+        samples = []; t0 = t;
         window.__GRIDORA_Q__ = state;
       }
       requestAnimationFrame(tick);
