@@ -27158,7 +27158,7 @@ function sn(e, t, i, r, a, n, s = {}) {
     (VS(n), Fo(e, t, i, r, a, n, s));
     return;
   }
-  let c = Math.min(0.1, Math.max(0, a - qp));
+  let c = Math.min(0.1, Math.max(0, a - (o.lastT || a - 0.016)));
   ((qp = a),
     (o.lastT = a),
     o.mixer.update(c),
@@ -32983,7 +32983,7 @@ function pb(e, t, i) {
       e.beginPath(),
       e.rect(t.x - 60, t.y - 200, 120, 169),
       e.clip(),
-      sn(e, t.x - _t.face * 7, t.y + 3 + 20, 0.4, i, "me", { yaw: (_t.face * Math.PI) / 2, full: !0, talk: 0 }),
+      sn(e, t.x - _t.face * 7, t.y + 3 + 20, 0.4, i, "me", { yaw: (_t.face * Math.PI) / 2, full: !0, talk: 0, walk: t.walk || 0 }),
       e.restore(),
       e.save(),
       e.translate(t.x, t.y + 3),
