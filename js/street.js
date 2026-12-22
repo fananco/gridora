@@ -35064,7 +35064,9 @@ function Pf(e) {
       for (let te of l.cars) ((te.x += te.dir * te.sp * C), te.ridden || (te.dir > 0 && te.x > rt.w + 300 && (te.x = -300), te.dir < 0 && te.x < -300 && (te.x = rt.w + 300)));
       if (l.ride) {
         let v = l.ride,
-          sp = v.kind === "moto" ? 350 : 290,
+          /* Gridora AI: the ride has to feel like a ride. 105 px/s is walking;
+             a moto is now ~620 px/s (about 35 km/h at this scale) and the car ~520. */
+          sp = v.kind === "moto" ? 620 : 520,
           dx = 0,
           dy = 0;
         ((l.keys.ArrowLeft || l.keys.a || l.keys.A) && (dx -= 1),
@@ -35109,7 +35111,7 @@ function Pf(e) {
     (e.save(),
       e.translate(v.x, v.parked || v.ridden ? v.y : laneY(v.dir)),
       e.save(),
-      e.scale((v.dir >= 0 ? 1 : -1) * 0.66, 0.66));
+      e.scale((v.dir >= 0 ? 1 : -1) * (k ? 0.86 : 0.66), k ? 0.86 : 0.66));
     let g = e.createLinearGradient(L, 0, k ? 150 : 300, 0);
     (g.addColorStop(0, "rgba(255,238,190," + (v.ridden ? 0.32 : 0.22) + ")"),
       g.addColorStop(1, "rgba(255,238,190,0)"),
@@ -35131,6 +35133,21 @@ function Pf(e) {
         e.beginPath(),
         e.arc(36, H - 6, 15, 0, Math.PI * 2),
         e.fill(),
+        /* spokes: a wheel at this size needs them or it reads as a black disc */
+        (e.strokeStyle = "rgba(190,200,212,0.55)"),
+        (e.lineWidth = 1.4),
+        (function () {
+          var sp = t * 9, cx2 = [-34, 36];
+          for (var q = 0; q < 2; q++) {
+            for (var a2 = 0; a2 < 6; a2++) {
+              var ang = sp + (a2 * Math.PI) / 3;
+              e.beginPath();
+              e.moveTo(cx2[q], H - 6);
+              e.lineTo(cx2[q] + Math.cos(ang) * 13, H - 6 + Math.sin(ang) * 13);
+              e.stroke();
+            }
+          }
+        })(),
         (e.strokeStyle = "#6f7885"),
         (e.lineWidth = 3),
         e.beginPath(),
@@ -35220,6 +35237,7 @@ function Pf(e) {
       d < 0 && e.scale(-1, 1),
       (e.lineCap = "round"),
       (e.lineJoin = "round"),
+      /* arms to the bars */
       (e.strokeStyle = "#2f3b58"),
       (e.lineWidth = 11),
       e.beginPath(),
@@ -35231,6 +35249,24 @@ function Pf(e) {
       e.moveTo(12, 0),
       e.lineTo(-15, 12),
       e.stroke(),
+      /* a leg down each side of the tank, so he is sitting on it and not over it */
+      (e.strokeStyle = "#3a3f52"),
+      (e.lineWidth = 12),
+      e.beginPath(),
+      e.moveTo(-2, 2),
+      e.lineTo(-8, 24),
+      e.stroke(),
+      (e.strokeStyle = "#2b3040"),
+      (e.lineWidth = 11),
+      e.beginPath(),
+      e.moveTo(2, 2),
+      e.lineTo(14, 22),
+      e.stroke(),
+      (e.fillStyle = "#16181d"),
+      Be(e, -16, 22, 16, 7, 3),
+      e.fill(),
+      Be(e, 10, 20, 16, 7, 3),
+      e.fill(),
       (e.fillStyle = "#c0392b"),
       Be(e, -23, 9, 13, 7, 3),
       e.fill(),
