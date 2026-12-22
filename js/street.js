@@ -31419,7 +31419,7 @@ function If(e, t) {
             M.shop.name +
             "</b> \xB7 " +
             M.shop.offer +
-            ' <span style="opacity:.55">(\u0639\u0631\u0636 \u062A\u062C\u0631\u064A\u0628\u064A)</span></div>';
+            '</div>';
       }
       ((h.innerHTML = v),
         h.querySelectorAll("[data-m]").forEach((M) =>
@@ -35734,13 +35734,13 @@ function Pf(e) {
         ? (re =
             "\u0631\u062C\u0639\u062A\u064A \u062A\u0627\u0646\u064A \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629! \u0623\u0647\u0644\u0627\u064B \u0628\u064A\u0643\u064A \u0641\u064A " +
             C.name +
-            " \u0645\u0646 \u062C\u062F\u064A\u062F. \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0644\u064A \u062C\u0627\u064A \u0628\u0631\u0636\u0647 \u0645\u062B\u0627\u0644 \u062A\u062C\u0631\u064A\u0628\u064A.")
+            " من جديد.")
         : D >= 3 &&
           (re =
             "\u062F\u062E\u0648\u0644\u0643 \u0628\u0642\u0649 \u0643\u062A\u064A\u0631 \u0627\u0644\u0646\u0647\u0627\u0631\u062F\u0629 \u0641\u064A " +
             C.name +
-            "! \u0628\u0642\u064A\u062A\u064A \u0645\u0646 \u0623\u0647\u0644 \u0627\u0644\u0628\u064A\u062A. \u0648\u0628\u0631\u0636\u0647 \u0627\u0644\u0643\u0644\u0627\u0645 \u0645\u062B\u0627\u0644 \u062A\u062C\u0631\u064A\u0628\u064A."),
-      [re, "\u0648\u062F\u0647 \u0639\u0631\u0636 \u062A\u062C\u0631\u064A\u0628\u064A: " + C.offer]
+            "! بقيتي من أهل البيت."),
+      [re, "وده عرض: " + C.offer]
     );
   }
   function k(C) {
@@ -35962,7 +35962,7 @@ function Pf(e) {
       ut(i, "\u2715", D + 25, oe + 32, { size: 15, weight: 800, color: "rgba(255,255,255,0.85)", align: "center" }),
       l.buttons.push({ id: "offerclose", x: D + 2, y: oe + 2, w: 56, h: 56 }));
     let Ve = r - D * 2 - 32;
-    ut(i, "\u0639\u0631\u0636 \u062A\u062C\u0631\u064A\u0628\u064A", r - D - 16, oe + 28, { size: 13, weight: 700, color: C.accent, align: "right" });
+    ut(i, "عرض", r - D - 16, oe + 28, { size: 13, weight: 700, color: C.accent, align: "right" });
     let Ue = ut(i, C.offer, r - D - 16, oe + 54, { size: 15, weight: 600, color: "#fff", align: "right", maxWidth: Ve, lineHeight: 24 }),
       te = oe + 54 + Ue + 6;
     for (let [jt, ii] of B(C).slice(0, 8))
