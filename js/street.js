@@ -30192,7 +30192,10 @@ function lf(e, t) {
       s.key === "Enter" && n();
     }));
 }
-var ZS = typeof location < "u" && /\.workers\.dev$/.test(location.hostname) ? "/api/vision" : "https://gridora.sharena-afnan.workers.dev/api/vision",
+/* Gridora AI: the booth talks to our own function on our own key */
+var ZS = typeof location < "u" && (/(^|\.)vercel\.app$/.test(location.hostname) || location.hostname === "localhost")
+    ? "/api/vision"
+    : "https://gridora-ai.vercel.app/api/vision",
   cn =
     "box-sizing:border-box;min-width:0;font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid #3a4150;background:#0f141c;color:#fff;font-weight:800;font-size:14px;padding:10px 14px;";
 var Hr = (e) => String(e ?? "").replace(/[&<>"]/g, (t) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[t]);
