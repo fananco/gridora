@@ -8,7 +8,7 @@
   if (window.__GRIDORA_MINIMAP__) return;
   window.__GRIDORA_MINIMAP__ = 1;
 
-  var SIZE = 132;        /* css px of the small map */
+  var SIZE = 104;        /* css px of the small map (a circle, under the thumbstick) */
   var VIEW_M = 430;      /* metres across the small map */
   var BIG = 1400;        /* offscreen base resolution */
   var PILL = 36;
@@ -95,8 +95,8 @@
       bctx.closePath();
       bctx.fillStyle = "#131e29";
       bctx.fill();
-      bctx.strokeStyle = "#3b5c78";
-      bctx.lineWidth = 2.5;
+      bctx.strokeStyle = "#466c8c";
+      bctx.lineWidth = 3.4;
       bctx.stroke();
     }
 
@@ -109,8 +109,8 @@
         var rx = px(pts[m]), rz = pz(pts[m + 1]);
         m ? bctx.lineTo(rx, rz) : bctx.moveTo(rx, rz);
       }
-      bctx.strokeStyle = named ? "#7d9db9" : "#4a6580";
-      bctx.lineWidth = named ? 2.2 : 1.3;
+      bctx.strokeStyle = named ? "#a9c6de" : "#5f7f9b";
+      bctx.lineWidth = named ? 3 : 1.7;
       bctx.stroke();
     }
     return true;
@@ -341,7 +341,7 @@
     strip.setAttribute("data-gr-route", "1");
     strip.dir = "rtl";
     strip.style.cssText = [
-      "position:fixed", "left:10px", "bottom:" + (170 + SIZE + 8) + "px", "z-index:2147482100",
+      "position:fixed", "left:50%", "top:74px", "transform:translateX(-50%)", "z-index:2147482100",
       "max-width:calc(100vw - 20px)", "display:none", "align-items:center", "gap:8px",
       "padding:7px 10px", "border-radius:12px", "background:rgba(8,20,26,.94)",
       "border:1.5px solid rgba(127,214,196,.75)", "color:#dcfff6",
@@ -372,10 +372,11 @@
     box = document.createElement("div");
     box.setAttribute("data-gr-minimap", "1");
     box.style.cssText = [
-      "position:fixed", "left:10px", "bottom:170px", "z-index:2147482000",
-      "border-radius:14px", "overflow:hidden",
+      "position:fixed", "left:12px", "bottom:12px", "z-index:2147482000",
+      "border-radius:50%", "overflow:hidden",
       "border:2px solid rgba(127,214,196,.9)", "background:#0a1017",
-      "box-shadow:0 8px 22px rgba(0,0,0,.5)", "touch-action:manipulation",
+      "box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 0 3px rgba(10,20,26,.75)",
+      "touch-action:manipulation",
       "width:" + SIZE + "px", "height:" + SIZE + "px",
       "transition:width .16s ease,height .16s ease"
     ].join(";");
@@ -385,6 +386,15 @@
     ctx = cv.getContext("2d");
     box.appendChild(cv);
     document.body.appendChild(box);
+
+    /* the map owns the bottom-left corner now, so the thumbstick rides above it */
+    var st = document.getElementById("gr-mm-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "gr-mm-style";
+      st.textContent = "#joy{transform:translateY(-" + (SIZE + 22) + "px)}";
+      document.head.appendChild(st);
+    }
 
     box.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
@@ -608,10 +618,29 @@
     var cx = px(p.pos.x), cz = pz(p.pos.z);
     var W = cv.width;
     ctx.clearRect(0, 0, W, W);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(W / 2, W / 2, W / 2, 0, Math.PI * 2);
+    ctx.clip();
     ctx.fillStyle = "#0a1017";
     ctx.fillRect(0, 0, W, W);
     ctx.drawImage(base, cx - crop / 2, cz - crop / 2, crop, crop, 0, 0, W, W);
     drawOverlays(ctx, W, W, cx - crop / 2, cz - crop / 2, crop, false);
+    var rim = ctx.createRadialGradient(W / 2, W / 2, W * 0.34, W / 2, W / 2, W / 2);
+    rim.addColorStop(0, "rgba(0,0,0,0)");
+    rim.addColorStop(1, "rgba(0,0,0,.5)");
+    ctx.fillStyle = rim;
+    ctx.fillRect(0, 0, W, W);
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(W / 2, W / 2, W / 2 - 4, -Math.PI / 2 - 0.3, -Math.PI / 2 + 0.3);
+    ctx.strokeStyle = "rgba(127,214,196,.95)";
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.font = "700 " + Math.round(W * 0.135) + "px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+    ctx.fillStyle = "#bff6e6";
+    ctx.textAlign = "center";
+    ctx.fillText("N", W / 2, W * 0.17);
   }
 
   function start() {
