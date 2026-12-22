@@ -258,7 +258,8 @@
         }
         if (p && p.pos) {
           group.position.set(p.pos.x, walking ? 0 : 0.1, p.pos.z);
-          group.rotation.y = (walking ? p.bodyYaw : p.heading) || 0;
+          // the model faces -Z; the page's forward is +Z, so add half a turn
+          group.rotation.y = ((walking ? p.bodyYaw : p.heading) || 0) + Math.PI;
         }
         group.visible = !(p && p.firstPerson && walking);
         RIG.ms = Math.round((performance.now() - t0) * 10) / 10;
