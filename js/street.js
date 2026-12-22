@@ -35022,8 +35022,8 @@ function Pf(e) {
         (z.y = zi(z.y, 30, u - 20)));
       let Ve = r / s,
         Ue = a / s;
-      ((l.cam.x = zi(Rf(l.cam.x, z.x, Math.min(1, C * 6)), Ve / 2 + Math.min(44, Math.max(0, (rt.w - Ve) / 2)), rt.w - Ve / 2 - Math.min(44, Math.max(0, (rt.w - Ve) / 2)))),
-        (l.cam.y = zi(Rf(l.cam.y, z.y - 58, Math.min(1, C * 6)), Ue / 2 + Math.min(44, Math.max(0, (rt.h - Ue) / 2)), rt.h - Ue / 2 - Math.min(44, Math.max(0, (rt.h - Ue) / 2)))),
+      ((l.cam.x = zi(Rf(l.cam.x, z.x + (l.lookX || 0), Math.min(1, C * 6)), Ve / 2 + Math.min(44, Math.max(0, (rt.w - Ve) / 2)), rt.w - Ve / 2 - Math.min(44, Math.max(0, (rt.w - Ve) / 2)))),
+        (l.cam.y = zi(Rf(l.cam.y, z.y - 58 + (l.lookY || 0), Math.min(1, C * 6)), Ue / 2 + Math.min(44, Math.max(0, (rt.h - Ue) / 2)), rt.h - Ue / 2 - Math.min(44, Math.max(0, (rt.h - Ue) / 2)))),
         Ve > rt.w && (l.cam.x = rt.w / 2),
         Ue > rt.h && (l.cam.y = rt.h / 2),
         (l.near = null));
@@ -35065,8 +35065,8 @@ function Pf(e) {
       if (l.ride) {
         let v = l.ride,
           /* Gridora AI: the ride has to feel like a ride. 105 px/s is walking;
-             a moto is now ~620 px/s (about 35 km/h at this scale) and the car ~520. */
-          sp = v.kind === "moto" ? 620 : 520,
+             a moto is 1150 px/s (about 11x walking) and the car 980. */
+          sp = v.kind === "moto" ? 1150 : 980,
           dx = 0,
           dy = 0;
         ((l.keys.ArrowLeft || l.keys.a || l.keys.A) && (dx -= 1),
@@ -35077,22 +35077,34 @@ function Pf(e) {
           let t2 = dd(v.x, v.y, l.target.x, l.target.y);
           t2 < 14 ? (l.target = null) : ((dx = (l.target.x - v.x) / t2), (dy = (l.target.y - v.y) / t2));
         }
-        let mm = Math.hypot(dx, dy);
-        (mm
-          ? ((dx /= mm), (dy /= mm), (v.x += dx * sp * C), (v.y += dy * sp * C), dx && (v.dir = dx > 0 ? 1 : -1), (v.mv = 1))
+        let mm = Math.hypot(dx, dy),
+          /* Gridora AI: a real ramp, so the ride pulls away from the first tap
+             instead of snapping to top speed. moto 3400 px/s^2 = full in ~0.34s. */
+          acc = v.kind === "moto" ? 3400 : 2600;
+        /* ease the steering: at 1150 px/s a hard tap used to snap the bike
+           sideways. The heading now leans into the turn over ~0.15s. */
+        v.sx = (v.sx || 0) + (dx - (v.sx || 0)) * Math.min(1, C * 8);
+        v.sy = (v.sy || 0) + (dy - (v.sy || 0)) * Math.min(1, C * 8);
+        let sm = Math.hypot(v.sx, v.sy);
+        sm > 1 && ((v.sx /= sm), (v.sy /= sm), (sm = 1));
+        v.spd = sm > 0.02 ? Math.min(sp, (v.spd || 0) + acc * C) : Math.max(0, (v.spd || 0) - acc * 2 * C);
+        /* a diagonal turn is a slower line, and the camera leads the way */
+        (l.lookX = v.sx * 62), (l.lookY = v.sy * 46);
+        (sm > 0.02
+          ? ((v.x += v.sx * v.spd * (dx && dy ? 0.78 : 1) * C), (v.y += v.sy * v.spd * (dx && dy ? 0.78 : 1) * C), v.sx && (v.dir = v.sx > 0 ? 1 : -1), (v.mv = 1))
           : (v.mv = 0),
           (v.x = zi(v.x, 40, rt.w - 40)),
           (v.y = zi(v.y, ot.y0 + 22, ot.y1 - 22)),
           (z.x = v.x),
           (z.y = v.y),
           (z.walk = 0));
-      } else if (z.walk > 0.4) {
+      } else if (((l.lookX = 0), (l.lookY = 0), z.walk > 0.4)) {
         l.stepT = (l.stepT || 0) + C;
         l.stepT > 0.36 && ((l.stepT = 0), SFX.step());
       }
       l.nearVeh = null;
       if (!l.ride) {
-        let bd = 78,
+        let bd = 132,
           bv = null;
         for (let ve of l.parked) {
           let dd2 = dd(z.x, z.y, ve.x - ve.dir * 32, ve.y + 6);
@@ -35111,7 +35123,9 @@ function Pf(e) {
     (e.save(),
       e.translate(v.x, v.parked || v.ridden ? v.y : laneY(v.dir)),
       e.save(),
-      e.scale((v.dir >= 0 ? 1 : -1) * (k ? 0.86 : 0.66), k ? 0.86 : 0.66));
+      e.scale((v.dir >= 0 ? 1 : -1) * (k ? 0.86 : 0.7), k ? 0.86 : 0.7),
+      /* Gridora AI: the moto art is drawn with its tyres on the ground line */
+      k && e.translate(0, -24));
     let g = e.createLinearGradient(L, 0, k ? 150 : 300, 0);
     (g.addColorStop(0, "rgba(255,238,190," + (v.ridden ? 0.32 : 0.22) + ")"),
       g.addColorStop(1, "rgba(255,238,190,0)"),
@@ -35126,73 +35140,89 @@ function Pf(e) {
       fd(e, 0, H + 5, L * 0.92, H * 0.42, 0.45));
     if (k) {
       var motoCol = v.col; if (v.ridden) { try { var _mc = er(v.col, "w", 0.22); if (_mc && _mc.indexOf("NaN") < 0) motoCol = _mc; } catch (_e) {} }
-      ((e.fillStyle = "#0d1014"),
+      /* Gridora AI: one filled motorcycle silhouette instead of loose boxes.
+         Wheels r12 at y=24 put the tyres on the road (bottom 36) and the tank,
+         seat and engine give the bike the same visual weight as a pedestrian. */
+      ((e.strokeStyle = "#8b94a2"),
+        (e.lineWidth = 4),
         e.beginPath(),
-        e.arc(-34, H - 6, 15, 0, Math.PI * 2),
+        e.moveTo(30, 24),
+        e.lineTo(22, -12),
+        e.stroke(),
+        (e.fillStyle = "#0d1014"),
+        e.beginPath(),
+        e.arc(-26, 24, 12, 0, Math.PI * 2),
         e.fill(),
         e.beginPath(),
-        e.arc(36, H - 6, 15, 0, Math.PI * 2),
+        e.arc(30, 24, 12, 0, Math.PI * 2),
         e.fill(),
-        /* spokes: a wheel at this size needs them or it reads as a black disc */
-        (e.strokeStyle = "rgba(190,200,212,0.55)"),
-        (e.lineWidth = 1.4),
+        (e.strokeStyle = "rgba(190,200,212,0.6)"),
+        (e.lineWidth = 1.3),
         (function () {
-          var sp = t * 9, cx2 = [-34, 36];
+          var sp = t * 9, cx2 = [-26, 30];
           for (var q = 0; q < 2; q++) {
             for (var a2 = 0; a2 < 6; a2++) {
               var ang = sp + (a2 * Math.PI) / 3;
               e.beginPath();
-              e.moveTo(cx2[q], H - 6);
-              e.lineTo(cx2[q] + Math.cos(ang) * 13, H - 6 + Math.sin(ang) * 13);
+              e.moveTo(cx2[q], 24);
+              e.lineTo(cx2[q] + Math.cos(ang) * 10, 24 + Math.sin(ang) * 10);
               e.stroke();
             }
           }
         })(),
         (e.strokeStyle = "#6f7885"),
-        (e.lineWidth = 3),
+        (e.lineWidth = 2.6),
         e.beginPath(),
-        e.arc(-34, H - 6, 15, 0, Math.PI * 2),
+        e.arc(-26, 24, 12, 0, Math.PI * 2),
         e.stroke(),
         e.beginPath(),
-        e.arc(36, H - 6, 15, 0, Math.PI * 2),
+        e.arc(30, 24, 12, 0, Math.PI * 2),
         e.stroke(),
         (e.fillStyle = "#c8d1dc"),
         e.beginPath(),
-        e.arc(-34, H - 6, 5, 0, Math.PI * 2),
+        e.arc(-26, 24, 3.6, 0, Math.PI * 2),
         e.fill(),
         e.beginPath(),
-        e.arc(36, H - 6, 5, 0, Math.PI * 2),
+        e.arc(30, 24, 3.6, 0, Math.PI * 2),
         e.fill(),
-        (e.strokeStyle = "#8b94a2"),
-        (e.lineWidth = 4),
+        (e.fillStyle = motoCol),
         e.beginPath(),
-        e.moveTo(36, H - 6),
-        e.lineTo(44, -20),
-        e.stroke(),
+        e.moveTo(-38, 10),
+        e.lineTo(-30, -2),
+        e.lineTo(-16, -8),
+        e.lineTo(2, -10),
+        e.lineTo(16, -6),
+        e.lineTo(24, 2),
+        e.lineTo(24, 10),
+        e.lineTo(6, 14),
+        e.lineTo(-14, 16),
+        e.lineTo(-34, 14),
+        e.closePath(),
+        e.fill(),
+        (e.fillStyle = er(motoCol, "k", 0.28)),
+        Be(e, -4, -18, 26, 12, 6),
+        e.fill(),
+        (e.fillStyle = "#1b1f26"),
+        Be(e, -30, -4, 24, 8, 3),
+        e.fill(),
+        (e.fillStyle = "#20262f"),
+        Be(e, -6, 2, 20, 12, 4),
+        e.fill(),
+        (e.fillStyle = "#9aa4b2"),
+        Be(e, -40, 14, 28, 5, 2),
+        e.fill(),
         (e.strokeStyle = "#b9c2cc"),
         (e.lineWidth = 3.4),
         e.beginPath(),
-        e.moveTo(34, -26),
-        e.lineTo(56, -30),
+        e.moveTo(20, -14),
+        e.lineTo(30, -20),
         e.stroke(),
-        (e.fillStyle = motoCol),
-        Be(e, -44, -8, 84, 24, 10),
-        e.fill(),
-        (e.fillStyle = er(motoCol, "k", 0.3)),
-        Be(e, -16, -24, 40, 22, 9),
-        e.fill(),
-        (e.fillStyle = "#20262f"),
-        Be(e, -46, -22, 34, 13, 6),
-        e.fill(),
-        (e.fillStyle = "#9aa4b2"),
-        Be(e, -34, 10, 26, 7, 3),
-        e.fill(),
         (e.fillStyle = "#fff3cf"),
         e.beginPath(),
-        e.arc(50, -16, 5.5, 0, Math.PI * 2),
+        e.arc(28, -8, 4.5, 0, Math.PI * 2),
         e.fill(),
         (e.fillStyle = "#ff5a4a"),
-        Be(e, -48, -16, 7, 10, 3),
+        Be(e, -40, -12, 6, 8, 2),
         e.fill());
     } else {
       // Existing traffic objects and collision stay intact; separate visual bodies per lane.
@@ -35227,11 +35257,11 @@ function Pf(e) {
   function pseat(e, v, t) {
     if (!v) return;
     let k = v.kind === "moto",
-      sc = 0.66,
-      cut = k ? 0 : -14,
-      feet = k ? 23 : 52,
+      sc = k ? 0.68 : 0.66,
+      cut = k ? 7 : -14,
+      feet = k ? 26 : 52,
       d = v.dir >= 0 ? 1 : -1;
-    (e.save(), e.translate(v.x, v.y), e.scale(sc, sc));
+    (e.save(), e.translate(v.x, v.y - (k ? 21 : 0)), e.scale(sc, sc));
     k &&
       (e.save(),
       d < 0 && e.scale(-1, 1),
@@ -36151,7 +36181,7 @@ function Pf(e) {
       brake: !!l.brake,
       ride: l.ride ? l.ride.kind : null,
       target: l.target ? { x: Math.round(l.target.x), y: Math.round(l.target.y) } : null,
-      speed: l.ride ? Math.round((l.ride.kind === "moto" ? 350 : 290) * (l.brake ? 0 : l.gas ? 2.1 : 1)) : 0,
+      speed: l.ride ? Math.round((l.ride.kind === "moto" ? 1150 : 980) * (l.brake ? 0 : l.gas ? 2.1 : 1)) : 0,
     }),
     venue: () => l.venue,
     sfx: () => SFX.state(),
