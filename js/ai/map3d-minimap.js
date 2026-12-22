@@ -611,6 +611,45 @@
     if (sheet) sheet.style.display = "none";
   }
 
+  /* the small map draws its own streets instead of magnifying the base bitmap:
+     the base covers the whole city, so a 330 m window of it is only a few dozen
+     pixels wide and turns to mush. Vectors stay sharp at this zoom. */
+  function drawLocal(c, W, x0, z0, size) {
+    var k = W / size;
+    var sx = function (v) { return (px(v) - x0) * k; };
+    var sz = function (v) { return (pz(v) - z0) * k; };
+    var city = api.city, i, m;
+    var b = city.boundary || [];
+    if (b.length) {
+      c.beginPath();
+      for (i = 0; i < b.length; i++) {
+        var X = sx(b[i][0]), Z = sz(b[i][1]);
+        i ? c.lineTo(X, Z) : c.moveTo(X, Z);
+      }
+      c.closePath();
+      c.fillStyle = "#131e29";
+      c.fill();
+      c.strokeStyle = "#3d6079";
+      c.lineWidth = 2;
+      c.stroke();
+    }
+    var roads = city.roads || [];
+    for (i = 0; i < roads.length; i++) {
+      var rd = roads[i], pts = rd.pts || [];
+      if (pts.length < 4) continue;
+      var named = !!(rd.n && String(rd.n).trim());
+      c.beginPath();
+      for (m = 0; m + 1 < pts.length; m += 2) {
+        var rx = sx(pts[m]), rz = sz(pts[m + 1]);
+        m ? c.lineTo(rx, rz) : c.moveTo(rx, rz);
+      }
+      c.strokeStyle = named ? "#9dbdd6" : "#5a7b97";
+      c.lineWidth = named ? 2.4 : 1.5;
+      c.lineJoin = "round";
+      c.stroke();
+    }
+  }
+
   function draw() {
     if (!ctx || collapsed || !base) return;
     var p = api.player;
@@ -624,7 +663,7 @@
     ctx.clip();
     ctx.fillStyle = "#0a1017";
     ctx.fillRect(0, 0, W, W);
-    ctx.drawImage(base, cx - crop / 2, cz - crop / 2, crop, crop, 0, 0, W, W);
+    drawLocal(ctx, W, cx - crop / 2, cz - crop / 2, crop);
     drawOverlays(ctx, W, W, cx - crop / 2, cz - crop / 2, crop, false);
     var rim = ctx.createRadialGradient(W / 2, W / 2, W * 0.34, W / 2, W / 2, W / 2);
     rim.addColorStop(0, "rgba(0,0,0,0)");
