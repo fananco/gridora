@@ -33018,9 +33018,10 @@ function pb(e, t, i) {
     (ub(e, t.x, t.y + 3, !0),
       e.save(),
       e.beginPath(),
-      e.rect(t.x - 76, t.y - 230, 152, 206),
+      e.rect(t.x - 66, t.y - 230, 132, 196),
       e.clip(),
-      sn(e, t.x - _t.face * 9, t.y + 3 + 18, 0.56, i, "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 }),
+      /* Gridora AI: pedestrians draw at 0.4, so the rider has to be 0.4 too */
+      sn(e, t.x - _t.face * 8, t.y + 3 + 16, 0.4, i, "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 }),
       e.restore(),
       e.save(),
       e.translate(t.x, t.y + 3),
@@ -35136,9 +35137,10 @@ function Pf(e) {
     (e.save(),
       e.translate(v.x, v.parked || v.ridden ? v.y : laneY(v.dir)),
       e.save(),
-      e.scale((v.dir >= 0 ? 1 : -1) * (k ? 0.86 : 0.7), k ? 0.86 : 0.7),
-      /* Gridora AI: the moto art is drawn with its tyres on the ground line */
-      k && e.translate(0, -24));
+      e.scale((v.dir >= 0 ? 1 : -1) * (k ? 1.2 : 0.7), k ? 1.2 : 0.7),
+      /* Gridora AI: the moto art is sized to a pedestrian-scale rider and drawn
+         with its tyres on the ground line */
+      k && e.translate(0, -36));
     let g = e.createLinearGradient(L, 0, k ? 150 : 300, 0);
     (g.addColorStop(0, "rgba(255,238,190," + (v.ridden ? 0.32 : 0.22) + ")"),
       g.addColorStop(1, "rgba(255,238,190,0)"),
@@ -35270,11 +35272,14 @@ function Pf(e) {
   function pseat(e, v, t) {
     if (!v) return;
     let k = v.kind === "moto",
-      sc = k ? 0.68 : 0.66,
+      /* Gridora AI: the rider is the same character as a pedestrian, so he draws
+         at the pedestrian's scale (pb -> sn(..., 0.4, ...)). The vehicle art is
+         sized to him, never the other way round. */
+      sc = 1,
       cut = k ? 7 : -14,
       feet = k ? 26 : 52,
       d = v.dir >= 0 ? 1 : -1;
-    (e.save(), e.translate(v.x, v.y - (k ? 21 : 0)), e.scale(sc, sc));
+    (e.save(), e.translate(v.x, v.y - (k ? 30 : 0)), e.scale(sc, sc));
     k &&
       (e.save(),
       d < 0 && e.scale(-1, 1),

@@ -305,6 +305,14 @@
     }
 
     vehicleSync(p, false, dt);
+    try { hideGhostBodies(p); } catch (e) {}
+    /* The page poses its own avatar inside player.update, and we replace that
+       update, so the character was never posed for the current mode: he stood
+       on the moto instead of sitting. Pose him here, every frame. */
+    try {
+      var _av = api() && api().avatar;
+      if (_av && typeof _av.pose === "function") _av.pose(p, dt);
+    } catch (e) {}
     G.blocked = blocked;
     G.speed = p.speed;
   }
@@ -403,6 +411,35 @@
     return root;
   }
 
+  /* The page builds its character from Vu(); mounting leaves a second copy of
+     that body in the scene at the vehicle's spot. Hide any body that is not the
+     player's own and that sits at him or at the vehicle he just left. */
+  var bodyKids = 0;
+  function hideGhostBodies(p) {
+    var app = api();
+    if (!app || !app.scene || !app.avatar || !app.avatar.g) return;
+    var av = app.avatar.g;
+    if (!bodyKids) {
+      for (var i = 0; i < av.children.length; i++) {
+        var c = av.children[i];
+        if (c.children && c.children.length > 8) { bodyKids = c.children.length; break; }
+      }
+    }
+    if (!bodyKids) return;
+    var spots = [{ x: p.pos.x, z: p.pos.z }];
+    if (veh.last) spots.push(veh.last);
+    var mine = [];
+    av.traverse(function (o) { mine.push(o); });
+    app.scene.traverse(function (o) {
+      if (mine.indexOf(o) >= 0 || !o.visible || !o.children || o.children.length !== bodyKids) return;
+      var w = o.getWorldPosition(new o.position.constructor());
+      for (var k = 0; k < spots.length; k++) {
+        var dx = w.x - spots[k].x, dz = w.z - spots[k].z;
+        if (dx * dx + dz * dz < 36) { o.visible = false; return; }
+      }
+    });
+  }
+
   function vehicleSync(p, force, dt) {
     if (!api() || !api().scene) return;
     if (p.mode === "walk") {
@@ -419,6 +456,7 @@
     var g = veh.group;
     g.visible = true;
     g.position.set(p.pos.x, 0, p.pos.z);
+    veh.last = { x: p.pos.x, z: p.pos.z };
     g.rotation.y = (p.heading || 0) + Math.PI;
     var spin = (p.speed || 0) * (dt || 0.016) / 0.34;
     for (var i = 0; i < veh.wheels.length; i++) veh.wheels[i].rotation.x += spin;
