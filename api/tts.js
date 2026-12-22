@@ -9,6 +9,9 @@
 const KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
 const MODEL = process.env.GRIDORA_TTS_MODEL || "gemini-2.5-flash-preview-tts";
 const VOICE = process.env.GRIDORA_TTS_VOICE || "Puck";
+/* optional delivery instruction placed in front of every line, so a voice choice
+   is two env vars and no code change */
+const STYLE = process.env.GRIDORA_TTS_STYLE || "";
 
 const MAX_TEXT = 320;
 const PER_IP = 40;
@@ -92,7 +95,7 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": KEY },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: text }] }],
+        contents: [{ parts: [{ text: (STYLE ? STYLE + "\n\n" : "") + text }] }],
         generationConfig: {
           responseModalities: ["AUDIO"],
           speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
