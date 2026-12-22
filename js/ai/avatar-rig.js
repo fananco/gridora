@@ -339,6 +339,12 @@
         speedSmooth += (speed - speedSmooth) * 0.25;
         var walking = p && p.mode === "walk";
         var riding = p && (p.mode === "bike" || p.mode === "car");
+        if (p && p.mode === "car") {
+          /* in the car he is behind the cabin: the car body is what you see */
+          group.visible = false;
+          if (RIG.primitive && RIG.primitive.g) RIG.primitive.g.visible = false;
+          return false;
+        }
         if (p && p.firstPerson && walking) {
           group.visible = false;
           if (RIG.primitive && RIG.primitive.g) RIG.primitive.g.visible = true;
@@ -359,7 +365,7 @@
           if (h > 0.01 && isFinite(h)) { group.scale.setScalar(1.75 / h); RIG.height = Math.round(h * 100) / 100; scaled = true; }
         }
         if (p && p.pos) {
-          group.position.set(p.pos.x, walking ? 0 : (p.mode === "bike" ? 0.06 : 0.11), p.pos.z);
+          group.position.set(p.pos.x, walking ? 0 : 0.52, p.pos.z);
           // the model faces -Z; the page's forward is +Z, so add half a turn
           group.rotation.y = ((walking ? p.bodyYaw : p.heading) || 0) + Math.PI;
         }
