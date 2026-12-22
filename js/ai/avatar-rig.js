@@ -4,8 +4,8 @@
 (function () {
   "use strict";
   var SRC = "assets/models/citizen.glb";
-  var CLIPS = { idle: /idle/i, walk: /walk/i, run: /run$/i };
-  var RIG = { ready: false, failed: false, reason: null, verts: 0, tris: 0, clip: "idle", ms: 0 };
+  var CLIPS = { idle: /idle/i, walk: /walk/i, run: /run$/i, sit: /sitting/i };
+  var RIG = { ready: false, failed: false, reason: null, verts: 0, tris: 0, clip: "idle", ms: 0, life: true };
   window.__GRIDORA_AVATAR__ = RIG;
   function api() { return window.__GRIDORA_3D__ || null; }
 
@@ -110,7 +110,12 @@
     var rest = nodes.map(function (nd) {
       return { t: nd.translation ? nd.translation.slice() : [0, 0, 0], q: nd.rotation ? nd.rotation.slice() : [0, 0, 0, 1], s: nd.scale ? nd.scale.slice() : [1, 1, 1] };
     });
-    var jointOf = {}; joints.forEach(function (nd, i) { jointOf[nd] = i; });
+    var jointOf = {};
+    joints.forEach(function (nd, i) { jointOf[nd] = i; });
+    var jointName = joints.map(function (nd) { return nodes[nd].name || ""; });
+    var NECK = jointName.indexOf("Neck"), HEAD = jointName.indexOf("Head");
+    var TORSO = jointName.indexOf("Torso"), ABDO = jointName.indexOf("Abdomen");
+    var SHL = jointName.indexOf("Shoulder.L"), SHR = jointName.indexOf("Shoulder.R");
     var clips = {};
     Object.keys(CLIPS).forEach(function (name) {
       var anim = (j.animations || []).filter(function (a) { return CLIPS[name].test(a.name || ""); })[0];
@@ -166,7 +171,9 @@
       var f = (m.pbrMetallicRoughness && m.pbrMetallicRoughness.baseColorFactor) || [0.6, 0.6, 0.6, 1];
       // glTF colours are linear; the page wants sRGB, or the figure comes out near black
       var lin2srgb = function (v) { v = Math.min(1, Math.max(0, v)); return v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; };
-      var col = (Math.round(lin2srgb(f[0]) * 255) << 16) | (Math.round(lin2srgb(f[1]) * 255) << 8) | Math.round(lin2srgb(f[2]) * 255);
+      // the neck catches direct sun and blew out to a white blob, so the skin sits a little darker
+      var k = /skin/i.test(m.name || "") ? 0.78 : 1;
+      var col = (Math.round(lin2srgb(f[0]) * 255 * k) << 16) | (Math.round(lin2srgb(f[1]) * 255 * k) << 8) | Math.round(lin2srgb(f[2]) * 255 * k);
       var mm = new Mat({ color: col, roughness: 0.85, metalness: 0 });
       mm.name = m.name || "part";
       return mm;
@@ -180,10 +187,12 @@
     var skinM = new Float32Array(nJ * 16), nodeWorld = {}, nodeLocal = {};
     var qa = new Float32Array(4), pa = new Float32Array(3);
 
-    var WEIGHTS = { idle: 1, walk: 0, run: 0 };
+    var WEIGHTS = { idle: 1, walk: 0, run: 0, sit: 0 };
     var BLEND = 0.16;
-    function poseBones(dt, speed) {
-      var target = speed < 0.25 ? "idle" : (speed < 3.2 ? "walk" : "run");
+    function poseBones(dt, speed, mode) {
+      var target;
+      if (mode === "bike" || mode === "car") target = "sit";
+      else target = speed < 0.25 ? "idle" : (speed < 3.2 ? "walk" : "run");
       if (!clips[target]) target = "idle";
       RIG.clip = target;
       var step = Math.min(1, dt / BLEND);
@@ -223,9 +232,22 @@
             wsum += w;
           }
         }
-        nodeLocal[nd] = first
-          ? fromTRS(t, q, rest[nd].s)
-          : fromTRS([accP[0], accP[1], accP[2]], [accQ[0], accQ[1], accQ[2], accQ[3]], rest[nd].s);
+        var finalQ = first ? q : [accQ[0], accQ[1], accQ[2], accQ[3]];
+        var finalP = first ? t : [accP[0], accP[1], accP[2]];
+        if (RIG.life && (WEIGHTS.idle || 0) > 0.4) {
+          var tt = performance.now() / 1000, k = WEIGHTS.idle;
+          var tilt = function (axis, amount) {
+            var ax = axis === 0 ? Math.sin(amount / 2) : 0, ay = axis === 1 ? Math.sin(amount / 2) : 0, az = axis === 2 ? Math.sin(amount / 2) : 0;
+            var aw = Math.cos(amount / 2), bx = finalQ[0], by = finalQ[1], bz = finalQ[2], bw = finalQ[3];
+            finalQ = [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz];
+          };
+          if (ji === ABDO) tilt(0, 0.020 * k * Math.sin(tt * 1.6));
+          if (ji === TORSO) tilt(2, 0.014 * k * Math.sin(tt * 0.7 + 1.1));
+          if (ji === NECK) { tilt(0, 0.012 * k * Math.sin(tt * 0.5 + 0.4)); tilt(1, 0.05 * k * Math.sin(tt * 0.31)); }
+          if (ji === SHL) tilt(2, 0.03 * k * Math.sin(tt * 0.9));
+          if (ji === SHR) tilt(2, -0.03 * k * Math.sin(tt * 0.9 + 0.6));
+        }
+        nodeLocal[nd] = fromTRS(finalP, finalQ, rest[nd].s);
       }
       for (var d = 0; d < nodes.length; d++) nodeWorld[d] = null;
       function worldOf(nd) {
@@ -316,14 +338,18 @@
         }
         speedSmooth += (speed - speedSmooth) * 0.25;
         var walking = p && p.mode === "walk";
-        // on the bike, in the car or in first person the page has its own poses:
-        // hand control back to the primitive avatar for those instead of standing about
-        if (!walking) {
+        var riding = p && (p.mode === "bike" || p.mode === "car");
+        if (p && p.firstPerson && walking) {
           group.visible = false;
           if (RIG.primitive && RIG.primitive.g) RIG.primitive.g.visible = true;
           return false;
         }
-        poseBones(dt, walking ? speedSmooth : 0);
+        if (!walking && !riding) {
+          group.visible = false;
+          if (RIG.primitive && RIG.primitive.g) RIG.primitive.g.visible = true;
+          return false;
+        }
+        poseBones(dt, walking ? speedSmooth : 0, p && p.mode);
         skinVerts();
         if (!scaled) {
           // normalise whatever units the file uses to a 1.75 m person
@@ -333,11 +359,11 @@
           if (h > 0.01 && isFinite(h)) { group.scale.setScalar(1.75 / h); RIG.height = Math.round(h * 100) / 100; scaled = true; }
         }
         if (p && p.pos) {
-          group.position.set(p.pos.x, walking ? 0 : 0.1, p.pos.z);
+          group.position.set(p.pos.x, walking ? 0 : (p.mode === "bike" ? 0.06 : 0.11), p.pos.z);
           // the model faces -Z; the page's forward is +Z, so add half a turn
           group.rotation.y = ((walking ? p.bodyYaw : p.heading) || 0) + Math.PI;
         }
-        group.visible = !(p && p.firstPerson && walking);
+        group.visible = true;
         RIG.ms = Math.round((performance.now() - t0) * 10) / 10;
         return true;
       } catch (e) {
