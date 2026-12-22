@@ -108,8 +108,9 @@
   G.unstick = unstick;
 
   var WALK = { accel: 17, decel: 19 };
-  var CAR = { max: 19.5, rev: 4.6, accel: 6.2, brake: 13, coast: 2.2, steer: 1.45, radius: 0.92, trail: 8.6, camH: 3.0, fov: 13 };
-  var BIKE = { max: 14.5, rev: 2.8, accel: 8.2, brake: 12, coast: 1.6, steer: 2.25, radius: 0.62, trail: 6.3, camH: 2.65, fov: 10 };
+  var CAR = { max: 22, rev: 4.6, accel: 8.5, brake: 13, coast: 2.2, steer: 1.45, radius: 0.92, trail: 8.6, camH: 3.0, fov: 13 };
+  /* Gridora AI: the bike pulls away from walking pace within a second */
+  var BIKE = { max: 16.5, rev: 2.8, accel: 12.5, brake: 12, coast: 1.6, steer: 2.25, radius: 0.62, trail: 6.3, camH: 2.65, fov: 12 };
 
   /* any id that is not walking is a vehicle: the page names them "car" and "bike"
      today, and a new id must never fall back to walking speed. */
