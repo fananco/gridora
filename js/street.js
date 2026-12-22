@@ -30670,7 +30670,8 @@ var SFX = (function () {
       noise = nz();
       var a = ac.createBufferSource(); a.buffer = noise; a.loop = true;
       var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 430; lp.Q.value = 0.7;
-      ambG = ac.createGain(); ambG.gain.value = 0.45;
+      /* Gridora AI: the street hiss sat too loud under the music */
+      ambG = ac.createGain(); ambG.gain.value = 0.17;
       a.connect(lp); lp.connect(ambG); ambG.connect(master); a.start();
       e1 = ac.createOscillator(); e1.type = "sawtooth"; e1.frequency.value = 62;
       var e2 = ac.createOscillator(); e2.type = "square"; e2.frequency.value = 31;
@@ -35178,7 +35179,10 @@ function Pf(e) {
         e.fill());
     } else {
       // Existing traffic objects and collision stay intact; separate visual bodies per lane.
-      const sedan=v.dir>=0, paint=sedan?'#883f42':'#416b82', edge=sedan?'#b67066':'#7299ac', base=sedan?'#482832':'#293e50';
+      /* Gridora AI: a car keeps the colour it was built with. It used to be painted
+         from v.dir, so the same car turned from red to blue whenever it reversed. */
+      if(v.__sedan===void 0) v.__sedan = v.dir>=0 ? 1 : 0;
+      const sedan=v.__sedan===1, paint=sedan?'#883f42':'#416b82', edge=sedan?'#b67066':'#7299ac', base=sedan?'#482832':'#293e50';
       const rect=(x,y,w,h,c)=>{e.fillStyle=c;e.fillRect(x,y,w,h)};
       const poly=(c,points)=>{e.fillStyle=c;e.beginPath();e.moveTo(...points[0]);for(let j=1;j<points.length;j++)e.lineTo(...points[j]);e.closePath();e.fill()};
       const oval=(x,y,rx,ry,c)=>{e.fillStyle=c;e.beginPath();e.ellipse(x,y,rx,ry,0,0,7);e.fill()};

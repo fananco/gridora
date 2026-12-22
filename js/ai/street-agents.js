@@ -472,7 +472,7 @@
     d.style.bottom = narrow ? "92px" : "10px";
     var s = statesSummary();
     var ls = g.lastSearch;
-    d.innerHTML =
+    var html =
       '<div style="display:flex;align-items:center;gap:6px;font-weight:900;color:#7fd6c4">' +
       "🧠 AI محلي · A*" +
       '<span style="flex:1"></span>' +
@@ -496,11 +496,17 @@
       ls.pathLen +
       " خطوة</div>" +
       (narrow ? "" : '<div style="opacity:.55;font-size:10px">على الجهاز — بدون سيرفر</div>');
+    /* Gridora AI: only touch the DOM when something actually changed. Rebuilding
+       the panel on every tick made the eye / no-entry icon blink. */
+    if (html === g.__hudHtml) return;
+    g.__hudHtml = html;
+    d.innerHTML = html;
     var t = d.querySelector("[data-toggle]");
     if (t)
       t.onclick = function (e) {
         e.stopPropagation();
         g.showPaths = !g.showPaths;
+        g.__hudHtml = null;
         try { localStorage.setItem("gr-ai-paths", g.showPaths ? "1" : "0"); } catch (e) {}
         updateHud();
       };

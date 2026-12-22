@@ -111,7 +111,13 @@
   var CAR = { max: 19.5, rev: 4.6, accel: 6.2, brake: 13, coast: 2.2, steer: 1.45, radius: 0.92, trail: 8.6, camH: 3.0, fov: 13 };
   var BIKE = { max: 14.5, rev: 2.8, accel: 8.2, brake: 12, coast: 1.6, steer: 2.25, radius: 0.62, trail: 6.3, camH: 2.65, fov: 10 };
 
-  function specFor(mode) { return mode === "car" ? CAR : mode === "bike" ? BIKE : null; }
+  /* any id that is not walking is a vehicle: the page names them "car" and "bike"
+     today, and a new id must never fall back to walking speed. */
+  function specFor(mode) {
+    if (!mode || mode === "walk" || mode === "foot" || mode === "run") return null;
+    if (mode === "car" || mode === "truck" || mode === "van") return CAR;
+    return BIKE;
+  }
 
   var baseFov = 0;
 
@@ -372,14 +378,24 @@
       add(new C.Box(1.5, 0.12, 0.1), 0xffe9a8, 0.4, 0, 0, 0.72, 1.9);
       add(new C.Box(1.5, 0.12, 0.1), 0x9b2c22, 0.4, 0, 0, 0.72, -1.9);
     } else {
-      wheel(0, 0.33, 1.02, 0.33, 0.11, true);
-      wheel(0, 0.33, -0.34, 0.33, 0.11, false);
-      add(new C.Box(0.14, 0.14, 1.15), 0xd1462f, 0.45, 0.2, 0, 0.56, 0.3);
-      add(new C.Box(0.34, 0.26, 0.52), 0xb83a25, 0.4, 0.2, 0, 0.72, 0.42);
-      add(new C.Box(0.32, 0.1, 0.46), 0x1a1c20, 0.8, 0.05, 0, 0.8, -0.02);
-      add(new C.Box(0.62, 0.06, 0.06), 0x2a2d33, 0.5, 0.4, 0, 0.98, 0.88);
-      add(new C.Box(0.1, 0.45, 0.1), 0x9a9ea6, 0.35, 0.5, 0, 0.76, 0.88);
-      add(new C.Box(0.22, 0.2, 0.3), 0x1a1c20, 0.6, 0.3, 0, 0.45, 0.5);
+      /* a motorbike: two wheels, a fork, a low frame, a tank, a saddle, bars and a pipe */
+      wheel(0, 0.36, 0.92, 0.36, 0.13, true);
+      wheel(0, 0.36, -0.62, 0.36, 0.15, false);
+      add(new C.Box(0.11, 0.11, 0.9), 0x9aa2ad, 0.35, 0.55, 0, 0.52, 0.36);   /* fork spine */
+      add(new C.Box(0.1, 0.62, 0.1), 0xb9c0c9, 0.3, 0.6, 0.13, 0.6, 0.78);    /* front fork leg */
+      add(new C.Box(0.1, 0.62, 0.1), 0xb9c0c9, 0.3, 0.6, -0.13, 0.6, 0.78);
+      add(new C.Box(0.3, 0.34, 0.62), 0xc33a26, 0.4, 0.3, 0, 0.62, 0.16);     /* tank */
+      add(new C.Box(0.3, 0.3, 0.4), 0x1d2026, 0.7, 0.1, 0, 0.44, -0.28);      /* engine block */
+      add(new C.Box(0.34, 0.12, 0.5), 0x14161a, 0.85, 0.05, 0, 0.84, -0.32);  /* saddle */
+      add(new C.Box(0.5, 0.1, 0.1), 0x2a2d33, 0.5, 0.4, 0, 0.92, 0.68);       /* bars */
+      add(new C.Box(0.06, 0.14, 0.06), 0x8d949e, 0.4, 0.5, 0.24, 1.0, 0.7);   /* mirror stalk */
+      add(new C.Box(0.16, 0.09, 0.05), 0x30343b, 0.5, 0.3, 0.24, 1.06, 0.7);  /* mirror */
+      add(new C.Box(0.06, 0.14, 0.06), 0x8d949e, 0.4, 0.5, -0.24, 1.0, 0.7);
+      add(new C.Box(0.16, 0.09, 0.05), 0x30343b, 0.5, 0.3, -0.24, 1.06, 0.7);
+      add(new C.Box(0.36, 0.08, 0.34), 0xb8352a, 0.45, 0.3, 0, 0.74, 0.98);   /* front mudguard */
+      add(new C.Box(0.1, 0.1, 0.7), 0x8d949e, 0.35, 0.6, 0.19, 0.34, -0.2);   /* exhaust */
+      add(new C.Box(0.16, 0.06, 0.08), 0xffe9a8, 0.4, 0, 0, 0.72, 1.06);      /* headlight */
+      add(new C.Box(0.14, 0.08, 0.06), 0xff5a4a, 0.4, 0, 0, 0.7, -0.72);      /* tail light */
     }
     root.visible = false;
     app.scene.add(root);
