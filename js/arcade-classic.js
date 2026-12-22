@@ -77,7 +77,7 @@
 
   /* Gridora AI — fix 2: the hub's XO row opens the local AI board
      (minimax + alpha-beta, four levels) instead of the old in-game board. */
-  var AI_GAMES = { xo: { url: "./games/xo.html", title: "إكس أو — ذكاء محلي" } };
+  var AI_GAMES = { xo: { url: "./games/xo.html", title: "إكس أو" } };
 
   function openAiGame(desk, id) {
     var spec = AI_GAMES[id];

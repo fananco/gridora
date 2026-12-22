@@ -39,6 +39,14 @@
     return "";
   }
 
+  function debugOn() {
+    try {
+      return /(\?|&)ai=debug\b/.test(String((root.location && root.location.search) || ""));
+    } catch (e) {
+      return false;
+    }
+  }
+
   function llmEnabled() {
     return !!endpoint();
   }
@@ -93,6 +101,9 @@
         "font-family:inherit;direction:rtl;position:relative;z-index:2";
       p.insertBefore(chip, p.firstChild);
     }
+    /* the mode chip names the stack, so it is a debugging aid only:
+       it appears with ?ai=debug and never on the public page. */
+    if (!debugOn()) { chip.style.display = "none"; return; }
     var llm = mode === "llm";
     var blocked = mode === "llm-blocked" || (guard && guard.ok === false);
     // solid, not translucent: the game prints its own note under the panel, the chip must stay readable

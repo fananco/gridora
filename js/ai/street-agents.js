@@ -474,7 +474,7 @@
     var ls = g.lastSearch;
     var html =
       '<div style="display:flex;align-items:center;gap:6px;font-weight:900;color:#7fd6c4">' +
-      "🧠 AI محلي · A*" +
+      "الوكلاء" +
       '<span style="flex:1"></span>' +
       '<span data-toggle style="cursor:pointer;opacity:.8;padding:0 2px">' +
       (g.showPaths ? "👁️" : "🚫") +
@@ -488,7 +488,7 @@
       " · بيشتروا: " +
       s.buy +
       "</div>" +
-      '<div style="opacity:.75">عقد A*: ' +
+      '<div style="opacity:.75">عقد البحث: ' +
       ls.expanded +
       " · " +
       ls.ms +
