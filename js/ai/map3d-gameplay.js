@@ -309,9 +309,14 @@
     /* The page poses its own avatar inside player.update, and we replace that
        update, so the character was never posed for the current mode: he stood
        on the moto instead of sitting. Pose him here, every frame. */
+    /* Our own rigged model (assets/models/citizen.glb, js/ai/avatar-rig.js) is the
+       character in this build. The page's box avatar is the old body: keep it out
+       of the frame entirely, and pose ours - it has the seated bike/car clips. */
     try {
-      var _av = api() && api().avatar;
-      if (_av && typeof _av.pose === "function") _av.pose(p, dt);
+      var _app = api();
+      if (_app && _app.avatar && _app.avatar.g) _app.avatar.g.visible = false;
+      var _rig = window.__GRIDORA_AVATAR__;
+      if (_rig && _rig.ready && typeof _rig.pose === "function") _rig.pose(p, dt);
     } catch (e) {}
     G.blocked = blocked;
     G.speed = p.speed;
