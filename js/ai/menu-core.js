@@ -209,9 +209,14 @@
         prices.push(n);
       });
     });
-    // suggestions offered when nothing matched quote real prices from the same menu
-    idx.items.slice(0, 6).forEach(function (m) {
+    // every price printed on this menu is a fact: the guard only rejects invented ones
+    idx.items.forEach(function (m) {
       if (typeof m.price === "number" && isFinite(m.price)) prices.push(m.price);
+      var oldP = numFrom(m.oldPriceText);
+      if (oldP != null) prices.push(oldP);
+      numbersIn(m.name).forEach(function (n) {
+        prices.push(n);
+      });
     });
 
     return {
