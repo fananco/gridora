@@ -247,6 +247,13 @@
         }
         speedSmooth += (speed - speedSmooth) * 0.25;
         var walking = p && p.mode === "walk";
+        // on the bike, in the car or in first person the page has its own poses:
+        // hand control back to the primitive avatar for those instead of standing about
+        if (!walking) {
+          group.visible = false;
+          if (RIG.primitive && RIG.primitive.g) RIG.primitive.g.visible = true;
+          return false;
+        }
         poseBones(dt, walking ? speedSmooth : 0);
         skinVerts();
         if (!scaled) {
