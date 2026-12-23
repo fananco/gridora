@@ -279,7 +279,7 @@
     var m = res.matches || [];
 
     if (res.intent === "greeting") {
-      return "أهلاً بيك في " + name + "! أنا " + (shop.npcName || "صاحب المكان") + ". تحب تعرف إيه من المنيو؟";
+      return "أهلاً بيك في " + name + "! أنا " + (shop.npcName || "مساعد جريدورا") + "، مساعد جريدورا هنا. تحب تعرف إيه من المنيو؟";
     }
     if (res.intent === "thanks") {
       return "العفو! لو عايز تعرف سعر أي حاجة في " + name + " أنا موجود.";
@@ -348,14 +348,14 @@
       );
     }
 
-    var who = shop.npcName || "صاحب المكان";
+    var who = shop.npcName || "مساعد جريدورا";
     if (/أحسن|ولا|افضل|أفضل|يفرق/.test(question || "") && (res.sample || []).length >= 2) {
       var a = res.sample[0];
       var b = res.sample[1];
       return who + " هنا. " + a.name + " بـ " + egp(a.price) + " و" + b.name + " بـ " + egp(b.price) +
         ". على حسب مزاجك: تحب أجربلك أنهي واحد؟";
     }
-    return who + " تحت أمرك في " + name + ". اسألني عن أي حاجة في المنيو وأنا أقولك سعرها وأجهزهالك.";
+    return who + " — مساعد جريدورا — تحت أمرك في " + name + ". اسألني عن أي حاجة في المنيو وأنا أقولك سعرها وأجهزهالك.";
   }
 
   /* ---------- fact card for the LLM prompt ---------- */
