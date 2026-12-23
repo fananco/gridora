@@ -27779,7 +27779,7 @@ function Jp(e, t) {
         wi +
         'width:36px;height:36px;padding:0;border-radius:50%">\u2715</button></div></div>' +
         x +
-        '<div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0644\u0644\u0639\u0628\u0629 \u0628\u0633 \u0648\u0645\u0634 \u0641\u0644\u0648\u0633 \u062D\u0642\u064A\u0642\u064A\u0629. \u0627\u0644\u0645\u062D\u0644 \u0645\u0646 \u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628.</div>'),
+        '<div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0644\u0644\u0639\u0628\u0629 \u0628\u0633 \u0648\u0645\u0634 \u0641\u0644\u0648\u0633 \u062D\u0642\u064A\u0642\u064A\u0629. \u0627\u0644محل جوّه جريدورا.</div>'),
         (e.querySelector("[data-close]").onclick = () => {
           (l(), t.onClose());
         }));
@@ -28582,7 +28582,7 @@ function tf(e, t) {
       bi +
       'width:36px;height:36px;padding:0;border-radius:50%">\u2715</button></div>' +
       L +
-      '<div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0643\u0648\u0628\u0648\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0628\u062A\u0634\u062A\u063A\u0644 \u062C\u0648\u0647 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 \u0628\u0633. \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0634 \u0634\u0631\u064A\u0643\u0629\u060C \u0648\u0645\u0634 \u0647\u062A\u0637\u0628\u0651\u0642 \u0627\u0644\u062E\u0635\u0645 \u062F\u0647 \u0641\u064A \u0627\u0644\u0648\u0627\u0642\u0639.</div></div>'),
+      '<div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">كوبونات جوّه اللعبة، بتتخصم من طلبك في جريدورا. المحلات الحقيقية مش شريكة في الخصم.</div></div>'),
       a.querySelector("[data-x]").addEventListener("click", l));
   }
   function p(w, L) {
@@ -28665,7 +28665,7 @@ function tf(e, t) {
       B.accent +
       ';font-weight:800;letter-spacing:1px">' +
       B.code +
-      '</div><div style="font-size:12px;opacity:.75;line-height:1.7">\u0647\u064A\u0638\u0647\u0631\u0644\u0643 \u0641\u064A \u0645\u0646\u064A\u0648 \u0627\u0644\u0645\u062D\u0644 \u0648\u0642\u062A \u0627\u0644\u0623\u0648\u0631\u062F\u0631. (\u0643\u0648\u0628\u0648\u0646 \u062A\u062C\u0631\u064A\u0628\u064A)</div><div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap"></div>';
+      '</div><div style="font-size:12px;opacity:.75;line-height:1.7">هيظهرلك في منيو المحل وقت الأوردر. (كوبون جريدورا)</div><div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap"></div>';
     let Q = Y.lastChild,
       G = wt("button", bi + "background:" + i + ";border-color:" + i + ";color:#10081f", "\u{1F3AE} \u0627\u0644\u0639\u0628\u064A \u062A\u0627\u0646\u064A");
     ((G.type = "button"), G.addEventListener("click", q));
@@ -29191,7 +29191,7 @@ function tf(e, t) {
       (q ? " (" + q + ")" : "") +
       '</button><button data-out style="' +
       bi +
-      'flex:1">\u{1F6AA} \u0627\u062E\u0631\u062C\u064A \u0644\u0644\u0634\u0627\u0631\u0639</button></div><div style="font-size:10.5px;opacity:.5;line-height:1.7;margin-top:8px">\u0645\u062D\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628 \u0645\u0646 \u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 (\u0645\u0634 \u0645\u062D\u0644 \u062D\u0642\u064A\u0642\u064A). \u0627\u0644\u0643\u0648\u0628\u0648\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629: \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0634 \u0634\u0631\u064A\u0643\u0629 \u0648\u0645\u0634 \u0647\u062A\u0637\u0628\u0651\u0642 \u0627\u0644\u062E\u0635\u0645.</div>';
+      'flex:1">\u{1F6AA} \u0627\u062E\u0631\u062C\u064A \u0644\u0644\u0634\u0627\u0631\u0639</button></div><div style="font-size:10.5px;opacity:.5;line-height:1.7;margin-top:8px">محل الألعاب جزء من جريدورا. الكوبونات بتتخصم من طلبك جوّه اللعبة، والمحلات الحقيقية مش شريكة في الخصم.</div>';
     let B = w.querySelector("[data-list]");
     for (let Y of U) {
       let Q = wt(
@@ -29304,7 +29304,7 @@ function af(e, t) {
         pa +
         'width:36px;height:36px;padding:0;border-radius:50%">\u2715</button></div></div>' +
         n +
-        '<div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0627\u0644\u0643\u0627\u0645\u064A\u0631\u0627 \u0648\u0627\u0644\u0635\u0648\u0631 \u0634\u063A\u0627\u0644\u064A\u0646 \u0639\u0644\u0649 \u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0628\u0633. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0631\u0641\u0639 \u0623\u0648 \u0628\u062A\u062A\u062D\u0641\u0638 \u0641\u064A \u0623\u064A \u0645\u0643\u0627\u0646. \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0644\u0644\u0639\u0628\u0629 \u0628\u0633 \u0648\u0645\u0634 \u0641\u0644\u0648\u0633 \u062D\u0642\u064A\u0642\u064A\u0629. \u0627\u0644\u0645\u062D\u0644 \u0645\u0646 \u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628.</div>'),
+        '<div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0627\u0644\u0643\u0627\u0645\u064A\u0631\u0627 \u0648\u0627\u0644\u0635\u0648\u0631 \u0634\u063A\u0627\u0644\u064A\u0646 \u0639\u0644\u0649 \u0645\u0648\u0628\u0627\u064A\u0644\u0643 \u0628\u0633. \u0645\u0641\u064A\u0634 \u062D\u0627\u062C\u0629 \u0628\u062A\u062A\u0631\u0641\u0639 \u0623\u0648 \u0628\u062A\u062A\u062D\u0641\u0638 \u0641\u064A \u0623\u064A \u0645\u0643\u0627\u0646. العملات للعبة بس ومش فلوس حقيقية.</div>'),
         (e.querySelector("[data-close]").onclick = () => {
           (Qr(), t.onClose());
         }));
@@ -30320,7 +30320,7 @@ function df(e, t) {
       cn +
       'flex:1;background:#1E7BFF;border-color:#1E7BFF">\u{1F4F7} \u0627\u0641\u062A\u062D\u064A \u0627\u0644\u0643\u0627\u0645\u064A\u0631\u0627</button><button data-pick style="' +
       cn +
-      'flex:1">\u{1F5BC} \u0627\u062E\u062A\u0627\u0631\u064A \u0635\u0648\u0631\u0629</button></div><input data-file type="file" accept="image/*" style="display:none"><div data-out></div><div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0645\u0646 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064A (Gemini) \u0648\u0647\u064A \u062A\u0642\u062F\u064A\u0631 \u0645\u0634 \u062A\u0634\u062E\u064A\u0635 \u0628\u064A\u0637\u0631\u064A \u0623\u0648 \u0646\u0628\u0627\u062A\u064A. \u0627\u0644\u0639\u0645\u0631 \u062A\u0642\u062F\u064A\u0631\u064A. \u0627\u0644\u0635\u0648\u0631\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u0644\u0644\u062A\u062D\u0644\u064A\u0644 \u0628\u0633 \u0648\u0645\u0634 \u0628\u062A\u062A\u062D\u0641\u0638. \u0627\u0644\u0645\u062D\u0644 \u0645\u0646 \u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628.</div><button data-out2 style="' +
+      'flex:1">\u{1F5BC} \u0627\u062E\u062A\u0627\u0631\u064A \u0635\u0648\u0631\u0629</button></div><input data-file type="file" accept="image/*" style="display:none"><div data-out></div><div style="font-size:10.5px;opacity:.55;line-height:1.7;margin-top:8px">\u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0645\u0646 \u0630\u0643\u0627\u0621 \u0627\u0635\u0637\u0646\u0627\u0639\u064A (Gemini) \u0648\u0647\u064A \u062A\u0642\u062F\u064A\u0631 \u0645\u0634 \u062A\u0634\u062E\u064A\u0635 \u0628\u064A\u0637\u0631\u064A \u0623\u0648 \u0646\u0628\u0627\u062A\u064A. \u0627\u0644\u0639\u0645\u0631 \u062A\u0642\u062F\u064A\u0631\u064A. الصورة بتتبعت للتحليل بس ومش بتتحفظ.</div><button data-out2 style="' +
       cn +
       'width:100%;margin-top:8px">\u{1F6AA} \u0627\u062E\u0631\u062C\u064A \u0644\u0644\u0634\u0627\u0631\u0639</button>';
     let c = (m) => n.querySelector(m),
@@ -31003,8 +31003,8 @@ function bf(e, t) {
         (v.accent || "#7fd6c4") +
         ';color:#10101a;font-weight:800;font-size:13px;padding:8px 14px">\u0648\u062F\u064A\u0646\u064A \u0644\u0644\u0645\u062D\u0644</button><span style="font-size:10px;opacity:.5;margin-inline-start:auto">\u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0643\u0648\u0628\u0648\u0646\u0627\u062A \xB7 ' +
         (x === "deal"
-          ? "\u0627\u0644\u0639\u0631\u0636 \u0645\u062B\u0627\u0644 \u062A\u062C\u0631\u064A\u0628\u064A"
-          : "\u0627\u0644\u0643\u0648\u0628\u0648\u0646\u0627\u062A \u062A\u062C\u0631\u064A\u0628\u064A\u0629") +
+          ? "العرض"
+          : "الكوبونات") +
         "</span></div>"),
       b.appendChild(I),
       e.appendChild(b),
@@ -31291,7 +31291,7 @@ function If(e, t) {
         Rr +
         ";border-color:" +
         Rr +
-        ';color:#08110f">\u0627\u0642\u062A\u0631\u062D\u0644\u064A</button></div><div data-chips style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"></div><div data-out></div><div style="font-size:10.5px;opacity:.5;line-height:1.7;margin-top:10px">\u0627\u0644\u0627\u0642\u062A\u0631\u0627\u062D\u0627\u062A \u0645\u0646 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0645\u0646\u064A\u0648 \u062C\u0648\u0647 \u0627\u0644\u0644\u0639\u0628\u0629 (\u0662 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666\u060C \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631). \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0644\u064A \u0641\u064A\u0647 \xAB\u0645\u0646\xBB \u0645\u0639\u0646\u0627\u0647 \u0625\u0646 \u0644\u0644\u0635\u0646\u0641 \u0623\u0643\u062A\u0631 \u0645\u0646 \u062D\u062C\u0645. \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0634 \u0634\u0631\u064A\u0643\u0629 \u0641\u064A \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628.</div>'));
+        ';color:#08110f">\u0627\u0642\u062A\u0631\u062D\u0644\u064A</button></div><div data-chips style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"></div><div data-out></div><div style="font-size:10.5px;opacity:.5;line-height:1.7;margin-top:10px">\u0627\u0644\u0627\u0642\u062A\u0631\u0627\u062D\u0627\u062A \u0645\u0646 \u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0645\u0646\u064A\u0648 \u062C\u0648\u0647 \u0627\u0644\u0644\u0639\u0628\u0629 (\u0662 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666\u060C \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631). \u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u0644\u064A \u0641\u064A\u0647 \xAB\u0645\u0646\xBB \u0645\u0639\u0646\u0627\u0647 \u0625\u0646 \u0644\u0644\u0635\u0646\u0641 \u0623\u0643\u062A\u0631 \u0645\u0646 \u062D\u062C\u0645. المحلات الحقيقية مش شريكة في الخصم.</div>'));
     let u = d.querySelector("[data-b]"),
       l = d.querySelector("[data-chips]"),
       h = d.querySelector("[data-out]");
@@ -31374,7 +31374,7 @@ function If(e, t) {
                 M.cp.pct +
                 "% \u062A\u062F\u0641\u0639\u064A " +
                 ld(M.pay) +
-                " \u062C \u0628\u0633 (\u062A\u062C\u0631\u064A\u0628\u064A)</div>"
+                " ج بس</div>"
               : "";
           v +=
             '<div style="margin:8px 0;padding:11px 12px;border-radius:14px;border:1.5px solid ' +
@@ -31386,7 +31386,7 @@ function If(e, t) {
             b.name +
             '</div><div style="font-size:11px;opacity:.6">' +
             b.tag +
-            (M.sample ? " \xB7 \u0633\u0639\u0631 \u062A\u062C\u0631\u064A\u0628\u064A" : "") +
+            (M.sample ? " \xB7 سعر من المنيو" : "") +
             '</div></div><div style="margin-top:4px">' +
             I +
             '</div><div style="display:flex;justify-content:space-between;border-top:1px solid #232a33;margin-top:6px;padding-top:6px;font-weight:900"><span>\u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A</span><span>' +
@@ -32062,7 +32062,7 @@ var ot = { y0: 800, y1: 960, x0: 1180, x1: 1380 },
         },
       ],
       menuNote:
-        "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0646 \u0645\u0648\u0642\u0639 \u0628\u0631\u0646\u0627\u0633\u0648\u0633\u060C \u0662 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666. \u0627\u0644\u0623\u0635\u0646\u0627\u0641 \u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u062C\u0646\u0628\u0647\u0627 (\u062A\u0642\u062F\u064A\u0631\u064A) \u0633\u0639\u0631\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0660 \u062C\u060C \u0641\u062D\u0637\u064A\u0646\u0627 \u0633\u0639\u0631 \u062A\u0642\u062F\u064A\u0631\u064A \u0645\u0646 \u0627\u0644\u0633\u0648\u0642 \u0648\u0645\u0634 \u062D\u0642\u064A\u0642\u064A.",
+        "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0646 \u0645\u0648\u0642\u0639 \u0628\u0631\u0646\u0627\u0633\u0648\u0633\u060C \u0662 \u062F\u064A\u0633\u0645\u0628\u0631 \u0662\u0660\u0662\u0666. \u0627\u0644\u0623\u0635\u0646\u0627\u0641 \u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u062C\u0646\u0628\u0647\u0627 (\u062A\u0642\u062F\u064A\u0631\u064A) \u0633\u0639\u0631\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0660 \u062C\u060C فحطينا سعر تقديري من السوق، مش سعر المحل الرسمي.",
     },
     {
       id: "mc2",
@@ -33781,7 +33781,7 @@ function Pf(e) {
     (t.style.cursor = "pointer"),
     t.setAttribute(
       "aria-label",
-      "\u0644\u0639\u0628\u0629 \u062C\u0631\u064A\u062F\u0648\u0631\u0627 \u2014 \u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628",
+      "لعبة جريدورا",
     ),
     (e.style.position = e.style.position || "relative"),
     e.appendChild(t));
@@ -34380,7 +34380,7 @@ function Pf(e) {
       (D +=
         '<span style="font-size:9px;opacity:.6;color:#fff;max-width:110px;text-align:center;line-height:1.6">' +
         (C.arcade
-          ? "\u0645\u062D\u0644 \u0645\u0646 \u062A\u0635\u0645\u064A\u0645 \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628"
+          ? "محل جوّه جريدورا"
           : "") +
         "</span>"),
       (b.el.innerHTML =
@@ -34556,14 +34556,14 @@ function Pf(e) {
           (re
             ? ""
             : '<div style="font-size:11px;opacity:.75;margin-top:6px">\u0647\u064A\u062A\u062E\u0635\u0645 \u0645\u0646 \u0627\u0644\u0623\u0648\u0631\u062F\u0631 \u0623\u0648\u0644 \u0645\u0627 \u062A\u0636\u064A\u0641\u064A \u0623\u0635\u0646\u0627\u0641.</div>') +
-          '<div style="font-size:10.5px;opacity:.55;line-height:1.6;margin-top:6px">\u0643\u0648\u0628\u0648\u0646 \u062A\u062C\u0631\u064A\u0628\u064A \u0645\u0646 \u0645\u062D\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628: \u0627\u0644\u062E\u0635\u0645 \u0628\u064A\u0638\u0647\u0631 \u0647\u0646\u0627 \u0641\u064A \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 \u0628\u0633\u060C \u0648\u0627\u0644\u0645\u062D\u0644 \u0627\u0644\u062D\u0642\u064A\u0642\u064A \u0645\u0634 \u0634\u0631\u064A\u0643 \u0648\u0645\u0634 \u0647\u064A\u0637\u0628\u0651\u0642\u0647.</div></div>'));
+          '<div style="font-size:10.5px;opacity:.55;line-height:1.6;margin-top:6px">كوبون من محل الألعاب: الخصم بيتحسب في طلبك جوّه جريدورا، والمحل الحقيقي مش شريك في الخصم.</div></div>'));
     }
     let bt = D - we,
       jt = C.menuNote
         ? C.menuNote
         : C.realMenu
           ? "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0645\u0646 \u0627\u0644\u0645\u0646\u064A\u0648 \u0627\u0644\u062D\u0642\u064A\u0642\u064A \u0644\u0644\u0645\u062D\u0644 \u0648\u0642\u062A \u0627\u0644\u062A\u0635\u0645\u064A\u0645 \u0648\u0645\u0645\u0643\u0646 \u062A\u062A\u063A\u064A\u0631."
-          : "\u0623\u0633\u0639\u0627\u0631 \u062A\u062C\u0631\u064A\u0628\u064A\u0629 \u0645\u0634 \u062D\u0642\u064A\u0642\u064A\u0629.",
+          : "أسعار تقديرية وممكن تتغير.",
       ii = od[C.id]
         ? '<div style="font-size:11px;opacity:.7;margin:8px 0 4px">\u0635\u0648\u0631 \u0645\u0646 \u0627\u0644\u0645\u0646\u064A\u0648 \u0627\u0644\u062D\u0642\u064A\u0642\u064A \u0644\u0644\u0645\u062D\u0644</div><div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:8px">' +
           od[C.id].map((Et) => '<img src="' + Et + '" style="height:150px;border-radius:10px;flex:0 0 auto"/>').join("") +
@@ -34573,7 +34573,7 @@ function Pf(e) {
       Zr = "";
     if (C.order && C.order.type === "wa") {
       let Et = w(C.id),
-        vt = `\u0623\u0648\u0631\u062F\u0631 \u0645\u0646 \u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 \u062C\u0631\u064A\u062F\u0648\u0631\u0627:
+        vt = `\u0623\u0648\u0631\u062F\u0631 \u0645\u0646 \u062C\u0631\u064A\u062F\u0648\u0631\u0627:
 `,
         R = 0;
       (B(C).forEach((F, _) => {
@@ -34616,7 +34616,7 @@ function Pf(e) {
               (we ? " \u0628\u0639\u062F \u0627\u0644\u0643\u0648\u0628\u0648\u0646" : "") +
               ")</a>")
           : (Mi =
-              '<div style="margin-top:10px;font-size:12px;opacity:.6">\u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0645\u062A\u0641\u0639\u0651\u0644 \u0641\u064A \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 \u0644\u0633\u0647.</div>')),
+              '<div style="margin-top:10px;font-size:12px;opacity:.6">الطلب مش متفعّل لسه.</div>')),
       (I.el.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><div style="font-weight:800;font-size:16px">\u0645\u0646\u064A\u0648 ' +
         C.name +
@@ -34641,7 +34641,7 @@ function Pf(e) {
             " \u062C \u062A\u0642\u0631\u064A\u0628\u0627</span></div>"
           : "") +
         Mi +
-        '<div style="margin-top:8px;font-size:10.5px;opacity:.6;line-height:1.6">\u0627\u0644\u0643\u0648\u0628\u0648\u0646\u0627\u062A \u0648\u0627\u0644\u0637\u0644\u0628\u0627\u062A \u0647\u0646\u0627 \u062A\u062C\u0631\u064A\u0628\u064A\u0629\u060C \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0645\u0634 \u0634\u0631\u064A\u0643\u0629 \u0641\u064A \u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628.</div>'),
+        '<div style="margin-top:8px;font-size:10.5px;opacity:.6;line-height:1.6">الكوبونات بتتحسب جوّه اللعبة، والمحلات الحقيقية مش شريكة في الخصم.</div>'),
       I.el.querySelector("[data-close]").addEventListener("click", G),
       I.el.querySelectorAll("[data-inc]").forEach((Et) =>
         Et.addEventListener("click", () => {
@@ -34683,7 +34683,7 @@ function Pf(e) {
     pr &&
       pr.addEventListener("click", () => {
         let Et = w(C.id),
-          vt = `\u0623\u0648\u0631\u062F\u0631 \u0645\u0646 \u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 \u062C\u0631\u064A\u062F\u0648\u0631\u0627:
+          vt = `\u0623\u0648\u0631\u062F\u0631 \u0645\u0646 \u062C\u0631\u064A\u062F\u0648\u0631\u0627:
 `,
           R = 0;
         (B(C).forEach((_, X) => {
@@ -34861,7 +34861,7 @@ function Pf(e) {
     let D =
       "width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px 12px;border-radius:10px;border:1px solid #3a4150;background:#0f141c;color:#fff;font-family:inherit;font-size:15px";
     ((z.innerHTML =
-      '<div style="width:min(92vw,400px);max-height:92vh;overflow:auto;background:#151a24;border:1px solid #2c3442;border-radius:18px;padding:18px 18px 14px;box-sizing:border-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:18px">\u{1F3EA} \u0637\u0644\u0628 \u0634\u0631\u0627\u0621 \u0645\u062D\u0644 \u0641\u064A \u062C\u0631\u064A\u062F\u0648\u0631\u0627</b><button type="button" data-x style="font-family:inherit;cursor:pointer;border:0;background:transparent;color:#fff;font-size:20px">\u2715</button></div><div style="font-size:12.5px;opacity:.75;line-height:1.7;margin-bottom:10px">\u0627\u0643\u062A\u0628\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062D\u0644 \u0648\u0647\u064A\u062A\u0641\u062A\u062D \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0631\u0633\u0627\u0644\u0629 \u062C\u0627\u0647\u0632\u0629 \u062A\u062A\u0628\u0639\u062A. (\u0637\u0644\u0628 \u062A\u062C\u0631\u064A\u0628\u064A: \u0645\u0641\u064A\u0634 \u0633\u064A\u0631\u0641\u0631\u060C \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0628\u062A\u062A\u0628\u0639\u062A \u0645\u0646 \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u062A\u0627\u0639\u0643.)</div><label style="font-size:13px;font-weight:700">\u0627\u0633\u0645 \u0627\u0644\u0645\u062D\u0644</label><input data-n style="' +
+      '<div style="width:min(92vw,400px);max-height:92vh;overflow:auto;background:#151a24;border:1px solid #2c3442;border-radius:18px;padding:18px 18px 14px;box-sizing:border-box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:18px">\u{1F3EA} \u0637\u0644\u0628 \u0634\u0631\u0627\u0621 \u0645\u062D\u0644 \u0641\u064A \u062C\u0631\u064A\u062F\u0648\u0631\u0627</b><button type="button" data-x style="font-family:inherit;cursor:pointer;border:0;background:transparent;color:#fff;font-size:20px">\u2715</button></div><div style="font-size:12.5px;opacity:.75;line-height:1.7;margin-bottom:10px">\u0627\u0643\u062A\u0628\u064A \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062D\u0644 \u0648\u0647\u064A\u062A\u0641\u062A\u062D \u0648\u0627\u062A\u0633\u0627\u0628 \u0628\u0631\u0633\u0627\u0644\u0629 \u062C\u0627\u0647\u0632\u0629 \u062A\u062A\u0628\u0639\u062A. (الرسالة بتتبعت من واتساب بتاعك، مفيش سيرفر في النص.)</div><label style="font-size:13px;font-weight:700">\u0627\u0633\u0645 \u0627\u0644\u0645\u062D\u0644</label><input data-n style="' +
       D +
       '" maxlength="60" placeholder="\u0645\u062B\u0627\u0644: \u0645\u0637\u0639\u0645 \u0627\u0644\u0623\u0635\u064A\u0644"><label style="font-size:13px;font-weight:700">\u0646\u0648\u0639 \u0627\u0644\u0645\u062D\u0644</label><select data-t style="' +
       D +
@@ -34887,7 +34887,7 @@ function Pf(e) {
 \u0627\u0633\u0645 \u0635\u0627\u062D\u0628 \u0627\u0644\u0645\u062D\u0644: ` +
           we +
           `
-(\u0637\u0644\u0628 \u0645\u0646 \u0628\u0631\u0646\u0627\u0645\u062C \u062C\u0631\u064A\u062F\u0648\u0631\u0627 \u0627\u0644\u062A\u062C\u0631\u064A\u0628\u064A)`;
+(طلب من جريدورا)`;
         return "https://wa.me/201027554624?text=" + encodeURIComponent(St);
       },
       Ve = re("[data-go]");
@@ -35724,9 +35724,9 @@ function Pf(e) {
     let z =
         "\u0623\u0647\u0644\u0627\u064B \u0628\u064A\u0643\u064A \u0641\u064A " +
         C.name +
-        "! \u0623\u0646\u0627 فريق المكان \u0641\u064A " +
-        (C.id === "ova" ? "\u0627\u0644\u0644\u0639\u0628\u0629 \u062F\u064A" : "\u0627\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628") +
-        ". \u0627\u0644\u0645\u062D\u0644 \u0646\u0641\u0633\u0647 \u062D\u0642\u064A\u0642\u064A\u060C \u0644\u0643\u0646 \u0627\u0644\u0643\u0644\u0627\u0645 \u0627\u0644\u0644\u064A \u062C\u0627\u064A \u0645\u062C\u0631\u062F \u0645\u062B\u0627\u0644.",
+        "! أنا فريق المكان هنا. " +
+        (C.id === "ova" ? "\u0627\u0644\u0644\u0639\u0628\u0629 \u062F\u064A" : "المحل") +
+        " تحبي تعرفي إيه من المنيو؟",
       D = l.visit || 1,
       re = z;
     return (
@@ -35979,7 +35979,7 @@ function Pf(e) {
       bt = oe + re - we - 14;
     (ut(
       i,
-      "\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0648\u0627\u0644\u0639\u0631\u0648\u0636 \u0647\u0646\u0627 \u0623\u0645\u062B\u0644\u0629 \u0644\u0644\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628\u060C \u0645\u0634 \u0639\u0631\u0648\u0636 \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u062D\u0644.",
+      "الأسعار من منيو المحل، والعروض اللي بتظهر هنا أمثلة وممكن تتغير.",
       r - D - 16,
       bt - 10,
       { size: 10, color: "rgba(255,255,255,0.45)", align: "right", maxWidth: Ve },
@@ -36028,7 +36028,7 @@ function Pf(e) {
       i.restore(),
       ut(
         i,
-        "\u0628\u0631\u0648\u062A\u0648\u062A\u0627\u064A\u0628 \xB7 \u0645\u062D\u0644\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062F\u0645\u064A\u0627\u0637 \u0627\u0644\u062C\u062F\u064A\u062F\u0629 \u062A\u062A\u0623\u062C\u0631",
+        "محلات حقيقية من دمياط الجديدة",
         z,
         a * 0.33 + Math.min(r * 0.05, 30),
         { size: Math.min(r * 0.036, 17), weight: 700, color: "#7fd6c4", align: "center", maxWidth: r - 40, family: (window.__grType && window.__grType.head) || Uf },
@@ -36055,7 +36055,7 @@ function Pf(e) {
       l.buttons.push({ id: "start", x: Ve, y: Ue, w: re, h: oe }),
       ut(
         i,
-        "\u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0645\u062D\u0644\u0627\u062A \u062D\u0642\u064A\u0642\u064A\u0629 \u0645\u0646 \u062E\u0631\u0627\u0626\u0637 \u062C\u0648\u062C\u0644 \xB7 \u0627\u0644\u0642\u0635\u0635 \u0648\u0627\u0644\u0639\u0631\u0648\u0636 \u0646\u0635\u0648\u0635 \u062A\u062C\u0631\u064A\u0628\u064A\u0629",
+        "أسماء المحلات حقيقية من خرائط جوجل",
         z,
         a - 18,
         { size: 11, color: "rgba(255,255,255,0.62)", align: "center" },
