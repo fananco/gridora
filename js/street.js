@@ -35153,14 +35153,19 @@ function Pf(e) {
   _grExitBtn.textContent = "\u2190 \u062E\u0631\u0648\u062C \u0644\u0644\u0634\u0627\u0631\u0639";
   _grExitBtn.setAttribute("aria-label", "\u062E\u0631\u0648\u062C \u0645\u0646 \u0627\u0644\u0645\u062D\u0644 \u0644\u0644\u0634\u0627\u0631\u0639");
   _grExitBtn.style.cssText =
-    "display:none;position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:2147483000;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #7fd6c4;background:rgba(9,22,20,0.92);color:#dcfff6;font-family:Cairo,system-ui,sans-serif;font-size:13.5px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px -12px rgba(0,0,0,0.8);backdrop-filter:blur(6px);touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+    "display:none;position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;z-index:2147483000;align-items:center;gap:5px;height:32px;min-height:32px;padding:0 11px;border-radius:16px;border:1.5px solid #7fd6c4;background:rgba(9,22,20,0.92);color:#dcfff6;font-family:Cairo,system-ui,sans-serif;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,0.8);touch-action:manipulation;-webkit-tap-highlight-color:transparent";
   _grExitBtn.addEventListener("click", function (ev) {
     ev.stopPropagation();
     Ze();
   });
   e.appendChild(_grExitBtn);
-  let _grExitShown = !1;
+  let _grExitShown = !1, _grLastMode = "";
+  try { document.body.dataset.grMode = (l && l.mode) || "intro"; } catch (e) {}
   function _grSyncExit() {
+    if (l.mode !== _grLastMode) {
+      _grLastMode = l.mode;
+      try { document.body.dataset.grMode = l.mode; } catch (e) {}
+    }
     let want = !!(l.mode === "interior" || l.mode === "welcome");
     if (want !== _grExitShown) {
       _grExitShown = want;
@@ -36253,12 +36258,13 @@ function Pf(e) {
       e.insertBefore(C, t.nextSibling),
       setInterval(() => {
         let z = !!l.shop && (l.mode === "interior" || l.mode === "welcome");
+        let _mob = window.innerWidth <= 640;
         ((C.style.display = z ? "flex" : "none"),
           [
-            ["position", "absolute"],
-            ["left", "154px"],
-            ["top", "7px"],
-            ["right", "auto"],
+            ["position", "fixed"],
+            ["right", "8px"],
+            ["left", "auto"],
+            ["top", _mob ? "144px" : "max(8px, env(safe-area-inset-top))"],
             ["bottom", "auto"],
             ["margin", "0"],
             ["width", "auto"],
@@ -36267,7 +36273,7 @@ function Pf(e) {
             ["padding", "0"],
             ["background", "none"],
             ["gap", "0"],
-            ["z-index", "30"],
+            ["z-index", "2147483000"],
           ].forEach(([D, re]) => C.style.setProperty(D, re, "important")));
       }, 300),
       (ge.el = C),
