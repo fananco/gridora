@@ -262,6 +262,16 @@ body:has(.gr-backdrop) > :is(button[data-grm-open],button[data-ride],button[data
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
+  [data-ai-hud="1"]{
+    left:auto!important;
+    right:10px!important;
+    bottom:10px!important;
+    max-width:calc(100vw - 84px)!important;
+    font-size:10px!important;
+    padding:6px 8px!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
   #r.sh-desk .sh-menu{
     left:10px!important;
     right:10px!important;
