@@ -9,47 +9,18 @@
    - a per-IP sliding window,
    - a daily ceiling for the whole instance, so one person cannot burn the quota. */
 
+const { applyCors, createRateLimiter } = require("./_shared.js");
+
 const KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
 const MODEL = process.env.GRIDORA_VISION_MODEL || "gemini-3.5-flash-lite";
 
 const MAX_B64 = 1_400_000;      // ~1 MB of JPEG
-const PER_IP = 20;              // requests
-const WINDOW_MS = 10 * 60 * 1000;
-const DAILY_MAX = 400;
-
-const HITS = new Map();         // ip -> [timestamps]
-let day = { key: "", count: 0 };
+const overLimit = createRateLimiter({ perIp: 20, windowMs: 10 * 60 * 1000, dailyMax: 400 });
 
 const FIELDS = {
   cat: ["breed", "breedEn", "ageEstimate", "ageStage", "coat", "traits", "food", "grooming", "health"],
   plant: ["name", "scientific", "family", "light", "water", "soil", "temperature", "petSafe", "visibleIssues"],
 };
-
-function cors(res) {
-  res.setHeader("access-control-allow-origin", "*");
-  res.setHeader("access-control-allow-headers", "content-type");
-  res.setHeader("access-control-allow-methods", "POST, OPTIONS");
-  res.setHeader("cache-control", "no-store");
-}
-
-function ipOf(req) {
-  const f = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  return f || String(req.headers["x-real-ip"] || "") || "unknown";
-}
-
-function overLimit(ip) {
-  const now = Date.now();
-  const today = new Date().toISOString().slice(0, 10);
-  if (day.key !== today) day = { key: today, count: 0 };
-  if (day.count >= DAILY_MAX) return "day";
-  const arr = (HITS.get(ip) || []).filter(function (t) { return now - t < WINDOW_MS; });
-  if (arr.length >= PER_IP) { HITS.set(ip, arr); return "ip"; }
-  arr.push(now);
-  HITS.set(ip, arr);
-  day.count++;
-  if (HITS.size > 500) HITS.clear();
-  return "";
-}
 
 function prompt(mode) {
   const keys = FIELDS[mode];
@@ -85,7 +56,7 @@ function clean(mode, obj) {
 }
 
 module.exports = async function handler(req, res) {
-  cors(res);
+  applyCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ ok: false, reason: "POST only" });
 
@@ -107,7 +78,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: false, reason: "خدمة التعرف على الصور مش متظبطة على السيرفر دلوقتي." });
   }
 
-  const over = overLimit(ipOf(req));
+  const over = overLimit(req);
   if (over) {
     return res.status(200).json({
       ok: false,

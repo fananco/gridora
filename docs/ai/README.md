@@ -37,7 +37,7 @@
    ```bash
    vercel --prod            # من جذر المستودع، api/shopkeeper.js هيتنشر لوحده
    vercel env add GEMINI_API_KEY
-   vercel env add GRIDORA_MODEL     # اختياري، الافتراضي gemini-2.0-flash
+   vercel env add GRIDORA_MODEL     # اختياري، الافتراضي gemini-3.5-flash-lite
    ```
    أو على Cloudflare:
    ```bash

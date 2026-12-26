@@ -75,12 +75,13 @@
   function localAnswer(shop, question) {
     var res = core.resolve(shop, question);
     var text = core.phraseLocal(res, question);
+    var action = core.orderAction ? core.orderAction(res, question) : null;
     var check = core.guard(text, res.allowedNumbers);
     if (!check.ok) {
       // the local answer is built from data, so this should never happen - fail safe anyway
       text = "معلش، مش لاقي المعلومة دي في بيانات المحل. تحب تسأل عن حاجة تانية من المنيو؟";
     }
-    return { text: text, mode: "local", guard: check, facts: res };
+    return { text: text, action: action, mode: "local", guard: check, facts: res };
   }
 
   /* ---------- mode chip inside the shop chat panel ---------- */
@@ -124,6 +125,66 @@
         : "الرد اتبنى من ملف منيو المحل على جهازك: A* + استرجاع + قوالب كلام.";
   }
 
+  /* ---------- voice input (Web Speech API, ar-EG) ---------- */
+
+  function attachMic(p) {
+    if (!p || p.querySelector("[data-gr-mic]")) return;
+    var SR = root.SpeechRecognition || root.webkitSpeechRecognition;
+    if (!SR) return;
+    var input = p.querySelector("[data-in]");
+    var askBtn = p.querySelector("[data-btn]");
+    if (!input || !askBtn || !askBtn.parentNode) return;
+
+    var mic = document.createElement("button");
+    mic.type = "button";
+    mic.setAttribute("data-gr-mic", "1");
+    mic.setAttribute("aria-label", "اتكلم بالصوت");
+    mic.title = "اتكلم بالصوت (عربي مصري)";
+    mic.textContent = "🎤";
+    mic.style.cssText =
+      "min-width:44px;padding:0 10px;border-radius:12px;border:1px solid #3a4150;" +
+      "background:#121822;color:#fff;font-size:17px;cursor:pointer;" +
+      "display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto";
+
+    var rec = null;
+    var listening = false;
+    function setState(on) {
+      listening = on;
+      mic.textContent = on ? "⏹️" : "🎤";
+      mic.style.borderColor = on ? "#ff6b6b" : "#3a4150";
+      mic.style.background = on ? "#2f1519" : "#121822";
+    }
+
+    mic.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (listening && rec) {
+        try { rec.stop(); } catch (e) {}
+        return;
+      }
+      try {
+        rec = new SR();
+        rec.lang = "ar-EG";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        setState(true);
+        rec.onresult = function (e) {
+          var txt = e.results && e.results[0] && e.results[0][0] ? String(e.results[0][0].transcript || "").trim() : "";
+          if (txt) {
+            input.value = txt;
+            try { askBtn.click(); } catch (err) {}
+          }
+        };
+        rec.onerror = function () { setState(false); };
+        rec.onend = function () { setState(false); };
+        rec.start();
+      } catch (e) {
+        setState(false);
+      }
+    });
+
+    askBtn.parentNode.insertBefore(mic, askBtn);
+  }
+
   /* show the mode as soon as a shop chat panel appears, before the first question */
   var seen = null;
   function watchPanel() {
@@ -132,9 +193,23 @@
       seen = p;
       chip = null;
       badge(llmEnabled() ? "llm" : "local", null);
+      attachMic(p);
     }
   }
-  if (root.setInterval) root.setInterval(watchPanel, 900);
+  watchPanel();
+  if (typeof MutationObserver !== "undefined" && document.documentElement) {
+    var _moPending = false;
+    var _mo = new MutationObserver(function () {
+      if (_moPending) return;
+      _moPending = true;
+      var run = function () { _moPending = false; watchPanel(); };
+      if (root.requestAnimationFrame) root.requestAnimationFrame(run);
+      else root.setTimeout(run, 16);
+    });
+    _mo.observe(document.documentElement, { childList: true, subtree: true });
+  } else if (root.setInterval) {
+    root.setInterval(watchPanel, 900);
+  }
 
   GRAI.shop = {
     llmEnabled: llmEnabled,

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "ai/**"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run AI unit tests
+        run: npm test
+      - name: Check API & AI syntax
+        run: |
+          node --check api/_shared.js
+          node --check api/shopkeeper.js
+          node --check api/image.js
+          node --check api/vision.js
+          node --check api/tts.js
+          node --check js/ai/config.js
+          node --check js/ai/shopkeeper.js
+          node --check js/ai/weather.js
+          node --check js/ai/gender-picker.js
+          node --check js/street.js
+      - name: Build Cloudflare worker
+        run: npm run build:worker

@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>
+var __grVenueError=false;
+window.addEventListener('error',function(ev){ if(ev.error || ev.target?.tagName==='SCRIPT') __grVenueError=true; }, true);
+var __grReadAvatar=function(){try{return sessionStorage.getItem('gr-venue-avatar');}catch(_){return '';}};
+var __grBackToCity=function(){try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}}catch(_){} if(!window.closed) location.replace('/');};
+</script><script>(function(){
+  function start(doc,name,avatar){
+    let o=doc.getElementById('gr-load');
+    if(!o){
+      const ss=doc.createElement('style'); ss.textContent="#gr-load{all:initial;box-sizing:border-box;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#154344 0%,#10252e 44%,#090f19 85%);color:#f4fffd;text-align:center;direction:rtl;font:600 16px/1.5 system-ui,Tahoma,sans-serif;padding:24px;isolation:isolate}#gr-load *{box-sizing:border-box}#gr-load[hidden],#gr-load [hidden]{display:none!important}#gr-load .gr-card{width:min(100%,350px)}#gr-load .gr-brand{display:block;font:950 clamp(42px,13vw,66px)/1 system-ui,sans-serif;letter-spacing:.06em;color:#e9fffb;text-shadow:0 0 38px #75ebcc88;direction:ltr}#gr-load .gr-rule{margin:18px auto;height:1px;width:72%;background:linear-gradient(90deg,transparent,#7edbc4,transparent)}#gr-load .gr-character{height:160px;margin:16px auto 12px;display:flex;align-items:center;justify-content:center;position:relative}#gr-load .gr-shadow{position:absolute;bottom:12px;width:84px;height:20px;background:#050d14a8;filter:blur(4px);border-radius:50%;animation:gr-shadow .66s ease-in-out infinite alternate}#gr-load .gr-avatar{width:114px;height:146px;object-fit:contain;position:relative;animation:gr-walk .66s ease-in-out infinite alternate}#gr-load .gr-heading{font:bold 24px/1.5 system-ui,Tahoma,sans-serif;color:#fff;margin:0}#gr-load .gr-detail{font-size:15px;color:#abe5da;margin:8px auto 0}#gr-load .gr-dots{font:bold 22px/1 system-ui;letter-spacing:.22em;margin-top:13px;color:#7edbc4;animation:gr-dots 1.35s ease-in-out infinite alternate}#gr-load .gr-actions{margin:19px auto 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}#gr-load button{min-height:47px;border:1px solid #93e7d6;background:#8ce0cc;color:#10202a;padding:8px 17px;border-radius:14px;font:750 15px system-ui,Tahoma,sans-serif;cursor:pointer}#gr-load [data-return]{background:#102631;color:#ddfaf3}#gr-load[data-phase=failed] .gr-dots{visibility:hidden}#gr-load[data-phase=failed] .gr-avatar,#gr-load[data-phase=failed] .gr-shadow{animation:none}@keyframes gr-walk{from{transform:translate(-10px,3px) rotate(-6deg)}to{transform:translate(10px,-9px) rotate(6deg)}}@keyframes gr-shadow{to{transform:scale(.86);opacity:.7}}@keyframes gr-dots{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){#gr-load *{animation:none!important}}\n"; doc.head.append(ss);
+      o=doc.createElement('div'); o.id='gr-load'; o.lang='ar';
+      o.innerHTML='<div class="gr-card"><strong class="gr-brand">GRIDORA</strong><div class="gr-rule"></div><div class="gr-character" aria-hidden="true"><i class="gr-shadow"></i><img class="gr-avatar" alt=""></div><p class="gr-heading" role="status" aria-live="polite"></p><p class="gr-detail"></p><div class="gr-dots" aria-hidden="true">● ● ●</div><div class="gr-actions" hidden><button type="button" data-retry>حاولي تاني</button><button type="button" data-return>ارجعي للعبة</button></div></div>';
+      (doc.body||doc.documentElement).appendChild(o);
+    }
+    const av=o.querySelector('.gr-avatar'); av.src=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(avatar||'')?avatar:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMTQ2Ij48cGF0aCBmaWxsPSIjMTcyZjQwIiBkPSJNMzYgODhoNDBsLTIgNDRINjBsLTUtMjgtNSAyOEgzNnoiLz48cGF0aCBmaWxsPSIjZjNmNWYwIiBkPSJNMzUgMTI5aDE1djEwSDMwcS0zIDAtMi0zem0yNiAwaDE0bDcgN3EwIDMtMyAzSDYxeiIvPjxwYXRoIGZpbGw9IiMzNjI2MzAiIGQ9Ik0zMiAzNlEyOSA3IDUxIDVxMjktMSAzMiAyN2wtMSA0Mi01Mi0xeiIvPjxwYXRoIGZpbGw9IiM3NWQ4YzUiIGQ9Ik0zNCA1OXEyMC0xMiA0MiAwbDEgMzZIMzN6Ii8+PHBhdGggZD0iTTM1IDYzbC0xMiAyMiAyIDExbTQ4LTMyIDE0IDIwLTIgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjNiZmFlIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBmaWxsPSIjZjdiNThkIiBkPSJNMzYgMzFxMTItMyAyMy0xNiAzIDE0IDE1IDE5djlhMTkgMTkgMCAxIDEtMzggMHoiLz48cGF0aCBzdHJva2U9IiM0NzMxM2QiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNNDQgNDNoMm0xNyAwaDJtLTEzIDlxNCAzIDggMCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0zMiA3N2g0NCIgc3Ryb2tlPSIjYzhmNmU3IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4K";
+    const title=o.querySelector('.gr-heading'), details=o.querySelector('.gr-detail'), actions=o.querySelector('.gr-actions');
+    o.dataset.phase='loading'; o.hidden=false; o.setAttribute('aria-busy','true'); title.textContent='بنجهّز المكان…'; details.textContent=name||''; actions.hidden=true;
+    return {ready(){o.hidden=true;o.removeAttribute('aria-busy');}, fail(retry,back){o.dataset.phase='failed';o.setAttribute('aria-busy','false');title.textContent='المكان ما فتحش';details.textContent='اتأكدي من النت وجربي تاني.';actions.hidden=false; const b=o.querySelector('[data-return]'),r=o.querySelector('[data-retry]');r.onclick=retry;b.onclick=back;r.focus();}};
+  }
+  window.GridoraLoading={start,paint(fn){requestAnimationFrame(()=>requestAnimationFrame(fn));}};
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>سينما النيل — البرنامج والتذاكر</title>
+<style>
+  :root{
+    --bg:#08090c; --bg2:#0d0f14; --card:#13161d; --card2:#1a1e27;
+    --line:#252a36; --line2:#333a4a;
+    --gold:#e8b44a; --gold2:#f7dda2; --gold-dim:#8a6a24;
+    --text:#f5f2ea; --muted:#98a0b0; --muted2:#6d7484;
+    --ok:#57c98a; --danger:#e05c52;
+    --r:18px; --r2:14px;
+    --shadow:0 18px 40px -22px #000, 0 2px 0 0 #ffffff08 inset;
+    --safe-b:env(safe-area-inset-bottom, 0px);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #1d2130 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, #241a10 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"SF Arabic","Geeza Pro","Segoe UI","Noto Naskh Arabic","Tahoma",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.5;
+    min-height:100vh; min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  button{font-family:inherit; font-size:inherit; color:inherit; border:0; background:none; cursor:pointer}
+  h1,h2,h3,h4,p{margin:0}
+  ::selection{background:var(--gold); color:#111}
+
+  #app{max-width:520px; margin:0 auto; padding:0 0 calc(24px + var(--safe-b)); position:relative; min-height:100dvh}
+
+  /* ---------- header ---------- */
+  .top{
+    display:flex; align-items:center; gap:12px;
+    padding:18px 18px 12px;
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(180deg, #0a0b0f 55%, #0a0b0fdd 80%, transparent);
+    backdrop-filter:blur(8px);
+  }
+  .brand{display:flex; align-items:center; gap:10px; flex:1; min-width:0}
+  .brand-mark{
+    width:40px;height:40px;border-radius:12px;flex:none;
+    background:linear-gradient(160deg,#2a2113,#12141a);
+    border:1px solid #3a3020; display:grid; place-items:center;
+    box-shadow:0 0 22px -8px #e8b44a88;
+  }
+  .brand-mark svg{width:22px;height:22px;display:block}
+  .brand h1{font-size:19px; font-weight:800; letter-spacing:.2px; line-height:1.1}
+  .brand span{display:block; font-size:11.5px; color:var(--muted2); letter-spacing:.4px; margin-top:2px}
+  .demo-pill{
+    flex:none; font-size:11px; font-weight:700; color:var(--gold2);
+    border:1px solid #5a4620; background:#e8b44a14;
+    padding:7px 11px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex; gap:8px; padding:0 18px 14px; position:sticky; top:70px; z-index:39}
+  .tab{
+    flex:1; height:44px; border-radius:12px; font-size:14.5px; font-weight:700;
+    color:var(--muted); background:#12151c; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    transition:.18s;
+  }
+  .tab .count{
+    font-size:11px; font-weight:800; min-width:19px; height:19px; padding:0 5px;
+    border-radius:999px; background:#2a3040; color:#cfd5e2; display:grid; place-items:center;
+  }
+  .tab.on{color:#1a1305; background:linear-gradient(180deg,var(--gold2),var(--gold)); border-color:#a8832f; box-shadow:0 8px 20px -12px var(--gold)}
+  .tab.on .count{background:#00000026; color:#2a1f06}
+
+  /* ---------- week strip ---------- */
+  .week-wrap{padding:2px 0 10px}
+  .week{
+    display:flex; gap:8px; overflow-x:auto; padding:4px 18px 6px;
+    scrollbar-width:none; scroll-snap-type:x mandatory;
+  }
+  .week::-webkit-scrollbar{display:none}
+  .day{
+    flex:none; width:62px; padding:9px 0 10px; border-radius:15px;
+    background:#11141a; border:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; gap:1px;
+    scroll-snap-align:center; transition:.18s;
+  }
+  .day .wd{font-size:11.5px; color:var(--muted2); font-weight:700}
+  .day .dn{font-size:20px; font-weight:800; line-height:1.15; letter-spacing:-.5px}
+  .day .mo{font-size:10px; color:var(--muted2)}
+  .day .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0;margin-top:2px;transition:.2s}
+  .day.has .dot{opacity:.85}
+  .day.today .wd{color:var(--gold)}
+  .day.on{background:linear-gradient(180deg,#f7dda2,#e8b44a); border-color:#a8832f; color:#181206; box-shadow:0 10px 24px -14px var(--gold)}
+  .day.on .wd,.day.on .mo{color:#4a3a12}
+  .day.on .dot{background:#3a2c08}
+
+  /* ---------- section head ---------- */
+  .sect{display:flex; align-items:baseline; gap:10px; padding:8px 18px 12px}
+  .sect h2{font-size:17px; font-weight:800}
+  .sect .sub{font-size:12.5px; color:var(--muted2); margin-inline-start:auto}
+
+  /* ---------- film card ---------- */
+  .films{display:flex; flex-direction:column; gap:14px; padding:0 18px}
+  .film{
+    display:flex; gap:13px; padding:12px; border-radius:var(--r);
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line); box-shadow:var(--shadow);
+    animation:rise .35s both;
+  }
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  .poster{
+    flex:none; width:104px; aspect-ratio:2/3; border-radius:var(--r2);
+    position:relative; overflow:hidden; border:1px solid #ffffff14;
+    background:#0b0d12; box-shadow:0 10px 22px -14px #000;
+  }
+  .poster .art{position:absolute; inset:0}
+  .poster .art svg{width:100%; height:100%; display:block}
+  .poster .ptitle{
+    position:absolute; inset:auto 0 0 0; padding:8px 8px 9px;
+    background:linear-gradient(0deg,#05070bE6 20%,#05070bA6 65%,transparent);
+    font-size:12.5px; font-weight:800; line-height:1.25; text-align:center;
+    text-shadow:0 1px 6px #000;
+  }
+  .poster .ptitle small{display:block; font-size:8.5px; font-weight:600; color:#c9ced9aa; letter-spacing:.3px; direction:ltr; margin-top:2px}
+  .poster .badge{
+    position:absolute; top:6px; inset-inline-start:6px;
+    font-size:8px; font-weight:800; letter-spacing:.2px;
+    color:#0d0f14; background:#f0d9a2e6; padding:2px 5px; border-radius:4px;
+  }
+  .finfo{flex:1; min-width:0; display:flex; flex-direction:column; gap:6px}
+  .ftitle{font-size:16.5px; font-weight:800; line-height:1.25; letter-spacing:-.2px}
+  .fsub{font-size:11.5px; color:var(--muted2); direction:ltr; text-align:right; margin-top:-3px}
+  .chips{display:flex; flex-wrap:wrap; gap:5px}
+  .chip{
+    font-size:10.5px; font-weight:700; color:#c3cad8;
+    background:#1e2330; border:1px solid #2c3342; border-radius:7px; padding:3px 6px;
+    display:inline-flex; align-items:center; gap:3px;
+  }
+  .chip.age{color:#f2d79b; background:#e8b44a1a; border-color:#5c4820}
+  .chip.age.big{color:#f0a49b; background:#e05c5214; border-color:#5e2f2a}
+  .genres{font-size:11px; color:var(--muted2)}
+  .times{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px}
+  .nextshow{font-size:11.5px; line-height:1.5; color:#a9b4c6; background:rgba(255,255,255,.05); border:1px dashed rgba(255,255,255,.16); border-radius:9px; padding:5px 8px}
+  .time{
+    display:inline-flex; align-items:center; gap:5px;
+    padding:7px 10px; border-radius:10px; font-size:13px; font-weight:800;
+    background:#20262f; border:1px solid #333c4c; color:#eef1f7;
+    transition:.15s; letter-spacing:.2px;
+  }
+  .time:active{transform:scale(.96)}
+  .time .hall{font-size:9.5px; font-weight:700; color:var(--muted2); letter-spacing:0}
+  .time.gold{background:linear-gradient(180deg,#f7dda2,#e8b44a); color:#191306; border-color:#a8832f}
+  .time.gold .hall{color:#5b4611}
+
+  /* ---------- detail sheet ---------- */
+  .sheet-head{display:flex; gap:14px; padding:6px 18px 14px}
+  .sheet-head .poster{width:118px}
+  .sheet-head .meta{flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; justify-content:center}
+  .synopsis{padding:0 18px 16px; font-size:13.5px; color:#c2c8d4; line-height:1.75}
+  .kv{display:flex; flex-wrap:wrap; gap:6px}
+  .showlist{display:flex; flex-direction:column; gap:9px; padding:0 18px}
+  .showrow{
+    display:flex; align-items:center; gap:12px; padding:12px 14px;
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+  }
+  .showrow .t{font-size:17px; font-weight:800; letter-spacing:.3px; min-width:56px}
+  .showrow .mid{flex:1; min-width:0}
+  .showrow .sc{font-size:12.5px; font-weight:700; color:#d7dce6}
+  .showrow .hl{font-size:11px; color:var(--muted2)}
+  .go{
+    flex:none; font-size:12.5px; font-weight:800; padding:9px 13px; border-radius:10px;
+    background:linear-gradient(180deg,#f7dda2,#e8b44a); color:#191306;
+  }
+
+  /* ---------- nav row ---------- */
+  .navrow{display:flex; align-items:center; gap:10px; padding:14px 18px 10px}
+  .back{
+    width:40px;height:40px;border-radius:12px; flex:none;
+    background:#151922; border:1px solid var(--line); display:grid; place-items:center;
+  }
+  .back svg{width:18px;height:18px}
+  .navrow .ttl{font-size:15px; font-weight:800; line-height:1.2}
+  .navrow .sub{font-size:11.5px; color:var(--muted2)}
+
+  /* ---------- seat map ---------- */
+  .screen-arc{
+    margin:4px 22px 2px; height:26px; position:relative;
+  }
+  .screen-arc:before{
+    content:""; position:absolute; inset:0;
+    border-radius:50% 50% 0 0 / 100% 100% 0 0;
+    border-top:2px solid #6c7ba3;
+    background:linear-gradient(180deg,#b9c9f030,#8fa2c70d 60%,transparent);
+    filter:drop-shadow(0 -5px 14px #8fa2c733);
+  }
+  .screen-lbl{text-align:center; font-size:10.5px; color:var(--muted2); letter-spacing:2.5px; margin-bottom:12px}
+  .seatwrap{padding:0 12px}
+  .grid{
+    display:grid; grid-template-columns:repeat(var(--cols),1fr);
+    gap:5px; direction:ltr; justify-content:center;
+  }
+  .grid .rl{
+    display:grid; place-items:center; font-size:10px; font-weight:800; color:#5d6577;
+    direction:ltr; user-select:none;
+  }
+  .seat{
+    aspect-ratio:1/1; border-radius:6px 6px 8px 8px; position:relative;
+    background:#1a1f29; border:1px solid #2b3341;
+    transition:transform .1s, background .12s, border-color .12s;
+  }
+  .seat:after{
+    content:""; position:absolute; inset:auto 22% 12% 22%; height:3px; border-radius:2px;
+    background:#ffffff10;
+  }
+  .seat{background:#242c39; border-color:#3a4557}
+  .seat.occ{background:#0a0d12; border-color:#1b2130; box-shadow:none; cursor:not-allowed}
+  .seat.occ:after{display:none}
+  .seat.occ:before{
+    content:""; position:absolute; left:50%; top:50%; width:5px; height:5px; border-radius:50%;
+    background:#2b3444; transform:translate(-50%,-50%);
+  }
+  .seat.free:active{transform:scale(.9)}
+  .seat.sel{
+    background:linear-gradient(180deg,#f7dda2,#e8b44a); border-color:#c39a3c;
+    box-shadow:0 0 0 1px #e8b44a55, 0 6px 14px -6px #e8b44a99; transform:translateY(-1px);
+  }
+  .seat.sel:after{background:#00000033}
+  .aisle{aspect-ratio:1/1}
+  .legend{display:flex; justify-content:center; gap:16px; padding:16px 18px 4px; font-size:11px; color:var(--muted2)}
+  .legend i{display:inline-block; width:12px; height:12px; border-radius:4px; margin-inline-end:5px; vertical-align:-2px}
+  .legend .l1{background:#242c39; border:1px solid #3a4557}
+  .legend .l2{background:linear-gradient(180deg,#f7dda2,#e8b44a)}
+  .legend .l3{background:#0a0d12; border:1px solid #1b2130}
+
+  /* ---------- bottom bar ---------- */
+  .bar{
+    position:sticky; bottom:0; z-index:45; margin-top:14px;
+    padding:12px 18px calc(12px + var(--safe-b));
+    background:linear-gradient(180deg,#0a0b0f00,#0a0b0fee 32%,#0a0b0f);
+    display:flex; align-items:center; gap:12px;
+    border-top:1px solid #ffffff0d;
+  }
+  .bar .selinfo{flex:1; min-width:0}
+  .bar .selinfo .n{font-size:14.5px; font-weight:800}
+  .bar .selinfo .s{font-size:11.5px; color:var(--muted2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .cta{
+    flex:none; padding:14px 22px; border-radius:14px; font-size:15px; font-weight:800;
+    background:linear-gradient(180deg,#f7dda2,#e8b44a); color:#191306;
+    box-shadow:0 14px 28px -16px var(--gold);
+  }
+  .cta:disabled{background:#20242e; color:#5b6272; box-shadow:none}
+  .cta.ghost{background:#171b24; color:#dfe4ee; border:1px solid var(--line2); box-shadow:none}
+
+  /* ---------- ticket ---------- */
+  .ticket{
+    margin:6px 18px 0; border-radius:22px; position:relative; overflow:hidden;
+    background:linear-gradient(165deg,#191d26 0%,#12151c 55%,#0e1117 100%);
+    border:1px solid #333a4a; box-shadow:0 26px 50px -28px #000, 0 1px 0 #ffffff0f inset;
+    animation:rise .4s both;
+  }
+  .ticket .top-strip{height:5px; background:linear-gradient(90deg,#e8b44a,#f7dda2 40%,#8a6a24)}
+  .tk-head{display:flex; gap:12px; padding:16px 16px 14px; align-items:center}
+  .tk-head .poster{width:66px; border-radius:10px}
+  .tk-head .tt{flex:1; min-width:0}
+  .tk-head .tt h3{font-size:17px; font-weight:800; line-height:1.25}
+  .tk-head .tt .sub{font-size:11.5px; color:var(--muted2); direction:ltr; text-align:right}
+  .tk-status{
+    font-size:10px; font-weight:800; color:#8ee0b4; background:#57c98a1a;
+    border:1px solid #2f6b4e; padding:3px 7px; border-radius:6px; white-space:nowrap;
+  }
+  .tk-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:2px 16px 0;
+    background:#ffffff0d; border-radius:12px; overflow:hidden; border:1px solid #ffffff0d;
+  }
+  .tk-cell{background:#12151c; padding:9px 11px}
+  .tk-cell .k{font-size:9.5px; color:var(--muted2); letter-spacing:.3px}
+  .tk-cell .v{font-size:14px; font-weight:800; margin-top:1px}
+  .tk-cell .v.mono{letter-spacing:.5px; direction:ltr; text-align:right}
+  .perf{height:1px; margin:16px 0; background:repeating-linear-gradient(90deg,#3a4152 0 7px,transparent 7px 14px); position:relative}
+  .perf:before,.perf:after{
+    content:""; position:absolute; top:-9px; width:18px; height:18px; border-radius:50%;
+    background:var(--bg); border:1px solid #333a4a;
+  }
+  .perf:before{inset-inline-start:-25px}
+  .perf:after{inset-inline-end:-25px}
+  .tk-code{display:flex; gap:16px; padding:0 18px 18px; align-items:center}
+  .qr{
+    flex:none; width:112px; height:112px; padding:7px; border-radius:12px;
+    background:#f7f4ec; display:grid; grid-template-columns:repeat(25,1fr);
+    grid-template-rows:repeat(25,1fr); gap:0; box-shadow:0 8px 20px -12px #000;
+  }
+  .qr i{display:block; background:transparent}
+  .qr i.on{background:#0b0d12}
+  .code-side{flex:1; min-width:0}
+  .code-side .lbl{font-size:10px; color:var(--muted2); letter-spacing:.4px}
+  .code-side .ref{
+    font-size:19px; font-weight:800; letter-spacing:2px; direction:ltr; text-align:right;
+    color:var(--gold2); margin-top:2px; font-variant-numeric:tabular-nums;
+  }
+  .code-side .note{font-size:11px; color:#a9b0be; line-height:1.6; margin-top:8px}
+  .tk-actions{display:flex; gap:9px; padding:0 18px 16px}
+  .tk-actions .cta{flex:1; padding:13px 10px; font-size:13.5px; text-align:center}
+  .freenote{
+    margin:14px 18px 0; padding:11px 13px; border-radius:13px;
+    background:#57c98a0f; border:1px solid #2f6b4e66; font-size:11.5px; color:#a8dcc0;
+    display:flex; gap:8px; align-items:flex-start; line-height:1.6;
+  }
+  .freenote b{color:#d8f5e5}
+  .freenote .ic{flex:none; width:16px;height:16px;margin-top:1px}
+
+  /* ---------- my tickets ---------- */
+  .tk-list{display:flex; flex-direction:column; gap:11px; padding:0 18px}
+  .mini{
+    display:flex; gap:12px; padding:11px; border-radius:16px; text-align:right;
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line); box-shadow:var(--shadow);
+    animation:rise .3s both;
+  }
+  .mini .poster{width:56px; border-radius:10px}
+  .mini .m-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+  .mini .m-body h4{font-size:14px; font-weight:800; line-height:1.25}
+  .mini .m-body .line{font-size:11.5px; color:var(--muted2)}
+  .mini .m-body .seats{font-size:11.5px; color:#d3d9e5; font-weight:700}
+  .mini .m-ref{flex:none; font-size:9.5px; color:var(--gold2); letter-spacing:1px; direction:ltr; align-self:center; font-weight:800}
+  .empty{
+    margin:20px 18px; padding:34px 22px; border-radius:20px; text-align:center;
+    background:#11141a; border:1px dashed #2c3342;
+  }
+  .empty .ic{width:52px;height:52px;margin:0 auto 12px; opacity:.5}
+  .empty h3{font-size:16px; font-weight:800; margin-bottom:6px}
+  .empty p{font-size:12.5px; color:var(--muted2); line-height:1.7}
+  .empty .cta{margin-top:16px; display:inline-block}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed; inset-inline:0; bottom:calc(24px + var(--safe-b)); z-index:90;
+    display:flex; justify-content:center; pointer-events:none; padding:0 20px;
+  }
+  #toast div{
+    background:#f7dda2; color:#1a1405; font-size:13px; font-weight:800;
+    padding:11px 16px; border-radius:12px; box-shadow:0 16px 30px -14px #000;
+    opacity:0; transform:translateY(10px); transition:.22s; max-width:100%;
+  }
+  #toast div.show{opacity:1; transform:none}
+
+  .posterhit{display:block; padding:0; background:none; cursor:pointer}
+  .poster .shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 32%}
+  .poster .playbtn{position:absolute; bottom:6px; inset-inline-start:6px; width:24px; height:24px; border-radius:50%;
+    background:#000000a6; border:1px solid #ffffff3d; display:grid; place-items:center; backdrop-filter:blur(4px)}
+  .poster .playbtn svg{width:11px; height:11px; margin-inline-start:1px; display:block}
+  .poster .playbtn.big{width:34px; height:34px; bottom:8px; inset-inline-start:8px; background:#0b0d12cc; border-color:#e8b44a66}
+  .poster .playbtn.big svg{width:15px; height:15px}
+  .cta.wide{display:block; width:100%; text-align:center; padding:13px 12px}
+  .player{position:relative; margin:0 18px; border-radius:16px; overflow:hidden; background:#000;
+    aspect-ratio:16/9; border:1px solid #2a3040; box-shadow:0 20px 40px -26px #000}
+  .player iframe,.player video{position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#000}
+  .player .novideo{position:absolute; inset:0; display:grid; place-items:center; font-size:12.5px; color:#6d7484}
+  .player .novideo.filemode{display:block; padding:0; background:#0b0d12}
+  .player .novideo.filemode img{width:100%; height:100%; object-fit:cover; opacity:.45; display:block}
+  .player .novideo.filemode .novideo-txt{position:absolute; inset:auto 10px 10px 10px; font-size:11px; line-height:1.6; color:#cfd6e4; background:#05070bcc; border:1px solid #2a3040; border-radius:10px; padding:8px 10px}
+  .chip.playchip{color:#f2d79b; background:#e8b44a1a; border-color:#5c4820}
+  .watchmeta{display:flex; gap:7px; align-items:flex-start; padding:10px 18px 0; font-size:11.5px; color:#98a0b0; line-height:1.6}
+  .watchmeta .live{flex:none; color:#f2d79b; border:1px solid #5c4820; background:#e8b44a14; border-radius:6px; padding:2px 6px; font-weight:800; font-size:9.5px; margin-top:1px}
+  .watchbar{display:flex; gap:9px; padding:6px 18px 0}
+  .watchbar .cta{flex:1; text-align:center; padding:13px 8px; font-size:14px}
+  .ytlink{display:block; text-align:center; font-size:11px; color:#8fa2c7; padding:12px 18px 0; text-decoration:none}
+  .footnote{padding:26px 18px 8px; text-align:center; font-size:10.5px; color:#4d5464; line-height:1.7}
+  .flash{animation:flash .5s}
+  @keyframes flash{0%{background:#e8b44a33} 100%{background:transparent}}
+</style>
+<style>.pdposter .pd-cover-fallback{position:absolute;inset:0;display:grid;place-content:center;padding:.55em;text-align:center;color:#f8e7ba;background:radial-gradient(ellipse at 25% 10%,#625064,transparent 55%),linear-gradient(150deg,#28223b,#101725);font:bold .85rem/1.45 system-ui,Tahoma,sans-serif}.pdposter img{position:relative}.egbadge{z-index:2}</style></head>
+<body><script>var __grVenue=GridoraLoading.start(document,"\u0627\u0644\u0633\u064a\u0646\u0645\u0627",__grReadAvatar());</script>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2.6l2.6 6.2 6.7.5-5.1 4.4 1.6 6.6L12 16.8 6.2 20.3l1.6-6.6L2.7 9.3l6.7-.5L12 2.6z" fill="#e8b44a" opacity=".95"/>
+        </svg>
+      </div>
+      <div>
+        <h1>سينما النيل</h1>
+        <span>برنامج الأسبوع والتذاكر</span>
+      </div>
+    </div>
+    <div class="demo-pill">تجربة · مفيش دفع</div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <div id="toast" aria-live="polite"></div>
+</div>
+
+<script>
+/* =====================================================================
+   سينما النيل — تطبيق تجريبي في ملف واحد
+   عدّلي الأفلام من هنا: كل فيلم هو عنصر في المصفوفة اللي تحت.
+   title / titleEn / age / runtime / lang / genres / synopsis
+   days: أيام العرض (0=الأحد ... 6=السبت)
+   shows: أوقات العرض + القاعة + نوع الشاشة
+   trailer: { id: كود فيديو يوتيوب, channel: اسم القناة } — الإعلان اللي بيتشغل في المشغل
+   video: '' — لو عندك نسخة كاملة أو فيلم بتاعك، حطي هنا رابط mp4 (أو مسار ملف جانب الـ html)
+           وساعتها المشغل هيشغل الفيديو ده بدل إعلان يوتيوب
+   poster: لونين للبوستر الاحتياطي (بيظهر لو صورة يوتيوب مش متاحة) + شكل الشكل الفني
+   ===================================================================== */
+const FILMS = [
+  { id:'titanic', title:'تايتانيك', titleEn:'Titanic', year:1997, age:'PG-13', runtime:194, lang:'إنجليزي · مترجم',
+    genres:['دراما','رومانسي'], cat:'رومانسي',
+    synopsis:'قصة حب بتبدأ على سفينة مصيرها الغرق، وبتفضل محفورة بعد سنين.',
+    poster:{a:'#d97a8f', b:'#1a0a10', motif:'rail'}, thumb:'media/posters/p04.jpg',
+    video:'https://archive.org/download/titanic_1997_trailer/titanic_1997_trailer.mp4', trailer:{id:'', channel:''},
+    days:[0,4],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'},{time:'23:15',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'vendetta', title:'V لأجل الثأر', titleEn:'V for Vendetta', year:2005, age:'R', runtime:132, lang:'إنجليزي · مترجم',
+    genres:['أكشن','دراما'], cat:'أكشن',
+    synopsis:'في لندن تحت حكم قاسي، راجل بقناع بيدبّر ثورة، وبنت صغيرة بتلاقي نفسها وسط الحكاية.',
+    poster:{a:'#c0563f', b:'#1a0c0a', motif:'city'}, thumb:'media/posters/p19.jpg',
+    video:'', trailer:{id:'V5VGq23aZ-g', channel:'Warner Bros. Entertainment'},
+    days:[1,5],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'interstellar', title:'إنترستيلار', titleEn:'Interstellar', year:2014, age:'PG-13', runtime:169, lang:'إنجليزي · مترجم',
+    genres:['خيال علمي','دراما'], cat:'خيال علمي',
+    synopsis:'الأرض بتقف، ومجموعة بتسافر بره المجموعة الشمسية تدور على مكان جديد للبشر.',
+    poster:{a:'#4f7fb0', b:'#08111c', motif:'neon'}, thumb:'media/posters/p21.jpg',
+    video:'https://archive.org/download/interstellar-trailer-4/Interstellar_OfficialTrailer4_4K_51_prores.mp4', trailer:{id:'zSWdZVtXT7E', channel:'Warner Bros. UK'},
+    days:[2,6],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'anne', title:'آن من جرين جيبلز', titleEn:'Anne of Green Gables', year:1985, age:'عائلي', runtime:199, lang:'إنجليزي · مترجم',
+    genres:['دراما','عائلي'], cat:'عائلي',
+    synopsis:'يتيمة بتروح تعيش مع أخ وأخته في مزرعة، وبتحوّل حياتهم بحديثها وخيالها.',
+    poster:{a:'#7fb069', b:'#0e150e', motif:'desert'}, thumb:'media/posters/p23.jpg',
+    video:'https://archive.org/download/copy_9EE69D15-CDDF-40F7-BCDC-435A4B004EF5/copy_9EE69D15-CDDF-40F7-BCDC-435A4B004EF5.mp4', trailer:{id:'czJi_FpLBYY', channel:'Sullivan Entertainment'},
+    days:[3,0],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'oppenheimer', title:'أوبنهايمر', titleEn:'Oppenheimer', year:2023, age:'R', runtime:180, lang:'إنجليزي · مترجم',
+    genres:['دراما','تاريخي'], cat:'دراما',
+    synopsis:'حكاية العالِم اللي قاد مشروع القنبلة الذرية، والثمن اللي دفعه بعد كده.',
+    poster:{a:'#8a7ce0', b:'#0d0b1a', motif:'sea'}, thumb:'media/posters/p11.jpg',
+    video:'https://archive.org/download/oppenheimer-official-trailer-2/Oppenheimer_OfficialTrailer2_4K_51_prores.mp4', trailer:{id:'bK6ldnjE3Y0', channel:'Universal Pictures'},
+    days:[4,1],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'dune2', title:'كثيب: الجزء الثاني', titleEn:'Dune: Part Two', year:2024, age:'PG-13', runtime:166, lang:'إنجليزي · مترجم',
+    genres:['خيال علمي','مغامرة'], cat:'خيال علمي',
+    synopsis:'بول أتريديز بيتحد مع قبيلة الفريمن في الصحرا، وبيدور على انتقام وطريق يوقف اللي جاي.',
+    poster:{a:'#4f7fb0', b:'#08111c', motif:'street'}, thumb:'media/posters/p13.jpg',
+    video:'https://archive.org/download/dune-part-two-official-imax-trailer-2-4k-prores/DunePartTwo_Official-IMAX-Trailer-2_4K_51_prores.mp4', trailer:{id:'Way9Dexny3w', channel:'Warner Bros.'},
+    days:[5,2],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'},{time:'23:15',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'topgun', title:'توب جان: مافريك', titleEn:'Top Gun: Maverick', year:2022, age:'PG-13', runtime:131, lang:'إنجليزي · مترجم',
+    genres:['أكشن','دراما'], cat:'أكشن',
+    synopsis:'مافريك بيرجع يدرّب مجموعة طيارين لمهمة صعبة، وطيران حقيقي على الحقيقي.',
+    poster:{a:'#c0563f', b:'#1a0c0a', motif:'window'}, thumb:'media/posters/p03.jpg',
+    video:'https://archive.org/download/youtube-qSqVVswa420/Top_Gun_-_Maverick_-_Official_Trailer_2020_-_Paramount_Pictures-qSqVVswa420.mp4', trailer:{id:'qSqVVswa420', channel:'Paramount Pictures'},
+    days:[6,3],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'sherlock', title:'شيرلوك هولمز: لعبة الظلال', titleEn:'Sherlock Holmes: A Game of Shadows', year:2011, age:'PG-13', runtime:129, lang:'إنجليزي · مترجم',
+    genres:['أكشن','غموض'], cat:'أكشن',
+    synopsis:'شيرلوك وواطسون بيرجعوا يواجهوا خصم بيلعب بالعقول وبيحضّر لحرب في أوروبا.',
+    poster:{a:'#c0563f', b:'#1a0c0a', motif:'rail'}, thumb:'media/posters/p02.jpg',
+    video:'https://archive.org/download/SherlockHolmesAGameOfShadowsTrailer/SherlockHolmesAGameOfShadowsTrailer.mp4', trailer:{id:'', channel:''},
+    days:[0,4],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'inception', title:'إنسبشن', titleEn:'Inception', year:2010, age:'PG-13', runtime:148, lang:'إنجليزي · مترجم',
+    genres:['خيال علمي','أكشن'], cat:'خيال علمي',
+    synopsis:'واحد بيدخل أحلام الناس ويسرق منها، وبيكلفوه بمهمة يعملها في الحلم نفسه.',
+    poster:{a:'#4f7fb0', b:'#08111c', motif:'city'}, thumb:'media/posters/p07.jpg',
+    video:'https://archive.org/download/INCEPTIONTrailer_201810/INCEPTION%20trailer.mp4', trailer:{id:'', channel:''},
+    days:[1,5],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'matrix', title:'ذا ماتريكس', titleEn:'The Matrix', year:1999, age:'R', runtime:136, lang:'إنجليزي · مترجم',
+    genres:['خيال علمي','أكشن'], cat:'خيال علمي',
+    synopsis:'مبرمج بيكتشف إن العالم اللي عايش فيه مش حقيقي، وبيختار يقاوم.',
+    poster:{a:'#4f7fb0', b:'#08111c', motif:'neon'}, thumb:'media/posters/p27.jpg',
+    video:'https://archive.org/download/the-matrix-1999-720p-trailer/The%20Matrix%201999_720p_trailer.mp4', trailer:{id:'', channel:''},
+    days:[2,6],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'darkknight', title:'فارس الظلام يقوم', titleEn:'The Dark Knight Rises', year:2012, age:'PG-13', runtime:165, lang:'إنجليزي · مترجم',
+    genres:['أكشن','جريمة'], cat:'أكشن',
+    synopsis:'باتمان بيرجع بعد سنين، وجوثام بقت في إيد خصم أقوى منه.',
+    poster:{a:'#c0563f', b:'#1a0c0a', motif:'desert'}, thumb:'media/posters/p17.jpg',
+    video:'https://archive.org/download/the-dark-knight-rises-official-trailer/TheDarkKnightRises_OfficialTrailer_prores_4K.mp4', trailer:{id:'', channel:''},
+    days:[3,0],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'},{time:'23:15',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'avatar', title:'أفاتار', titleEn:'Avatar', year:2009, age:'PG-13', runtime:162, lang:'إنجليزي · مترجم',
+    genres:['خيال علمي','مغامرة'], cat:'خيال علمي',
+    synopsis:'جندي بيروح كوكب بعيد، ويلاقي نفسه بين عالمين: اللي جاي منه واللي بقى بيحبه.',
+    poster:{a:'#4f7fb0', b:'#08111c', motif:'sea'}, thumb:'media/posters/p25.jpg',
+    video:'https://archive.org/download/avatar-2009-official-trailer-2k-prores/AVATAR_TLR-B-2D_S_EN-XX_51_2K_20091108_prores.mp4', trailer:{id:'', channel:''},
+    days:[4,1],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'godfather', title:'الأب الروحي', titleEn:'The Godfather', year:1972, age:'R', runtime:175, lang:'إنجليزي · مترجم',
+    genres:['جريمة','دراما'], cat:'كلاسيكي',
+    synopsis:'عيلة مافيا قوية، وابنها الصغير بياخد مكان أبوه بالعافية. من أعظم أفلام التاريخ.',
+    poster:{a:'#c9a24a', b:'#141008', motif:'street'}, thumb:'media/posters/p05.jpg',
+    video:'https://archive.org/download/the-godfather-50th-anniversary-trailer/TheGodfather50thAnniversary_OfficialTrailer_4K_51_prores.mp4', trailer:{id:'', channel:''},
+    days:[5,2],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'casablanca', title:'كازابلانكا', titleEn:'Casablanca', year:1942, age:'عام', runtime:102, lang:'إنجليزي · مترجم',
+    genres:['دراما','رومانسي'], cat:'كلاسيكي',
+    synopsis:'في كازا وقت الحرب، حب قديم بيرجع يظهر، واختيار صعب بين القلب والواجب.',
+    poster:{a:'#c9a24a', b:'#141008', motif:'window'}, thumb:'media/posters/p01.jpg',
+    video:'https://archive.org/download/CasablancaTrailer/CasablancaTrailer.mp4', trailer:{id:'', channel:''},
+    days:[6,3],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'shawshank', title:'الخلاص من شاوشانك', titleEn:'The Shawshank Redemption', year:1994, age:'R', runtime:142, lang:'إنجليزي · مترجم',
+    genres:['دراما'], cat:'دراما',
+    synopsis:'راجل اتحبس ظلم، وبيفضل سنين بيدبّر طريقة يطلع بيها. فيلم عن الأمل والصبر.',
+    poster:{a:'#8a7ce0', b:'#0d0b1a', motif:'rail'}, thumb:'media/posters/p16.jpg',
+    video:'https://archive.org/download/the-shawshank-redemption-1994-720p-trailer/The%20Shawshank%20Redemption_1994_720p_trailer.mp4', trailer:{id:'', channel:''},
+    days:[0],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'forrest', title:'فورست جامب', titleEn:'Forrest Gump', year:1994, age:'PG-13', runtime:142, lang:'إنجليزي · مترجم',
+    genres:['دراما','كوميدي'], cat:'دراما',
+    synopsis:'راجل بسيط بيلف أمريكا كلها ويعدي على أحداث كبيرة، من غير ما يقصد.',
+    poster:{a:'#8a7ce0', b:'#0d0b1a', motif:'city'}, thumb:'media/posters/p15.jpg',
+    video:'https://archive.org/download/forrest-gump-1994-720p-trailer/Forrest%20Gump%20(1994)_720p_trailer.mp4', trailer:{id:'', channel:''},
+    days:[1],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'},{time:'23:15',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'jurassic', title:'الحديقة الجوراسية', titleEn:'Jurassic Park', year:1993, age:'PG-13', runtime:127, lang:'إنجليزي · مترجم',
+    genres:['مغامرة','خيال علمي'], cat:'أكشن',
+    synopsis:'حديقة ديناصورات على جزيرة، والرحلة بتتحول لكابوس لما الأقفاص تتفتح.',
+    poster:{a:'#c0563f', b:'#1a0c0a', motif:'neon'}, thumb:'media/posters/p28.jpg',
+    video:'https://archive.org/download/jurassic-park-teaser-35mm-open-matte/Jurassic%20Park%20teaser%2035mm%20open%20matte.mp4', trailer:{id:'', channel:''},
+    days:[2],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'lionking', title:'الأسد الملك', titleEn:'The Lion King', year:1994, age:'عائلي', runtime:88, lang:'عربي · إنجليزي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'شبل بيفقد أبوه وملكه، وبيرجع بعد سنين يسترجع مكانه. من أحب أفلام ديزني.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'desert'}, thumb:'media/posters/p08.jpg',
+    video:'https://archive.org/download/the-lion-king-sneak-peek-trailer/The%20Lion%20King%20-%20Sneak%20Peek%20Trailer.mp4', trailer:{id:'', channel:''},
+    days:[3],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'spirited', title:'المخطوفة', titleEn:'Spirited Away', year:2001, age:'عائلي', runtime:125, lang:'إنجليزي · مترجم',
+    genres:['أنيميشن','فانتازيا'], cat:'أنيميشن',
+    synopsis:'بنت بتدخل عالم أرواح وتشتغل فيه عشان تنقذ أهلها. تحفة من استوديو جيبلي.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'sea'}, thumb:'media/posters/p26.jpg',
+    video:'https://archive.org/download/spirited-away-2001-trailer/Spirited%20Away%20(2001)%20Trailer.mp4', trailer:{id:'', channel:''},
+    days:[4],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'nemo', title:'البحث عن نيمو', titleEn:'Finding Nemo', year:2003, age:'عائلي', runtime:100, lang:'عربي · إنجليزي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'سمكة صغيرة بتضيع في المحيط، وأبوها بيعدي البحر كله عشان يلاقيها.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'street'}, thumb:'media/posters/p06.jpg',
+    video:'', trailer:{id:'SPHfeNgogVs', channel:'Pixar'},
+    days:[5],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'aladdin', title:'علاء الدين', titleEn:'Aladdin', year:1992, age:'عائلي', runtime:90, lang:'عربي · إنجليزي',
+    genres:['أنيميشن','مغامرة'], cat:'أنيميشن',
+    synopsis:'شاب من السوق بيلاقي مصباح سحري، وبينقلب حاله. من كلاسيكيات ديزني.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'window'}, thumb:'media/posters/p22.jpg',
+    video:'https://archive.org/download/aladdin-pre-release-trailer-1992-vhs/Aladdin%20Pre%20Release%20Trailer%20(1992)%20(VHS).mp4', trailer:{id:'', channel:''},
+    days:[6],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'},{time:'23:15',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'beauty', title:'الجميلة والوحش', titleEn:'Beauty and the Beast', year:1991, age:'عائلي', runtime:84, lang:'عربي · إنجليزي',
+    genres:['أنيميشن','رومانسي'], cat:'أنيميشن',
+    synopsis:'بنت بتوافق تعيش في قصر وحش عشان تنجي أبوها، وبتحبه في الآخر.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'rail'}, thumb:'media/posters/p14.jpg',
+    video:'https://archive.org/download/beauty-and-the-beast-original-theatrical-trailer-1991/Disney%20-%20Beauty%20and%20the%20Beast%20-%20Original%20Theatrical%20Trailer%20%281991%29.mp4', trailer:{id:'', channel:''},
+    days:[0],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'spiderverse', title:'سبايدرمان: عبر عالم العنكبوت', titleEn:'Spider-Man: Across the Spider-Verse', year:2023, age:'PG', runtime:140, lang:'إنجليزي · مترجم',
+    genres:['أنيميشن','أكشن'], cat:'أنيميشن',
+    synopsis:'مايلز بيرجع يتنقل بين العوالم، وبيلاقي نسخ تانية من سبايدرمان. رسم مبهر.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'city'}, thumb:'media/posters/p20.jpg',
+    video:'https://archive.org/download/spider-man-across-the-spider-verse-official-trailer-3-prores/L3_SpidermanATS_DTR-3-PS5-Premium-IMAX_WIDE_ENG_TXTD_Stereo_PRS.mp4', trailer:{id:'', channel:''},
+    days:[1],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'insideout2', title:'إنسايد آوت ٢', titleEn:'Inside Out 2', year:2024, age:'عائلي', runtime:96, lang:'عربي · إنجليزي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'مشاعر البنت الصغيرة بترجع تشتغل من جديد لما تدخل مرحلة المراهقة.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'neon'}, thumb:'media/posters/p29.jpg',
+    video:'https://archive.org/download/inside-out-2-2024-official-trailer-4k-prores/Inside_Out_2___Official_Trailer.mp4', trailer:{id:'', channel:''},
+    days:[2],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'boyheron', title:'الولد والمالك', titleEn:'The Boy and the Heron', year:2023, age:'PG-13', runtime:124, lang:'إنجليزي · مترجم',
+    genres:['أنيميشن','فانتازيا'], cat:'أنيميشن',
+    synopsis:'ولد بيفقد أمه في الحرب، وطير غريب بيوديه لعالم تاني. من هايو ميازاكي.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'desert'}, thumb:'media/posters/p09.jpg',
+    video:'https://archive.org/download/the-boy-and-the-heron-official-english-trailer-4k-prores/TheBoyAndTheHeron_Official-English-Trailer_4K_51_prores.mp4', trailer:{id:'', channel:''},
+    days:[3],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'mario', title:'سوبر ماريو بروس', titleEn:'The Super Mario Bros. Movie', year:2023, age:'عائلي', runtime:92, lang:'عربي · إنجليزي',
+    genres:['أنيميشن','مغامرة'], cat:'أنيميشن',
+    synopsis:'ماريو ولويجي بيقعوا في عالم المشروم، وماريو لازم ينقذ الأميرة.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'sea'}, thumb:'media/posters/p10.jpg',
+    video:'https://archive.org/download/the-super-mario-bros-movie-official-trailer-2-prores/1147504UP_SuperMario_T2R_DolbyRealdImax_TXTD_Stereo_prores.mp4', trailer:{id:'', channel:''},
+    days:[4],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'},{time:'23:15',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'johnwick4', title:'جون ويك: الفصل الرابع', titleEn:'John Wick: Chapter 4', year:2023, age:'R', runtime:169, lang:'إنجليزي · مترجم',
+    genres:['أكشن','إثارة'], cat:'أكشن',
+    synopsis:'جون ويك بيرجع ياخد حقه من الجمعية، ومعارك في كل حتة في العالم.',
+    poster:{a:'#c0563f', b:'#1a0c0a', motif:'street'}, thumb:'media/posters/p24.jpg',
+    video:'https://archive.org/download/John-Wick-Chapter-4-Official-Trailer-ProRes/JW4_OfficialTrailer_prores.mp4', trailer:{id:'', channel:''},
+    days:[5],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'kayra', title:'كيرة والجن', titleEn:'Kira & El Gin', year:2022, age:'عام', runtime:175, lang:'عربي',
+    genres:['دراما','تاريخي'], cat:'مصري',
+    synopsis:'مصر ١٩١٩، ومجموعة بتقاوم الاحتلال بطريقتها. من أكبر الأفلام المصرية.',
+    poster:{a:'#c98f5a', b:'#141010', motif:'window'}, thumb:'',
+    video:'', trailer:{id:'KgyMVknHz-4', channel:'Telecom Egypt'},
+    days:[6],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'notebook', title:'دفتر الملاحظات', titleEn:'The Notebook', year:2004, age:'PG-13', runtime:123, lang:'إنجليزي · مترجم',
+    genres:['رومانسي','دراما'], cat:'رومانسي',
+    synopsis:'قصة حب من الأربعينات، وراجل عجوز بيقراها لمراته كل يوم.',
+    poster:{a:'#d97a8f', b:'#1a0a10', motif:'rail'}, thumb:'media/posters/p18.jpg',
+    video:'https://archive.org/download/The_REAL_Notebook_trailer/thenotebook_512kb.mp4', trailer:{id:'', channel:''},
+    days:[0],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'saidi', title:'صعيدي في الجامعة الأمريكية', titleEn:'Saeedi Fi El Gamea El Amrekiya', year:1998, age:'عام', runtime:115, lang:'عربي',
+    genres:['كوميدي','رومانسي'], cat:'مصري',
+    synopsis:'هنيدي طالب صعيدي بيروح جامعة أمريكية في القاهرة، والتصادم بين عالمين بيطلع كوميديا.',
+    poster:{a:'#d99a4e', b:'#1a1109', motif:'street'}, thumb:'',
+    video:'', trailer:{id:'dnxhPaKdI5I', channel:'ALi IsmaiL OfficiaL'},
+    days:[0,4],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'danish', title:'التجربة الدنماركية', titleEn:'The Danish Experience', year:2003, age:'عام', runtime:110, lang:'عربي',
+    genres:['كوميدي'], cat:'مصري',
+    synopsis:'أب بيوعد ولاده بالتجربة الدنماركية في التربية، والنتيجة بتقلب البيت.',
+    poster:{a:'#c98f5a', b:'#141010', motif:'window'}, thumb:'',
+    video:'', trailer:{id:'nxmmQjpT5So', channel:'ART TV Network'},
+    days:[1,5],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'ramadan', title:'رمضان مبروك أبو العلمين حمودة', titleEn:'Ramadan Mabrouk Abou El Alamein Hammouda', year:2008, age:'عام', runtime:110, lang:'عربي',
+    genres:['كوميدي'], cat:'مصري',
+    synopsis:'مدرس خصوصي بيدخل في مشاكل مع أهل بلده، وهنيدي بيلعب الدور اللي بقى علامة.',
+    poster:{a:'#c98f5a', b:'#141010', motif:'rail'}, thumb:'',
+    video:'', trailer:{id:'ClChmqeyi2g', channel:'Mustafa Ahmad'},
+    days:[2,6],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'zaky', title:'زكي شان', titleEn:'Zaky Chan', year:2005, age:'عام', runtime:105, lang:'عربي',
+    genres:['كوميدي'], cat:'مصري',
+    synopsis:'شاب بيحاول يعمل حاجة من نفسه، والمواقف بتجرّه من مشكلة لمشكلة.',
+    poster:{a:'#d99a4e', b:'#1a1109', motif:'city'}, thumb:'',
+    video:'', trailer:{id:'UCTcv_ynAQE', channel:'Rotana Cinema - روتانا سينما'},
+    days:[0,3],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'kedare', title:'كدة رضا', titleEn:'Keda Reda', year:2007, age:'عام', runtime:105, lang:'عربي',
+    genres:['كوميدي'], cat:'مصري',
+    synopsis:'حلمي شاب بيحاول يرضي كل الناس، وده بيدخله في حكايات مش مضحكة بس.',
+    poster:{a:'#c98f5a', b:'#141010', motif:'neon'}, thumb:'',
+    video:'', trailer:{id:'kAW6w9aNSaY', channel:'George Ezzat'},
+    days:[1,4],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'asal', title:'عسل إسود', titleEn:'Asal Eswed (Black Honey)', year:2010, age:'عام', runtime:115, lang:'عربي',
+    genres:['كوميدي','دراما'], cat:'مصري',
+    synopsis:'شاب مصري بيرجع من الخليج بعد سنين، وبيلاقي البلد اتغيرت وهو كمان.',
+    poster:{a:'#d99a4e', b:'#1a1109', motif:'desert'}, thumb:'',
+    video:'', trailer:{id:'UV8sk2pg8BA', channel:'Fares Abdel Kerim'},
+    days:[2,5],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'},{time:'22:00',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'bolbol', title:'بلبل حيران', titleEn:'Bolbol Hayran', year:2010, age:'عام', runtime:110, lang:'عربي',
+    genres:['كوميدي','رومانسي'], cat:'مصري',
+    synopsis:'شاب بيحب بنت وبيتردد، وأهله وأصحابه كلهم لهم رأي في الموضوع.',
+    poster:{a:'#c98f5a', b:'#141010', motif:'sea'}, thumb:'',
+    video:'', trailer:{id:'CcGLWeuezEE', channel:'Fares Abdel Kerim'},
+    days:[3,6],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'},{time:'22:00',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'ponyo', title:'بونيو', titleEn:'Ponyo', year:2008, age:'عائلي', runtime:101, lang:'ياباني · مدبلج عربي',
+    genres:['أنيميشن','فانتازيا'], cat:'أنيميشن',
+    synopsis:'سمكة صغيرة بتتحول لبنت وبتصاحب ولد على البحر. من هايو ميازاكي.',
+    poster:{a:'#e0a63c', b:'#1d1207', motif:'sea'}, thumb:'media/posters/p12.jpg',
+    video:'', trailer:{id:'h6XP82TyFWw', channel:'GKIDS Films'},
+    days:[0,5],
+    shows:[{time:'15:00',screen:'قاعة 2',hall:'عادي'},{time:'19:30',screen:'قاعة 1',hall:'عادي'}] },
+,
+  { id:'nanny', title:'ناني ماكفي', titleEn:'Nanny McPhee', year:2005, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'مربية غريبة الأطوار بتوصل لبيت مليان أطفال مشاغبين وبتغيّر حياتهم.',
+    poster:{a:'#2b3a63', b:'#0b1020', motif:'window'}, thumb:'/posters/nanny.jpg',
+    days:[0,4],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'tarzan', title:'طرزان', titleEn:'Tarzan', year:1999, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'طفل اتربى في الغابة وسط القرود ولما يكبر بيكتشف أصله.',
+    poster:{a:'#2f5a3f', b:'#0d1a12', motif:'tree'}, thumb:'/posters/tarzan.jpg',
+    days:[1,5],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'jack', title:'جاك قاتل العمالقة', titleEn:'Jack the Giant Slayer', year:2013, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'مزارع شاب بيلاقي فاصوليا سحرية توصله لعالم العمالقة.',
+    poster:{a:'#6b4a2f', b:'#150d08', motif:'castle'}, thumb:'/posters/jack.jpg',
+    days:[2,6],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'anastasia', title:'أناستازيا', titleEn:'Anastasia', year:1997, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'بنت يتيمة بتدور على ماضيها في باريس مع شاب نصّاب.',
+    poster:{a:'#5a2f5a', b:'#140a14', motif:'dome'}, thumb:'/posters/anastasia.jpg',
+    days:[3,0],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'bfg', title:'العملاق الودود', titleEn:'The BFG', year:2016, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'بنت صغيرة بتتصاحب مع عملاق طيب ضد عمالقة شريرين.',
+    poster:{a:'#3a4a6b', b:'#0c1020', motif:'moon'}, thumb:'/posters/bfg.jpg',
+    days:[4,1],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'atlantis', title:'أطلانتس: الإمبراطورية المفقودة', titleEn:'Atlantis: The Lost Empire', year:2001, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'عالم خرائط بيروح في رحلة للبحث عن مدينة ضايعة تحت الماء.',
+    poster:{a:'#2f5a6b', b:'#08161c', motif:'dome'}, thumb:'/posters/atlantis.jpg',
+    days:[5,2],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'monstersu', title:'جامعة المرعبين', titleEn:'Monsters University', year:2013, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'ميك وسولي في الجامعة وهما بيتعلموا يخوّفوا قبل ما يتصاحبوا.',
+    poster:{a:'#2f4a7a', b:'#0a1020', motif:'window'}, thumb:'/posters/monstersu.jpg',
+    days:[6,3],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'spirit', title:'سبيريت: حصان سيمارون', titleEn:'Spirit: Stallion of the Cimarron', year:2002, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'حصان بري بيدافع عن حريته في الغرب القديم.',
+    poster:{a:'#8a6b2f', b:'#1a1206', motif:'moon'}, thumb:'/posters/spirit.jpg',
+    days:[0,4],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'madagascar', title:'مدغشقر', titleEn:'Madagascar', year:2005, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'حيوانات حديقة حيوانات بتلاقي نفسها في غابة مدغشقر.',
+    poster:{a:'#3f5a3f', b:'#0c160c', motif:'tree'}, thumb:'/posters/madagascar.jpg',
+    days:[1,5],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'bee', title:'فيلم النحلة', titleEn:'Bee Movie', year:2007, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'نحلة بتقاضي البشر على سرقة العسل.',
+    poster:{a:'#8a6b2f', b:'#1a1206', motif:'window'}, thumb:'/posters/bee.jpg',
+    days:[2,6],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'phineas', title:'فينيس وفيرب', titleEn:'Phineas and Ferb', year:2007, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'أخين بيعملوا اختراعات مجنونة في إجازة الصيف.',
+    poster:{a:'#3f6b6b', b:'#08181a', motif:'window'}, thumb:'/posters/phineas.jpg',
+    days:[3,0],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'groove', title:'حياة الإمبراطور الجديدة', titleEn:'The Emperor\'s New Groove', year:2000, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'إمبراطور مغرور بيتحول للاما وبيتعلم التواضع.',
+    poster:{a:'#6b2f4a', b:'#180810', motif:'dome'}, thumb:'/posters/groove.jpg',
+    days:[4,1],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'lilo', title:'ليلو وستيتش', titleEn:'Lilo & Stitch', year:2002, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'بنت في هاواي بتصاحب مخلوق فضائي مشاغب.',
+    poster:{a:'#2f6b6b', b:'#08181a', motif:'moon'}, thumb:'/posters/lilo.jpg',
+    days:[5,2],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'flushed', title:'فلاشد أواي', titleEn:'Flushed Away', year:2006, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'فأر مدلل بيقع في عالم الصرف الصحي وبيعيش مغامرة.',
+    poster:{a:'#3a5a8a', b:'#0a1420', motif:'pipe'}, thumb:'/posters/flushed.jpg',
+    days:[6,3],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'zathura', title:'زاثورا: مغامرة في الفضاء', titleEn:'Zathura: A Space Adventure', year:2005, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'لعبة قديمة بترمي أخين في مغامرة فضاء حقيقية.',
+    poster:{a:'#4a3f6b', b:'#0d0a18', motif:'window'}, thumb:'/posters/zathura.jpg',
+    days:[0,4],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'zorro', title:'زورو: الحكايات', titleEn:'Zorro: The Chronicles', year:2015, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'المحارب المقنع بيدافع عن الضعيف في كاليفورنيا القديمة.',
+    poster:{a:'#6b2f2f', b:'#180808', motif:'dome'}, thumb:'/posters/zorro.jpg',
+    days:[1,5],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'flapjack', title:'مغامرات فلاب جاك العجيبة', titleEn:'The Marvelous Misadventures of Flapjack', year:2008, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'ولد بيدور على جزيرة الكنز مع قرصان وحوت.',
+    poster:{a:'#5a4a2f', b:'#161206', motif:'window'}, thumb:'/posters/flapjack.jpg',
+    days:[2,6],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'courage', title:'كوردج الجبان', titleEn:'Courage the Cowardly Dog', year:1999, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'كلب خايف بيدافع عن أصحابه ضد حاجات غريبة كل ليلة.',
+    poster:{a:'#4a2f5a', b:'#120a16', motif:'moon'}, thumb:'/posters/courage.jpg',
+    days:[3,0],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'sylvester', title:'ألغاز سلفستر وتويتي', titleEn:'The Sylvester & Tweety Mysteries', year:1995, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'القط سلفستر والعصفور تويتي بيحلوا ألغاز مع جدتهم.',
+    poster:{a:'#3f4a2f', b:'#0e1208', motif:'window'}, thumb:'/posters/sylvester.jpg',
+    days:[4,1],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'astro', title:'أسترو بوي', titleEn:'Astro Boy', year:2009, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'روبوت صغير بقوة خارقة بيدور على مكانه في العالم.',
+    poster:{a:'#2f4a8a', b:'#0a1020', motif:'dome'}, thumb:'/posters/astro.jpg',
+    days:[5,2],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'chicken', title:'تشيكن ليتل', titleEn:'Chicken Little', year:2005, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'فرخة صغيرة بتقول إن السما بتقع ومحدش بيصدقها.',
+    poster:{a:'#5a3f2f', b:'#140e08', motif:'window'}, thumb:'/posters/chicken.jpg',
+    days:[6,3],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'peterpan', title:'بيتر بان', titleEn:'Peter Pan', year:1953, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'الولد اللي مابيكبرش بياخد الأطفال لأرض الأحلام.',
+    poster:{a:'#2f5a4a', b:'#08160f', motif:'moon'}, thumb:'/posters/peterpan.jpg',
+    days:[0,4],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'jimmy', title:'جيمي نيوترون: الفتى العبقري', titleEn:'Jimmy Neutron: Boy Genius', year:2001, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'عبقري صغير بيصنع صاروخ ويسافر ينقذ أهله.',
+    poster:{a:'#3a4a6b', b:'#0c1020', motif:'window'}, thumb:'/posters/jimmy.jpg',
+    days:[1,5],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'ratatouille', title:'راتاتوي', titleEn:'Ratatouille', year:2007, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'فأر بيحلم يبقى شيف في مطبخ باريس.',
+    poster:{a:'#6b3f2f', b:'#160c08', motif:'window'}, thumb:'/posters/ratatouille.jpg',
+    days:[2,6],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'shaun', title:'شون ذا شيب', titleEn:'Shaun the Sheep', year:2015, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'خروف بيعمل يوم إجازة ومقلب كبير في المزرعة.',
+    poster:{a:'#3f6b3f', b:'#0c160c', motif:'tree'}, thumb:'/posters/shaun.jpg',
+    days:[3,0],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'monstersinc', title:'شركة المرعبين المحدودة', titleEn:'Monsters, Inc.', year:2001, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'وحوش بيجمعوا صرخات الأطفال لحد ما تظهر بنت صغيرة.',
+    poster:{a:'#2f4a7a', b:'#0a1020', motif:'window'}, thumb:'/posters/monstersinc.jpg',
+    days:[4,1],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+  { id:'iceage', title:'العصر الجليدي', titleEn:'Ice Age', year:2002, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'ماموث وكسلان ونمر بيساعدوا طفل يلاقي أهله في العصر الجليدي.',
+    poster:{a:'#3a6b8a', b:'#08161c', motif:'moon'}, thumb:'/posters/iceage.jpg',
+    days:[5,2],
+    shows:[{time:'12:00',screen:'قاعة 2',hall:'عادي'},{time:'19:45',screen:'قاعة 1',hall:'عادي'}] },
+  { id:'bighero', title:'الأبطال الستة', titleEn:'Big Hero 6', year:2014, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'ولد عبقري وروبوت طبي بيصنعوا فريق أبطال.',
+    poster:{a:'#6b2f2f', b:'#180808', motif:'dome'}, thumb:'/posters/bighero.jpg',
+    days:[6,3],
+    shows:[{time:'15:00',screen:'قاعة 4',hall:'VIP'},{time:'22:30',screen:'قاعة 4',hall:'VIP'}] },
+  { id:'bolt', title:'بولت', titleEn:'Bolt', year:2008, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'كلب من مسلسل بيتصور إنه بطل حقيقي وبيضيع في العالم الواسع.',
+    poster:{a:'#2f5a7a', b:'#08141c', motif:'window'}, thumb:'/posters/bolt.jpg',
+    days:[0,4],
+    shows:[{time:'14:00',screen:'قاعة 1',hall:'عادي'},{time:'18:30',screen:'قاعة 2',hall:'عادي'}] },
+  { id:'robinsons', title:'قابل آل روبنسون', titleEn:'Meet the Robinsons', year:2007, age:'عائلي', runtime:0, lang:'عربي',
+    genres:['أنيميشن','عائلي'], cat:'أنيميشن',
+    synopsis:'ولد مخترع بيسافر للمستقبل ويقابل عيلة غريبة.',
+    poster:{a:'#3a5a8a', b:'#0a1420', motif:'dome'}, thumb:'/posters/robinsons.jpg',
+    days:[1,5],
+    shows:[{time:'16:30',screen:'قاعة 3',hall:'IMAX'},{time:'21:00',screen:'قاعة 3',hall:'IMAX'}] },
+];
+
+const HALL_LAYOUT = {
+  'عادي': { rows:9,  cols:10 },
+  'IMAX': { rows:10, cols:12 },
+  'VIP':  { rows:6,  cols:8  }
+};
+const WD_LONG  = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const WD_SHORT = ['حد','اثنين','ثلاثاء','أربع','خميس','جمعة','سبت'];
+const MONTHS   = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const STORE_KEY = 'cinema-nile.tickets.v2';
+const MAX_SEATS = 8;
+
+/* ---------- تخزين ---------- */
+function loadTickets(){
+  try { const raw = localStorage.getItem(STORE_KEY); const a = raw ? JSON.parse(raw) : []; return Array.isArray(a) ? a : []; }
+  catch(e){ return []; }
+}
+function persist(){
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(S.tickets));
+    S.storageOK = true;
+  } catch(e){
+    if (!S.storageWarned){
+      S.storageWarned = true;
+      setTimeout(function(){ toast('المتصفح مش بيسمح بالتخزين — التذكرة مش هتتحفظ بعد ما تقفلي الصفحة'); }, 800);
+    }
+  }
+}
+
+/* ---------- أدوات ---------- */
+function hash32(str){
+  let h = 2166136261 >>> 0;
+  for (let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function isoOf(d){
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function buildWeek(){
+  const out = [], today = new Date(); today.setHours(0,0,0,0);
+  for (let i=0;i<7;i++){
+    const d = new Date(today.getTime() + i*86400000);
+    out.push({ date:d, iso:isoOf(d), wd:d.getDay(), day:d.getDate(), month:MONTHS[d.getMonth()], today:i===0 });
+  }
+  return out;
+}
+function filmsOn(wd){ return FILMS.filter(f => f.days.indexOf(wd) !== -1); }
+function nextShowIdx(f){
+  for (let i=0;i<7;i++){ const k = (S.dayIdx + i) % 7; if (f.days.indexOf(WEEK[k].wd) !== -1) return k; }
+  return -1;
+}
+function playsOnDay(f, i){ return f.days.indexOf(WEEK[i].wd) !== -1; }
+function filmById(id){ return FILMS.filter(f => f.id === id)[0] || null; }
+function showKey(f, show, iso){ return f.id + '|' + iso + '|' + show.time; }
+function fmtDay(d, short){
+  return short ? (WD_LONG[d.wd] + ' ' + d.day + ' ' + d.month) : (WD_LONG[d.wd] + '، ' + d.day + ' ' + d.month);
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- بوستر مؤقت مرسوم بالكود ---------- */
+function posterArt(f){
+  const { a, b, motif } = f.poster;
+  const uid = 'p' + f.id;
+  let shapes = '';
+  if (motif === 'city'){
+    let bars = '';
+    const rnd = mulberry32(hash32(f.id));
+    for (let i=0;i<11;i++){
+      const w = 9 + Math.round(rnd()*10), h = 28 + Math.round(rnd()*62), x = i*11 - 2;
+      bars += '<rect x="'+x+'" y="'+(100-h)+'" width="'+w+'" height="'+h+'" fill="'+a+'" opacity="'+(0.07+rnd()*0.12).toFixed(2)+'"/>';
+    }
+    shapes = '<circle cx="76" cy="24" r="13" fill="'+a+'" opacity=".55"/>' + bars;
+  } else if (motif === 'rail'){
+    shapes = '<path d="M34 100 L62 100 L56 20 L44 20 Z" fill="'+a+'" opacity=".13"/>' +
+             '<path d="M20 100 L80 100" stroke="'+a+'" stroke-width="1.2" opacity=".35"/>' +
+             '<circle cx="50" cy="16" r="9" fill="'+a+'" opacity=".45"/>' +
+             '<path d="M0 62 L100 44" stroke="'+a+'" stroke-width=".8" opacity=".25"/>' +
+             '<path d="M0 74 L100 56" stroke="'+a+'" stroke-width=".8" opacity=".18"/>';
+  } else if (motif === 'window'){
+    let g = '';
+    for (let r=0;r<4;r++) for (let c=0;c<3;c++){
+      g += '<rect x="'+(12+c*28)+'" y="'+(14+r*22)+'" width="18" height="14" rx="2" fill="'+a+'" opacity="'+(0.1+((r+c)%3)*0.09).toFixed(2)+'"/>';
+    }
+    shapes = g;
+  } else if (motif === 'desert'){
+    shapes = '<circle cx="66" cy="30" r="16" fill="'+a+'" opacity=".5"/>' +
+             '<path d="M-5 78 Q 26 52 56 76 T 110 72 L110 100 L-5 100 Z" fill="'+a+'" opacity=".14"/>' +
+             '<path d="M-5 88 Q 30 66 60 88 T 110 84 L110 100 L-5 100 Z" fill="'+a+'" opacity=".1"/>';
+  } else if (motif === 'street'){
+    shapes = '<rect x="6" y="52" width="24" height="48" fill="'+a+'" opacity=".1"/>' +
+             '<rect x="34" y="40" width="20" height="60" fill="'+a+'" opacity=".14"/>' +
+             '<rect x="58" y="60" width="26" height="40" fill="'+a+'" opacity=".1"/>' +
+             '<circle cx="84" cy="26" r="10" fill="'+a+'" opacity=".4"/>';
+  } else if (motif === 'neon'){
+    shapes = '<circle cx="50" cy="42" r="34" stroke="'+a+'" stroke-width="1" fill="none" opacity=".35"/>' +
+             '<circle cx="50" cy="42" r="24" stroke="'+a+'" stroke-width="1.6" fill="none" opacity=".5"/>' +
+             '<circle cx="50" cy="42" r="13" fill="'+a+'" opacity=".18"/>' +
+             '<path d="M0 84 L100 84" stroke="'+a+'" stroke-width="1" opacity=".3"/>';
+  } else {
+    shapes = '<path d="M0 60 Q 25 50 50 60 T 100 60 L100 100 L0 100 Z" fill="'+a+'" opacity=".14"/>' +
+             '<path d="M0 72 Q 25 62 50 72 T 100 72 L100 100 L0 100 Z" fill="'+a+'" opacity=".12"/>' +
+             '<circle cx="30" cy="26" r="11" fill="'+a+'" opacity=".4"/>';
+  }
+  return '<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="'+a+'" stop-opacity=".42"/>' +
+      '<stop offset=".5" stop-color="'+b+'"/>' +
+      '<stop offset="1" stop-color="#05070b"/>' +
+    '</linearGradient>' +
+    '<radialGradient id="'+uid+'v" cx=".5" cy=".42" r=".78">' +
+      '<stop offset=".45" stop-color="#000" stop-opacity="0"/>' +
+      '<stop offset="1" stop-color="#000" stop-opacity=".72"/>' +
+    '</radialGradient>' +
+    '<filter id="'+uid+'g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>' +
+      '<feColorMatrix type="saturate" values="0"/></filter></defs>' +
+    '<rect width="100" height="150" fill="url(#'+uid+')"/>' +
+    '<g>' + shapes + '</g>' +
+    '<rect width="100" height="150" fill="url(#'+uid+'v)"/>' +
+    '<rect width="100" height="150" filter="url(#'+uid+'g)" opacity=".14"/>' +
+    '<rect width="100" height="150" fill="none" stroke="'+a+'" stroke-opacity=".22"/>' +
+  '</svg>';
+}
+function thumbURL(f){
+  if (f.thumb) return f.thumb;
+  return f.trailer && f.trailer.id ? 'https://i.ytimg.com/vi/' + f.trailer.id + '/hqdefault.jpg' : '';
+}
+function fmtDur(sec){
+  const s = Math.round(sec || 0), m = Math.floor(s / 60), r = s % 60;
+  return m + ':' + (r < 10 ? '0' + r : r);
+}
+function posterHTML(f, extraClass){
+  const thumb = thumbURL(f);
+  return '<div class="poster '+(extraClass||'')+'">' +
+    '<div class="art">'+posterArt(f)+'</div>' +
+    (thumb ? '<img class="shot" src="'+thumb+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+    '<div class="ptitle">'+esc(f.title)+'<small>'+esc(f.titleEn)+'</small></div>' +
+    (f.trailer || f.video ? '<span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#f7dda2"><path d="M8 5v14l11-7z"/></svg></span>' : '') +
+  '</div>';
+}
+function ytCardHTML(f){
+  const thumb = thumbURL(f);
+  const id = f.trailer && f.trailer.id;
+  if (!id) return '<div class="novideo">مفيش إعلان للفيلم ده</div>';
+  return '<div class="ytcard">' +
+    (thumb ? '<div class="ytthumb"><img src="' + thumb + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>' : '') +
+    '<div class="yttxt"><b style="color:#e7ecf6">الإعلان الرسمي على يوتيوب.</b> ' +
+    'الإعلان مش متاح كملف جوه التطبيق، فالزرار ده بيفتحه على يوتيوب.</div>' +
+    '<a class="cta" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">شوفي الإعلان على يوتيوب ↗</a>' +
+  '</div>';
+}
+
+function playerHTML(f){
+  if (f.video){
+    return '<video src="'+esc(f.video)+'" controls playsinline preload="metadata"' + (thumbURL(f) ? ' poster="'+thumbURL(f)+'"' : '') + '></video>';
+  }
+  return ytCardHTML(f);
+}
+</script>
+
+<style>
+  .filters{padding:2px 0 2px}
+  .filterrow{display:flex; gap:7px; overflow-x:auto; padding:6px 18px; scrollbar-width:none; -ms-overflow-style:none}
+  .filterrow::-webkit-scrollbar{display:none}
+  .fbtn{flex:none; border:1px solid #2a3040; background:#12151d; color:#9aa3b5; border-radius:999px;
+    padding:7px 13px; font-size:12px; font-weight:700; font-family:inherit; line-height:1.2}
+  .fbtn.on{background:#f2d79b; color:#191306; border-color:#f2d79b}
+  .poster .shot{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1}
+  .poster .playbtn{position:absolute; z-index:5}
+  .pdhead{padding:4px 18px 6px}
+  .pdhead h2{font-size:17px; margin:0 0 6px; color:#f2f5fa}
+  .pdhead p{font-size:12px; color:#98a0b0; line-height:1.75; margin:0}
+  .pdcards{display:flex; flex-direction:column; gap:14px; padding:4px 18px 0}
+  .pdcard{display:flex; gap:12px; background:#12151d; border:1px solid #232838; border-radius:14px; padding:10px}
+  .pdposter{position:relative; flex:none; width:104px; aspect-ratio:2/3; border-radius:10px; overflow:hidden;
+    background:#0b0d12; border:1px solid #2a3040; padding:0}
+  .pdposter img{width:100%; height:100%; object-fit:cover; display:block}
+  .pdbadge{position:absolute; inset-block-start:6px; inset-inline-start:6px; background:#7fd3a4; color:#08210f;
+    font-size:9.5px; font-weight:800; border-radius:5px; padding:2px 5px}
+  .pdinfo{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px}
+  .pdt{font-size:14.5px; font-weight:800; color:#eef2f8}
+  .pds{font-size:11px; color:#8d94a4; direction:ltr; text-align:right}
+  .pdcard .cta{margin-top:auto; padding:11px 8px; font-size:13px}
+  #tabs .tab{font-size:13px; padding:11px 4px}
+  .ytcard{margin:0 18px; border:1px solid #2a3040; border-radius:16px; overflow:hidden; background:#0b0d12}
+  .ytcard .ytthumb{position:relative; aspect-ratio:16/9; background:#000}
+  .ytcard .ytthumb img{width:100%; height:100%; object-fit:cover; opacity:.85; display:block}
+  .ytcard .yttxt{padding:12px 14px 0; font-size:12px; color:#98a0b0; line-height:1.75}
+  .ytcard .cta{display:block; margin:12px 14px 14px; text-align:center; text-decoration:none}
+  .posterhit{position:relative}
+  .posterhit > .playbtn{position:absolute; bottom:8px; inset-inline-start:8px; z-index:6; width:34px; height:34px;
+    border-radius:50%; display:grid; place-items:center; background:#0b0d12cc; border:1px solid #e8b44a66; cursor:pointer}
+  .posterhit > .playbtn svg{width:15px; height:15px; margin-inline-start:1px; display:block}
+  .poster .ptitle{z-index:2}
+  .srow{display:flex; align-items:center; gap:5px; margin-bottom:5px}
+  .srow .rl{width:15px; flex:none; text-align:center; font-size:10px; font-weight:800; color:#5d6577; direction:ltr}
+  .srow .g{display:grid; gap:5px; flex:1}
+  .srow .g.g1{grid-template-columns:repeat(var(--n1),1fr)}
+  .srow .g.g2{grid-template-columns:repeat(var(--n2),1fr)}
+  .aisle{width:12px; flex:none}
+  .tabs-mini{padding:0 18px 10px; font-size:11px; color:#8d94a4; line-height:1.6}
+  .tk-head .poster .ptitle, .mini .poster .ptitle{display:none}
+  .tk-head .poster .badge, .mini .poster .badge{font-size:6px; padding:1px 3px; top:4px; inset-inline-start:4px}
+  .poster .ptitle{box-shadow:0 -1px 0 #ffffff14 inset}
+  .tabs-mini b{color:#c9d1df; font-weight:700}
+
+  .srcswitch{display:flex; gap:8px; padding:12px 18px 4px}
+  .srcswitch .sbtn{flex:1; border:1px solid #2a3040; background:#12151d; color:#9aa3b5; border-radius:12px;
+    padding:9px 6px 8px; font-size:12px; font-weight:800; font-family:inherit; line-height:1.3; text-align:center}
+  .srcswitch .sbtn small{display:block; font-size:9.5px; font-weight:700; color:#6f7789; margin-top:3px}
+  .srcswitch .sbtn.on{background:#1c212e; color:#f2d79b; border-color:#6b5426}
+  .srcswitch .sbtn.on small{color:#a98f52}
+  .egbadge{position:absolute; inset-block-start:6px; inset-inline-start:6px; background:#e8b44a; color:#191306;
+    font-size:9.5px; font-weight:800; border-radius:5px; padding:2px 5px; z-index:3}
+  .egychn{display:flex; align-items:center; gap:4px; font-size:10.5px; color:#8d94a4; line-height:1.5}
+  .egychn svg{width:11px; height:11px; flex:none; stroke:#7fd3a4; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+  .srcfoot{padding:20px 18px 6px; font-size:10.5px; color:#4d5464; line-height:1.8; text-align:center}
+  .srcfoot a{color:#8fa2c7; text-decoration:none}
+</style>
+<script>
+
+/* ===== أفلام كاملة — ملكية عامة (الدفعة الأولى) ===== */
+const PDFILMS = [
+ { id:'nosferatu', title:'نوسفراتو', titleEn:'Nosferatu', year:1922, runtime:93, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/dom-6669newnosferatu/dom-6669newnosferatu.mp4',
+   thumb:'https://archive.org/services/img/dom-6669newnosferatu',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'caligari', title:'خزانة الدكتور كاليجاري', titleEn:'The Cabinet of Dr. Caligari', year:1920, runtime:74, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/TheCabinetOfDr.Caligari1920FULLMOVIE/The%20Cabinet%20of%20Dr.%20Caligari%20(1920)%20FULL%20MOVIE.mp4',
+   thumb:'https://archive.org/services/img/TheCabinetOfDr.Caligari1920FULLMOVIE',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'general', title:'الجنرال', titleEn:'The General', year:1926, runtime:79, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/The_General_Buster_Keaton/The_General.mp4',
+   thumb:'https://archive.org/services/img/TheGeneral1926',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'sherlockjr', title:'شيرلوك جونيور', titleEn:'Sherlock Jr.', year:1924, runtime:45, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/sherlockjr1924_201909/Sherlock%20Jr.%20-%20Buster%20Keaton%20(1924)%20HD%20%5B720p%5D.mp4',
+   thumb:'https://archive.org/services/img/sherlockjr1924_201909',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'phantom', title:'شبح الأوبرا', titleEn:'The Phantom of the Opera', year:1929, runtime:94, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/ThePhantomOfTheOpera1929/thepaantomoftheopera1929_512kb.mp4',
+   thumb:'https://archive.org/services/img/ThePhantomOfTheOpera1929',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'potemkin', title:'المدرعة بوتمكين', titleEn:'Battleship Potemkin', year:1925, runtime:72, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/BattleshipPotemkin1925/Battleship%20Potemkin%20(1925).mp4',
+   thumb:'https://archive.org/services/img/BattleshipPotemkin1925',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'wings', title:'أجنحة', titleEn:'Wings', year:1927, runtime:144, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/wings-1927/Wings%20(1927).mp4',
+   thumb:'https://archive.org/services/img/wings-1927',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'preludetowar', title:'تمهيد للحرب', titleEn:'Prelude to War', year:1942, runtime:52, cat:'حرب', bw:true,
+   src:'https://archive.org/download/wwf_prelude_to_war/prelude_to_war_512kb.mp4',
+   thumb:'https://archive.org/services/img/wwf_prelude_to_war',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'nazisstrike', title:'ضربة النازيين', titleEn:'The Nazis Strike', year:1943, runtime:41, cat:'حرب', bw:true,
+   src:'https://archive.org/download/wwf_the_nazis_strike/the_nazis_strike_512kb.mp4',
+   thumb:'https://archive.org/services/img/wwf_the_nazis_strike',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'divideconquer', title:'فرّق تسُد', titleEn:'Divide and Conquer', year:1943, runtime:56, cat:'حرب', bw:true,
+   src:'https://archive.org/download/DivideAndConquer/DivideAndConquer_512kb.mp4',
+   thumb:'https://archive.org/services/img/DivideAndConquer',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'negrosoldier', title:'الجندي الأسود', titleEn:'The Negro Soldier', year:1944, runtime:41, cat:'حرب', bw:true,
+   src:'https://archive.org/download/30544negrosoldier/30544%20Negro%20Soldier.mp4',
+   thumb:'https://archive.org/services/img/30544negrosoldier',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'lettherebelight', title:'ليكن هناك نور', titleEn:'Let There Be Light', year:1946, runtime:58, cat:'حرب', bw:true,
+   src:'https://archive.org/download/gov.ntis.ava04168vnb1/ava04168vnb1_512kb.mp4',
+   thumb:'https://archive.org/services/img/gov.ntis.ava04168vnb1',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'ourhospitality', title:'كرم الضيافة', titleEn:'Our Hospitality', year:1923, runtime:74, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/MyMovie_201801/My%20Movie.mp4',
+   thumb:'https://archive.org/services/img/MyMovie_201801',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'lostworld', title:'العالم المفقود', titleEn:'The Lost World', year:1925, runtime:68, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/lost_world/lost_world.mp4',
+   thumb:'https://archive.org/services/img/lost_world',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'sunrise', title:'شروق الشمس', titleEn:'Sunrise', year:1927, runtime:94, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/sunrise_1927/sunrise_1927.ia.mp4',
+   thumb:'https://archive.org/services/img/sunrise_1927',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'steamboat', title:'ستيمبوت بيل جونيور', titleEn:'Steamboat Bill, Jr.', year:1928, runtime:69, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/STEAMBOATBILLJR.1928BusterKeaton/STEAMBOAT%20BILL%2C%20JR.%20(1928)%20--%20Buster%20Keaton.mp4',
+   thumb:'https://archive.org/services/img/STEAMBOATBILLJR.1928BusterKeaton',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'pandora', title:'صندوق باندورا', titleEn:'Pandora\'s Box', year:1929, runtime:133, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/pandoras.-box.-1929/Pandoras.Box.1929/Pandoras.Box.1929.mp4',
+   thumb:'https://archive.org/services/img/pandoras.-box.-1929',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'moviecamera', title:'راجل بكاميرا', titleEn:'Man with a Movie Camera', year:1929, runtime:67, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/ChelovekskinoapparatomManWithAMovieCamera/Chelovek_s_kino-apparatom_512kb.mp4',
+   thumb:'https://archive.org/services/img/ChelovekskinoapparatomManWithAMovieCamera',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'trainrobbery', title:'سرقة القطر الكبيرة', titleEn:'The Great Train Robbery', year:1903, runtime:12, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/TheGreatTrainRobbery_555/TheGreatTrainRobbery_512kb.mp4',
+   thumb:'https://archive.org/services/img/TheGreatTrainRobbery_555',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'moontrip', title:'رحلة للقمر', titleEn:'A Trip to the Moon', year:1902, runtime:12, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/Levoyagedanslalune/Le_voyage_dans_la_lune_A_trip_to_the_moon__Georges_Mlis_1902_512kb.mp4',
+   thumb:'https://archive.org/services/img/Levoyagedanslalune',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'intolerance', title:'التعصب', titleEn:'Intolerance', year:1916, runtime:176, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/Intolerance/Intolerance_512kb.mp4',
+   thumb:'https://archive.org/services/img/Intolerance',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'brokenblossoms', title:'زهور مكسورة', titleEn:'Broken Blossoms', year:1919, runtime:89, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/brokenblossoms1919/Broken_Blossoms_512kb.mp4',
+   thumb:'https://archive.org/services/img/brokenblossoms1919',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'phantomcarriage', title:'العربة الشبح', titleEn:'The Phantom Carriage', year:1921, runtime:106, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/ThePhantomCarriage/PhantomCarriage_512kb.mp4',
+   thumb:'https://archive.org/services/img/ThePhantomCarriage',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'joanofarc', title:'آلام جان دارك', titleEn:'The Passion of Joan of Arc', year:1928, runtime:82, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/passion-of-joan-of-arc-rendered/Passion%20of%20Joan%20of%20Arc%20RENDERED.ia.mp4',
+   thumb:'https://archive.org/services/img/passion-of-joan-of-arc-rendered',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'memphisbelle', title:'ميمفيس بيل', titleEn:'The Memphis Belle', year:1944, runtime:42, cat:'حرب', bw:true,
+   src:'https://archive.org/download/TheMemphisBelleAStoryofaFlyingFortress/Memphis.BelleTheA.Story.Of.A.Flying.Fortress.1944.mp4',
+   thumb:'https://archive.org/services/img/TheMemphisBelleAStoryofaFlyingFortress',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'jeep', title:'سيرة جيب ذاتية', titleEn:'Autobiography of a Jeep', year:1943, runtime:10, cat:'حرب', bw:true,
+   src:'https://archive.org/download/autobiography_of_a_jeep/autobiography_of_a_jeep.mp4',
+   thumb:'https://archive.org/services/img/autobiography_of_a_jeep',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'lastbomb', title:'القنبلة الأخيرة', titleEn:'The Last Bomb', year:1945, runtime:36, cat:'حرب', bw:true,
+   src:'https://archive.org/download/TheLastBomb1945/TheLastBomb1945.mp4',
+   thumb:'https://archive.org/services/img/TheLastBomb1945',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'myjapan', title:'اليابان زي ما شوفتها', titleEn:'My Japan', year:1945, runtime:16, cat:'حرب', bw:true,
+   src:'https://archive.org/download/MyJapan1945/MyJapan1945.mp4',
+   thumb:'https://archive.org/services/img/MyJapan1945',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'battlebritain', title:'معركة بريطانيا', titleEn:'The Battle of Britain', year:1943, runtime:52, cat:'حرب', bw:true,
+   src:'https://archive.org/download/wwf_the_battle_of_britain/the_battle_of_britain_512kb.mp4',
+   thumb:'https://archive.org/services/img/wwf_the_battle_of_britain',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'battlechina', title:'معركة الصين', titleEn:'The Battle of China', year:1944, runtime:62, cat:'حرب', bw:true,
+   src:'https://archive.org/download/wwf_the_battle_of_china/the_battle_of_china_512kb.mp4',
+   thumb:'https://archive.org/services/img/wwf_the_battle_of_china',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'warcomes', title:'الحرب توصل أمريكا', titleEn:'War Comes to America', year:1945, runtime:65, cat:'حرب', bw:true,
+   src:'https://archive.org/download/wwf_war_comes_to_america/war_comes_to_america_512kb.mp4',
+   thumb:'https://archive.org/services/img/wwf_war_comes_to_america',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'midway', title:'معركة ميدواي', titleEn:'The Battle of Midway', year:1942, runtime:27, cat:'حرب', bw:true,
+   src:'https://archive.org/download/gov.archives.arc.13196/gov.archives.arc.13196_512kb.mp4',
+   thumb:'https://archive.org/services/img/gov.archives.arc.13196',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'sanpietro', title:'معركة سان بيترو', titleEn:'The Battle of San Pietro', year:1945, runtime:33, cat:'حرب', bw:true,
+   src:'https://archive.org/download/battleofsanpietro_201512/battleofsanpietro.mp4',
+   thumb:'https://archive.org/services/img/battleofsanpietro_201512',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'fightinglady', title:'السيدة المقاتلة', titleEn:'The Fighting Lady', year:1944, runtime:61, cat:'حرب', bw:true,
+   src:'https://archive.org/download/FightingLady/FightingLady_512kb.mp4',
+   thumb:'https://archive.org/services/img/FightingLady',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'sucker', title:'متخليش حد يضحك عليك', titleEn:'Don\'t Be a Sucker', year:1947, runtime:17, cat:'حرب', bw:true,
+   src:'https://archive.org/download/DontBeaS1947/DontBeaS1947.mp4',
+   thumb:'https://archive.org/services/img/DontBeaS1947',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'duckcover', title:'انبطح واتغطى', titleEn:'Duck and Cover', year:1951, runtime:9, cat:'حرب', bw:true,
+   src:'https://archive.org/download/DuckandC1951/DuckandC1951.ia.mp4',
+   thumb:'https://archive.org/services/img/DuckandC1951',
+   note:'فيلم حكومي أمريكي — أعمال الحكومة الأمريكية مش محمية بحق المؤلف.' },
+ { id:'hunchback', title:'أحدب نوتردام', titleEn:'The Hunchback of Notre Dame', year:1923, runtime:101, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/THEHUNCHBACKOFNOTREDAME1923LonChaneyPatsyRuthMiller/THE%20HUNCHBACK%20OF%20NOTRE%20DAME%20(1923)%20--%20Lon%20Chaney%2C%20Patsy%20Ruth%20Miller.mp4',
+   thumb:'https://archive.org/services/img/THEHUNCHBACKOFNOTREDAME1923LonChaneyPatsyRuthMiller',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'tencommand', title:'الوصايا العشر', titleEn:'The Ten Commandments', year:1923, runtime:136, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/TheTenCommandments1923NR_201503/The%20Ten%20Commandments%20(1923)%20%5BNR%5D.mp4',
+   thumb:'https://archive.org/services/img/TheTenCommandments1923NR_201503',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'benhur', title:'بن هور', titleEn:'Ben-Hur', year:1925, runtime:141, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/silent-ben-hur-a-tale-of-the-christ-1925/Ben%20Hur%2C%20A%20Tale%20Of%20The%20Christ%20(1925).mp4',
+   thumb:'https://archive.org/services/img/silent-ben-hur-a-tale-of-the-christ-1925',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'faust', title:'فاوست', titleEn:'Faust', year:1926, runtime:122, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/Faust1926_201808/Faust%20(1926).mp4',
+   thumb:'https://archive.org/services/img/Faust1926_201808',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'unknown', title:'المجهول', titleEn:'The Unknown', year:1927, runtime:50, cat:'جريمة وغموض', bw:true,
+   src:'https://archive.org/download/the-unknown_1927/the-unknown_1927.mp4',
+   thumb:'https://archive.org/services/img/the-unknown_1927',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'wind', title:'الريح', titleEn:'The Wind', year:1928, runtime:75, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/the-wind_1928/the-wind_1928.mp4',
+   thumb:'https://archive.org/services/img/the-wind_1928',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'sherlock16', title:'شيرلوك هولمز', titleEn:'Sherlock Holmes', year:1916, runtime:117, cat:'جريمة وغموض', bw:true,
+   src:'https://archive.org/download/SherlockHolmes1916/Sherlock%20Holmes%20(1916)%20Internet%20Archive.mp4',
+   thumb:'https://archive.org/services/img/SherlockHolmes1916',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' },
+ { id:'lastcommand', title:'آخر أمر', titleEn:'The Last Command', year:1928, runtime:88, cat:'كلاسيكيات صامتة', bw:true,
+   src:'https://archive.org/download/01-rec-20240217025140/The%20Last%20Command%20(1928).mp4',
+   thumb:'https://archive.org/services/img/01-rec-20240217025140',
+   note:'من أفلام ما قبل ١٩٣٠، فمدة الحماية الأمريكية خلصت.' }
+];
+
+/* ===== أفلام مصرية كاملة — بتتشغل من قنوات أصحاب الحقوق على يوتيوب ===== */
+const EGYCH = {
+  rc:  { name:'روتانا سينما',           id:'UC39t9YJ_RzgKmmAkq19lhYw' },
+  rco: { name:'روتانا كوميدي',          id:'UCV1wDrghZcIGo6CuMUSCu2w' },
+  rcl: { name:'روتانا كلاسيك',          id:'UCJY3eGNWSFRi5YnQiUyIgRA' },
+  rs:  { name:'روتانا ستوديوز',         id:'UC3r3ukAR4hjm0yVxSZhylkg' },
+  es:  { name:'السبكي',                 id:'UCSVSS5aSyHh7ChJlICx_Gkg' },
+  aa:  { name:'العربية للسينما',        id:'UCKckQm50S8caMgcUTgtxjqQ' },
+  rksa:{ name:'روتانا سينما السعودية',  id:'UCgDOoM3UddKJZqrz455A_2Q' }
+};
+const EGYFILMS = [
+ { id:'khair-wabaraka', title:'خير وبركة', yt:'1LZvuOn9zEQ', run:101, cat:'كوميدي', ch:'rc' },
+ { id:'teta-raheba', title:'تيته رهيبة', yt:'ODqIMm7Z1NM', run:100, cat:'كوميدي', ch:'rc' },
+ { id:'saheb-elmaqam', title:'صاحب المقام', yt:'j_8IWLzi4mY', run:106, cat:'دراما', ch:'rc' },
+ { id:'enta-habiby', title:'انت حبيبي وبس', yt:'yIOUFskj_Co', run:82, cat:'كوميدي', ch:'rc' },
+ { id:'tatah', title:'تتح', yt:'14K1-yJlTTc', run:112, cat:'كوميدي', ch:'rc' },
+ { id:'omarsalma2', title:'عمر وسلمى 2', yt:'gr8ExWtFglY', run:101, cat:'دراما', ch:'rc' },
+ { id:'gawab-eteqal', title:'جواب اعتقال', yt:'8QS9ffvhU9Q', run:99, cat:'أكشن', ch:'rc' },
+ { id:'america-shika', title:'أمريكا شيكا بيكا', yt:'LfXAk07dGXQ', run:123, cat:'كوميدي', ch:'rc' },
+ { id:'elhub-elawal', title:'الحب الأول', yt:'P3nbMvgCUYY', run:125, cat:'دراما', ch:'rc' },
+ { id:'xl-arge', title:'إكس لارج', yt:'KAlZGGCz7Lk', run:135, cat:'كوميدي', ch:'rc' },
+ { id:'el-ghassala', title:'الغسالة', yt:'UBFVkb5VMDg', run:84, cat:'كوميدي', ch:'rco' },
+ { id:'ya-ana-ya-khalty', title:'يا أنا يا خالتي', yt:'Tdnbax8-xbA', run:105, cat:'كوميدي', ch:'rco' },
+ { id:'tom-wa-gimy', title:'توم وجيمي', yt:'3OJs1hsDLzk', run:109, cat:'كوميدي', ch:'rco' },
+ { id:'sayedat-elqasr', title:'سيدة القصر', yt:'IKl1d9FjY7o', run:87, cat:'كلاسيكي', ch:'rcl' },
+ { id:'elmoallem-bolbol', title:'المعلم بلبل', yt:'DSrtd669I90', run:98, cat:'كلاسيكي', ch:'rcl' },
+ { id:'alb-men-dahab', title:'قلب من ذهب', yt:'u8MrKsqm_uk', run:89, cat:'كلاسيكي', ch:'rcl' },
+ { id:'lan-abki-abadan', title:'لن أبكي أبداً', yt:'GghwHulhULc', run:119, cat:'كلاسيكي', ch:'rcl' },
+ { id:'el-anesa-mamy', title:'الآنسة مامي', yt:'xLCRASmLQSw', run:90, cat:'كوميدي', ch:'rs' },
+ { id:'bank-elhazz', title:'بنك الحظ', yt:'omnLea1B3jc', run:110, cat:'كوميدي', ch:'rs' },
+ { id:'bany-adam', title:'بني آدم', yt:'YEVkzIoBwMQ', run:79, cat:'دراما', ch:'rs' },
+ { id:'zarf-tarek', title:'ظرف طارق', yt:'-m7xmukSxwc', run:77, cat:'كوميدي', ch:'rs' },
+ { id:'meraty-wzegty', title:'مراتي وزوجتي', yt:'2GriyUSUt18', run:90, cat:'كوميدي', ch:'rs' },
+ { id:'awaa-weshak', title:'اوعى وشك', yt:'1obs9eMxNAI', run:106, cat:'كوميدي', ch:'rs' },
+ { id:'asal-eswed', title:'عسل أسود', yt:'4B8V52OxJvE', run:132, cat:'كوميدي', ch:'rs' },
+ { id:'mohamed-hussein', title:'محمد حسين', yt:'H08Nyebav9I', run:107, cat:'كوميدي', ch:'rs' },
+ { id:'elly-baly-balak', title:'اللي بالي بالك', yt:'DF4UUE9it3I', run:112, cat:'كوميدي', ch:'rs' },
+ { id:'khayal-mata', title:'خيال مآتة', yt:'_9zV_Bcvdy0', run:90, cat:'كوميدي', ch:'rs' },
+ { id:'seba-elbarma', title:'سبع البرمبة', yt:'gGaozLyl-y4', run:99, cat:'كوميدي', ch:'rs' },
+ { id:'raghda-metawahesha', title:'رغدة متوحشة', yt:'JCTETMqpgf0', run:89, cat:'كوميدي', ch:'rs' },
+ { id:'oqdet-elkhawaga', title:'عقدة الخواجة', yt:'k0aZ_yxQQoE', run:79, cat:'كوميدي', ch:'rs' },
+ { id:'karakar', title:'كركر', yt:'oSTslxAfJG4', run:105, cat:'كوميدي', ch:'rs' },
+ { id:'andalib-eldokky', title:'عندليب الدقي', yt:'ggpsLdWwE40', run:120, cat:'كوميدي', ch:'rs' },
+ { id:'kalem-mama', title:'كلم ماما', yt:'CUFlewlkV54', run:87, cat:'كوميدي', ch:'es' },
+ { id:'el-lamby', title:'اللمبي', yt:'M9dM0ZW9AXc', run:89, cat:'كوميدي', ch:'es' },
+ { id:'had-samea-haga', title:'حد سامع حاجة', yt:'AkT6jx42Dek', run:84, cat:'كوميدي', ch:'es' },
+ { id:'tatah-2', title:'تتح 2', yt:'I6pc_OYjRHI', run:101, cat:'كوميدي', ch:'es' },
+ { id:'darb-elhawa', title:'درب الهوى', yt:'JbbD2iIMK54', run:137, cat:'دراما', ch:'es' },
+ { id:'elharb-elalamia-3', title:'الحرب العالمية الثالثة', yt:'-q4S24JTNZI', run:106, cat:'كوميدي', ch:'es' },
+ { id:'men-dahr-ragel', title:'من ضهر راجل', yt:'aWwJS50_YfA', run:143, cat:'أكشن', ch:'es' },
+ { id:'abu-shanab', title:'أبو شنب', yt:'ZVy56r6a-Fo', run:109, cat:'كوميدي', ch:'es' },
+ { id:'ezbet-adam', title:'عزبة آدم', yt:'fh7gWdxD7Ns', run:95, cat:'دراما', ch:'es' },
+ { id:'shad-agzaa', title:'شد أجزاء', yt:'Qd9__5aFE00', run:99, cat:'أكشن', ch:'es' },
+ { id:'el-saher', title:'الساحر', yt:'wWIx9sLp6SM', run:124, cat:'دراما', ch:'aa' },
+ { id:'el-magic', title:'الماجيك', yt:'CybGIcx0uxQ', run:85, cat:'دراما', ch:'aa' },
+ { id:'awqat-faragh', title:'أوقات فراغ', yt:'XXCbmZ5agEE', run:79, cat:'دراما', ch:'aa' },
+ { id:'badr', title:'بدر', yt:'UOj3rH_yzsU', run:73, cat:'دراما', ch:'aa' },
+ { id:'el-belyatsho', title:'البلياتشو', yt:'JBkrQRCwpEI', run:78, cat:'دراما', ch:'aa' },
+ { id:'elsellem-welthoban', title:'السلم والثعبان', yt:'rxxGIoBdj0E', run:92, cat:'دراما', ch:'aa' },
+ { id:'el-kenz', title:'الكنز', yt:'mwlAMl50d-E', run:157, cat:'دراما', ch:'rksa' },
+ { id:'el-maraa-el-okhra', title:'المرأة الأخرى', yt:'MKWNxSfQzbg', run:79, cat:'دراما', ch:'rksa' },
+];
+
+function srcSwitchHTML(){
+  return '<div class="srcswitch">' +
+    '<button class="sbtn ' + (S.pdSrc === 'eg' ? 'on' : '') + '" data-act="pd-src" data-src="eg">مصري كامل' +
+      '<small>' + EGYFILMS.length + ' فيلم · قنوات رسمية</small></button>' +
+    '<button class="sbtn ' + (S.pdSrc === 'pd' ? 'on' : '') + '" data-act="pd-src" data-src="pd">ملكية عامة' +
+      '<small>' + PDFILMS.length + ' فيلم · أجنبي</small></button>' +
+  '</div>';
+}
+function egyThumb(f){ return 'https://i.ytimg.com/vi/' + f.yt + '/hqdefault.jpg'; }
+function egyCard(f){
+  const ch = EGYCH[f.ch] || { name:'', id:'' };
+  return '<article class="pdcard">' +
+    '<button class="pdposter" data-act="egy-film" data-id="' + f.id + '" aria-label="' + esc(f.title) + '">' +
+      '<span class="pd-cover-fallback" aria-hidden="true">' + esc(f.title) + '</span>' +
+      '<img src="' + egyThumb(f) + '" alt="" loading="lazy" onerror="this.style.opacity=0">' +
+      '<span class="egbadge">رسمي</span>' +
+    '</button>' +
+    '<div class="pdinfo">' +
+      '<div class="pdt">' + esc(f.title) + '</div>' +
+      '<div class="egychn"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>' + esc(ch.name) + '</div>' +
+      '<div class="chips"><span class="chip">' + f.run + ' دقيقة</span><span class="chip">' + esc(f.cat) + '</span></div>' +
+      '<button class="cta wide" data-act="egy-film" data-id="' + f.id + '">شوفي الفيلم كامل</button>' +
+    '</div>' +
+  '</article>';
+}
+function egyView(){
+  const cats = ['الكل','كوميدي','دراما','أكشن','كلاسيكي'];
+  const list = EGYFILMS.filter(f => S.egyCat === 'الكل' || f.cat === S.egyCat);
+  let h = srcSwitchHTML();
+  h += '<div class="pdhead"><h2>أفلام مصرية كاملة</h2>' +
+    '<p>كل فيلم هنا بيتشغل <b>كامل</b> جوه التطبيق، من قناة <b>صاحب الحقوق الرسمية</b> على يوتيوب. ' +
+    'دي مش ملكية عامة: حقوق الأفلام المصرية لسه محفوظة لأصحابها، وعشان كده بنعرضها من قنواتهم الرسمية بس، ' +
+    'ولو صاحب الحق شال الفيلم من قناته هيختفي من هنا.</p></div>';
+  h += '<div class="filterrow">' + cats.map(c =>
+    '<button class="fbtn ' + (S.egyCat === c ? 'on' : '') + '" data-act="egy-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
+  h += '<div class="sect"><h2>' + (S.egyCat === 'الكل' ? 'كل الأفلام المصرية' : esc(S.egyCat)) + '</h2><span class="sub">' + list.length + ' فيلم</span></div>';
+  h += '<div class="pdcards">' + list.map(egyCard).join('') + '</div>';
+  h += '<div class="srcfoot">القنوات اللي بنعرض منها: ' +
+    ['rc','rco','rcl','rs','es','aa','rksa'].map(k =>
+      '<a href="https://www.youtube.com/channel/' + EGYCH[k].id + '" target="_blank" rel="noopener">' + esc(EGYCH[k].name) + '</a>').join(' · ') +
+    '<br>كل فيلم في القسم ده اتأكدنا إنه مرفوع على قناة الشركة اللي أنتجته أو وزّعته، مش رفع تاني من حد تاني.</div>';
+  return h;
+}
+function egyPlayerView(){
+  const f = EGYFILMS.filter(x => x.id === S.egyId)[0];
+  if (!f) return egyView();
+  const ch = EGYCH[f.ch] || { name:'', id:'' };
+  const watch = 'https://www.youtube.com/watch?v=' + f.yt;
+  let h = navRow(f.title, 'فيلم كامل · قناة رسمية', 'egy-back');
+  h += '<div class="player"><iframe src="https://www.youtube.com/embed/' + f.yt + '?rel=0&modestbranding=1" ' +
+    'title="' + esc(f.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+    'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  h += '<div class="watchmeta"><span class="live">رسمي</span><span>الفيلم كامل من قناة <b>' + esc(ch.name) + '</b> الرسمية على يوتيوب، ' +
+    'مش ملكية عامة. لو المشغل مش شغال عندك، افتحيه من الزرار تحت.</span></div>';
+  h += '<div class="chips" style="padding:10px 18px 0">' +
+    '<span class="chip">' + f.run + ' دقيقة</span><span class="chip">' + esc(f.cat) + '</span>' +
+    '<span class="chip">' + esc(ch.name) + '</span></div>';
+  h += '<div class="watchbar">' +
+    '<a class="cta" style="text-align:center;text-decoration:none" href="' + watch + '" target="_blank" rel="noopener">افتحي على يوتيوب ↗</a>' +
+    '<button class="cta ghost" data-act="egy-back">رجوع</button>' +
+  '</div>';
+  h += '<div class="srcfoot">الفيلم على قناة ' +
+    '<a href="https://www.youtube.com/channel/' + ch.id + '" target="_blank" rel="noopener">' + esc(ch.name) + '</a>' +
+    ' · نفس الفيلم على يوتيوب: <a href="' + watch + '" target="_blank" rel="noopener">الرابط</a></div>';
+  return h;
+}
+
+function pdCard(f){
+  return '<article class="pdcard">' +
+    '<button class="pdposter" data-act="pd-film" data-id="' + f.id + '" aria-label="' + esc(f.title) + '">' +
+      '<span class="pd-cover-fallback" aria-hidden="true">' + esc(f.title) + '</span>' +
+      '<img src="' + f.thumb + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' +
+      '<span class="pdbadge">كامل</span>' +
+    '</button>' +
+    '<div class="pdinfo">' +
+      '<div class="pdt">' + esc(f.title) + '</div>' +
+      '<div class="pds">' + esc(f.titleEn) + (f.year ? ' · ' + f.year : '') + '</div>' +
+      '<div class="chips">' + (f.runtime ? '<span class="chip">' + f.runtime + ' دقيقة</span>' : '') + '<span class="chip">أبيض وأسود</span><span class="chip">' + esc(f.cat) + '</span></div>' +
+      '<button class="cta wide" data-act="pd-film" data-id="' + f.id + '">شوفي الفيلم كامل</button>' +
+    '</div>' +
+  '</article>';
+}
+
+function pdView(){
+  const cats = ['الكل','كلاسيكيات صامتة','جريمة وغموض','حرب'];
+  const list = PDFILMS.filter(f => S.pdCat === 'الكل' || f.cat === S.pdCat);
+  let h = srcSwitchHTML() + '<div class="pdhead"><h2>أفلام كاملة للآخر</h2>' +
+    '<p>دي أفلام ملكية عامة، بنعرضها <b>كاملة</b> جوه التطبيق مش إعلان. قسم البرنامج فوق لسه إعلانات لكل فيلم.</p></div>';
+  h += '<div class="filterrow">' + cats.map(c =>
+    '<button class="fbtn ' + (S.pdCat === c ? 'on' : '') + '" data-act="pd-cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
+  h += '<div class="sect"><h2>' + (S.pdCat === 'الكل' ? 'كل الأفلام الكاملة' : esc(S.pdCat)) + '</h2><span class="sub">' + list.length + ' فيلم</span></div>';
+  h += '<div class="pdcards">' + list.map(pdCard).join('') + '</div>';
+  h += '<div class="footnote">كل فيلم هنا بيتحقق من ناحيتين: الأساس الأمريكي (نشر قبل ١٩٣٠، أو عمل حكومي أمريكي، أو حقوق مش متجددة)، وإن آخر مؤلف شارك في الفيلم مات قبل ١٩٧٦ فمدة الحماية المصرية كمان خلصت. الملفات من أرشيف الإنترنت وبتشتغل جوه التطبيق.</div>';
+  return h;
+}
+
+function embedId(f){
+  const m = /\/services\/img\/([^\/?#]+)/.exec(f.thumb || '');
+  return m ? m[1] : '';
+}
+function pdWatch(v){
+  setTimeout(function(){
+    try{
+      if (!document.body.contains(v)) return;
+      if (v.error || (v.readyState < 2 && v.networkState === 3)) pdFallback(v);
+    }catch(e){}
+  }, 12000);
+}
+function pdFallback(v){
+  try{
+    const id = v.getAttribute('data-embed') || '';
+    const wrap = v.parentNode;
+    if (!id || !wrap || wrap.getAttribute('data-fb')) return;
+    wrap.setAttribute('data-fb','1');
+    wrap.innerHTML = '<iframe src="https://archive.org/embed/' + id + '?autoplay=1" ' +
+      'allow="autoplay; fullscreen" allowfullscreen frameborder="0" scrolling="no" title=""></iframe>';
+    const note = document.createElement('div');
+    note.className = 'watchmeta';
+    note.innerHTML = '<span class="live">كامل</span><span>لو المشغل مش شغال، ' +
+      '<a href="https://archive.org/details/' + id + '" target="_blank" rel="noopener">افتحي الفيلم على أرشيف الإنترنت ↗</a></span>';
+    wrap.parentNode.insertBefore(note, wrap.nextSibling);
+  }catch(e){}
+}
+
+function pdPlayerView(){
+  const f = PDFILMS.filter(x => x.id === S.pdId)[0];
+  if (!f) return pdView();
+  let h = navRow(f.title, 'فيلم كامل', 'pd-back');
+  h += '<div class="player"><video src="' + f.src + '" data-embed="' + embedId(f) + '" controls playsinline preload="metadata" poster="' + f.thumb + '" onerror="pdFallback(this)" onloadstart="pdWatch(this)"></video></div>';
+  h += '<div class="watchmeta"><span class="live">كامل</span><span>الفيلم كامل، ' + f.runtime + ' دقيقة. ' + esc(f.note) + '</span></div>';
+  h += '<div class="chips" style="padding:10px 18px 0">' +
+    '<span class="chip">' + f.year + '</span>' + (f.runtime ? '<span class="chip">' + f.runtime + ' دقيقة</span>' : '') + '' +
+    '<span class="chip">أبيض وأسود</span><span class="chip">' + esc(f.cat) + '</span></div>';
+  h += '<div class="watchbar"><button class="cta ghost" data-act="pd-back">رجوع للأفلام الكاملة</button></div>';
+  return h;
+}
+
+/* ================= حالة التطبيق ================= */
+const WEEK = buildWeek();
+const S = {
+  tab:'schedule', view:'schedule', dayIdx:0,
+  filmId:null, showIdx:0, sel:new Set(), ticketRef:null, returnTo:'schedule',
+  cat:'الكل', browse:false, pdCat:'الكل', pdId:null,
+  pdSrc:'eg', egyCat:'الكل', egyId:null,
+  tickets: loadTickets()
+};
+
+/* ================= كراسي القاعة ================= */
+const ROW_LETTERS = 'ABCDEFGHIJKLMNOP';
+function layoutOf(hall){ return HALL_LAYOUT[hall] || HALL_LAYOUT['عادي']; }
+
+function seatData(f, show, iso){
+  const lay = layoutOf(show.hall);
+  const key = showKey(f, show, iso);
+  const rnd = mulberry32(hash32(key));
+  const rate = show.hall === 'VIP' ? 0.16 : (show.hall === 'IMAX' ? 0.24 : 0.22);
+  const taken = new Set();
+  // كراسي محجوزة من تذاكر المستخدمة على نفس العرض
+  S.tickets.forEach(t => {
+    if (t.filmId === f.id && t.iso === iso && t.time === show.time){
+      (t.seats || []).forEach(s => taken.add(s));
+    }
+  });
+  const rows = [];
+  for (let r=0; r<lay.rows; r++){
+    const letter = ROW_LETTERS[r];
+    const seats = [];
+    for (let c=1; c<=lay.cols; c++){
+      const id = letter + c;
+      if (!taken.has(id) && rnd() < rate) taken.add(id);
+      seats.push(id);
+    }
+    rows.push({ letter, seats });
+  }
+  // ضمان إن القاعة مش مليانة: لازم يفضل على الأقل 12 كرسي فاضي
+  let free = 0;
+  rows.forEach(r => r.seats.forEach(id => { if (!taken.has(id)) free++; }));
+  if (free < 12){
+    for (const r of rows){
+      for (const id of r.seats){
+        if (free >= 12) break;
+        if (taken.has(id) && !isMine(f, show, iso, id)){ taken.delete(id); free++; }
+      }
+    }
+  }
+  return { lay, rows, taken };
+}
+function isMine(f, show, iso, seat){
+  return S.tickets.some(t => t.filmId===f.id && t.iso===iso && t.time===show.time && (t.seats||[]).indexOf(seat) !== -1);
+}
+
+/* ================= كود التذكرة (مرسوم بالكود) ================= */
+function codeMatrix(ref){
+  const n = 25;
+  const g = Array.from({length:n}, () => new Array(n).fill(0));
+  const rnd = mulberry32(hash32('qr|' + ref));
+  const finder = (x0,y0) => {
+    for (let y=0;y<7;y++) for (let x=0;x<7;x++){
+      const on = (x===0||y===0||x===6||y===6) || (x>=2&&x<=4&&y>=2&&y<=4);
+      if (y0+y<n && x0+x<n) g[y0+y][x0+x] = on ? 1 : 0;
+    }
+    for (let y=-1;y<8;y++) for (let x=-1;x<8;x++){
+      const Y=y0+y, X=x0+x;
+      if (Y<0||X<0||Y>=n||X>=n) continue;
+      if (x===-1||y===-1||x===7||y===7) g[Y][X] = 0;
+    }
+  };
+  finder(0,0); finder(n-7,0); finder(0,n-7);
+  for (let i=8;i<n-8;i++){ g[6][i] = i%2 ? 0 : 1; g[i][6] = i%2 ? 0 : 1; }
+  for (let y=0;y<n;y++) for (let x=0;x<n;x++){
+    const inFinder = (x<8&&y<8) || (x>=n-8&&y<8) || (x<8&&y>=n-8);
+    if (inFinder || x===6 || y===6) continue;
+    g[y][x] = rnd() < 0.47 ? 1 : 0;
+  }
+  return g;
+}
+function codeHTML(ref){
+  const g = codeMatrix(ref);
+  let out = '';
+  for (let y=0;y<25;y++) for (let x=0;x<25;x++) out += g[y][x] ? '<i class="on"></i>' : '<i></i>';
+  return '<div class="qr" role="img" aria-label="كود الحجز '+esc(ref)+'">' + out + '</div>';
+}
+
+/* ================= عناصر مشتركة ================= */
+function toast(msg){
+  const box = document.getElementById('toast');
+  box.innerHTML = '<div>' + esc(msg) + '</div>';
+  const el = box.firstChild;
+  requestAnimationFrame(() => el.classList.add('show'));
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.classList.remove('show'); }, 2400);
+}
+function go(view, opts){
+  S.view = view;
+  if (opts) Object.assign(S, opts);
+  render();
+  window.scrollTo({ top:0, behavior:'instant' in window ? 'instant' : 'auto' });
+}
+function backIcon(){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="#e7eaf1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+}
+function navRow(title, sub, act, actData){
+  return '<div class="navrow">' +
+    '<button class="back" data-act="' + act + '" ' + (actData ? 'data-'+actData.split('=')[0]+'="'+actData.split('=')[1]+'"' : '') + ' aria-label="رجوع">' + backIcon() + '</button>' +
+    '<div style="flex:1;min-width:0"><div class="ttl">' + esc(title) + '</div><div class="sub">' + esc(sub) + '</div></div>' +
+  '</div>';
+}
+function freeNote(){
+  return '<div class="freenote">' +
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#7fd3a4" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>' +
+    '<div><b>مفيش دفع ومفيش بيانات كارت.</b> دي نسخة تجريبية من الحجز — التذكرة بتتولد على الجهاز وبتتخزن فيه بس.</div>' +
+  '</div>';
+}
+
+/* ================= الشاشات ================= */
+function renderTabs(){
+  const n = S.tickets.length;
+  document.getElementById('tabs').innerHTML =
+    '<button class="tab ' + (S.tab === 'schedule' ? 'on' : '') + '" data-act="tab" data-tab="schedule">البرنامج</button>' +
+    '<button class="tab ' + (S.tab === 'pd' ? 'on' : '') + '" data-act="tab" data-tab="pd">أفلام كاملة</button>' +
+    '<button class="tab ' + (S.tab === 'tickets' ? 'on' : '') + '" data-act="tab" data-tab="tickets">تذاكري' +
+      (n ? '<span class="count">' + n + '</span>' : '') + '</button>';
+}
+
+const CATS = ['الكل','مصري','أكشن','خيال علمي','أنيميشن','كلاسيكي','دراما','رومانسي','عائلي'];
+
+function filtersHTML(){
+  let h = '<div class="filters">';
+  h += '<div class="filterrow">' +
+    '<button class="fbtn ' + (!S.browse ? 'on' : '') + '" data-act="mode" data-mode="day">برنامج اليوم</button>' +
+    '<button class="fbtn ' + (S.browse ? 'on' : '') + '" data-act="mode" data-mode="all">كل الأفلام</button>' +
+  '</div>';
+  h += '<div class="filterrow">' + CATS.map(c =>
+    '<button class="fbtn ' + (S.cat === c ? 'on' : '') + '" data-act="cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
+  h += '</div>';
+  return h;
+}
+
+function scheduleView(){
+  const d = WEEK[S.dayIdx];
+  const all = S.browse ? FILMS.slice() : filmsOn(d.wd);
+  const list = all.filter(f => S.cat === 'الكل' || f.cat === S.cat);
+  let html = '';
+  if (!S.browse){
+  html += '<div class="week-wrap"><div class="week" id="week">';
+  WEEK.forEach((w, i) => {
+    const has = filmsOn(w.wd).length > 0;
+    html += '<button class="day ' + (i === S.dayIdx ? 'on' : '') + (w.today ? ' today' : '') + (has ? ' has' : '') +
+      '" data-act="day" data-i="' + i + '">' +
+      '<span class="wd">' + WD_SHORT[w.wd] + '</span>' +
+      '<span class="dn">' + w.day + '</span>' +
+      '<span class="dot"></span>' +
+    '</button>';
+  });
+  html += '</div></div>';
+  }
+  html += filtersHTML();
+
+  html += '<div class="sect"><h2>' +
+    (S.browse ? 'كل الأفلام' + (S.cat !== 'الكل' ? ' · ' + esc(S.cat) : '')
+              : (d.today ? 'النهارده · ' : '') + WD_LONG[d.wd] + ' ' + d.day + ' ' + d.month) +
+    '</h2><span class="sub">' + list.length + ' فيلم</span></div>';
+
+  if (!list.length && S.cat !== 'الكل'){
+    html += '<div class="empty"><div class="ic">🎬</div><h3>مفيش ' + esc(S.cat) + ' النهاردة</h3>' +
+      '<p>التصنيف ده مش موجود في ' + (S.browse ? 'القايمة' : 'اليوم ده') + '. شوفي كل التصنيفات.</p>' +
+      '<button class="cta" data-act="cat" data-cat="الكل">شوفي كل التصنيفات</button></div>';
+  } else if (!list.length){
+    let next = -1;
+    for (let i=1;i<7;i++){ const k = (S.dayIdx + i) % 7; if (filmsOn(WEEK[k].wd).length){ next = k; break; } }
+    html += '<div class="empty"><div class="ic">🎬</div><h3>مفيش عروض في اليوم ده</h3>' +
+      '<p>البرنامج فاضي هنا. جرّبي يوم تاني من الشريط فوق.</p>' +
+      (next >= 0 ? '<button class="cta" data-act="day" data-i="' + next + '">أقرب يوم فيه عروض</button>' : '') +
+    '</div>';
+  } else {
+    html += '<div class="films">';
+    list.forEach(f => {
+      html += '<article class="film">' +
+        '<div class="posterhit" data-act="film" data-id="' + f.id + '" role="button" tabindex="0" aria-label="تفاصيل ' + esc(f.title) + '">' + posterHTML(f) +
+          (f.trailer || f.video ? '<button class="playbtn big" data-act="watch" data-id="' + f.id + '" data-from="card" aria-label="شوفي إعلان ' + esc(f.title) + '"><svg viewBox="0 0 24 24" fill="#f7dda2"><path d="M8 5v14l11-7z"/></svg></button>' : '') +
+        '</div>' +
+        '<div class="finfo">' +
+          '<button data-act="film" data-id="' + f.id + '" style="text-align:right;padding:0">' +
+            '<div class="ftitle">' + esc(f.title) + '</div>' +
+            '<div class="fsub">' + esc(f.titleEn) + '</div>' +
+          '</button>' +
+          '<div class="chips">' +
+            '<span class="chip age ' + (parseInt(f.age.replace(/\D/g,''),10) >= 16 ? 'big' : '') + '">' + esc(f.age) + '</span>' +
+            '<span class="chip">' + f.year + '</span>' +
+            '' + (f.runtime ? '<span class="chip">' + f.runtime + ' دقيقة</span>' : '') + '' +
+            '<span class="chip playchip">' + (f.video ? '▶ إعلان' : (f.trailer && f.trailer.id ? '▶ إعلان على يوتيوب' : esc(f.lang))) + '</span>' +
+          '</div>' +
+          '<div class="genres">' + f.genres.map(esc).join(' · ') + '</div>' +
+          '<div class="times">' + (playsOnDay(f, S.dayIdx)
+            ? f.shows.map((sh, si) =>
+                '<button class="time" data-act="show" data-id="' + f.id + '" data-si="' + si + '">' + sh.time +
+                  '<span class="hall">' + esc(sh.hall) + '</span></button>').join('')
+            : (() => { const k = nextShowIdx(f); if (k < 0) return '<span class="nextshow">مفيش عروض</span>';
+                return '<span class="nextshow">أقرب عرض · ' + WD_LONG[WEEK[k].wd] + ' ' + WEEK[k].day + ' ' + WEEK[k].month + ' — ' +
+                  f.shows.map(sh => sh.time).join(' · ') + '</span>'; })()) +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    });
+    html += '</div>';
+    html += freeNote();
+    html += '<div class="footnote">اللي بيتشغل في التطبيق هو الإعلان الرسمي لكل فيلم، مش الفيلم كامل.<br>البوسترات من ويكيبيديا، والإعلانات من أرشيف الإنترنت ويوتيوب. الأوقات والقاعات افتراضية، وتبديل الأفلام سهل من أعلى الملف.</div>';
+  }
+  return html;
+}
+
+function filmView(){
+  const f = filmById(S.filmId);
+  if (!f) return scheduleView();
+  const d = WEEK[S.dayIdx];
+  const playsToday = f.days.indexOf(d.wd) !== -1;
+  let html = navRow(f.title, 'تفاصيل العرض وتذاكر اليوم', 'back-schedule');
+  html += '<div class="sheet-head">' + posterHTML(f) +
+    '<div class="meta">' +
+      '<div><div class="ftitle" style="font-size:19px">' + esc(f.title) + '</div>' +
+      '<div class="fsub">' + esc(f.titleEn) + '</div></div>' +
+      '<div class="chips">' +
+        '<span class="chip age">' + esc(f.age) + '</span>' +
+        '<span class="chip">' + f.year + '</span>' +
+        '' + (f.runtime ? '<span class="chip">' + f.runtime + ' دقيقة</span>' : '') + '' +
+        '<span class="chip">' + esc(f.lang) + '</span>' +
+      '</div>' +
+      '<div class="genres">' + f.genres.map(esc).join(' · ') + '</div>' +
+    '</div>' +
+  '</div>';
+  html += '<div class="synopsis">' + esc(f.synopsis) + '</div>';
+  if (f.trailer || f.video){
+    html += '<div style="padding:0 18px 14px">' + (f.video
+      ? '<button class="cta wide" data-act="watch" data-id="' + f.id + '" data-from="film">' +
+        '<svg viewBox="0 0 24 24" fill="#191306" style="width:16px;height:16px;vertical-align:-3px;margin-inline-end:6px"><path d="M8 5v14l11-7z"/></svg>شوفي الإعلان</button>'
+      : '<a class="cta wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" ' +
+        'href="https://www.youtube.com/watch?v=' + f.trailer.id + '">شوفي الإعلان على يوتيوب ↗</a>') + '</div>';
+  }
+  html += '<div class="sect"><h2>عروض ' + WD_LONG[d.wd] + ' ' + d.day + ' ' + d.month + '</h2>' +
+    '<span class="sub">' + (playsToday ? f.shows.length + ' عرض' : 'مش بيعرض') + '</span></div>';
+  if (playsToday){
+    html += '<div class="showlist">' + f.shows.map((sh, si) =>
+      '<div class="showrow">' +
+        '<div class="t">' + sh.time + '</div>' +
+        '<div class="mid"><div class="sc">' + esc(sh.screen) + '</div>' +
+          '<div class="hl">' + esc(sh.hall) + ' · ' + (layoutOf(sh.hall).rows * layoutOf(sh.hall).cols) + ' كرسي</div></div>' +
+        '<button class="go" data-act="show" data-id="' + f.id + '" data-si="' + si + '">اختاري كراسي</button>' +
+      '</div>').join('') + '</div>';
+  } else {
+    const nk = nextShowIdx(f);
+    html += '<div class="empty"><div class="ic">📅</div><h3>الفيلم مش في برنامج اليوم ده</h3>' +
+      '<p>أيام العرض: ' + f.days.map(x => WD_LONG[x]).join(' · ') + '</p>' +
+      (nk >= 0 ? '<button class="cta" data-act="day" data-i="' + nk + '">أقرب عرض · ' + WD_LONG[WEEK[nk].wd] + ' ' + WEEK[nk].day + ' ' + WEEK[nk].month + '</button>' : '') +
+      '<div style="height:8px"></div>' +
+      '<button class="cta ghost" data-act="back-schedule">شوفي برنامج اليوم</button></div>';
+  }
+  html += freeNote();
+  return html;
+}
+
+function seatsView(){
+  const f = filmById(S.filmId);
+  if (!f) return scheduleView();
+  const sh = f.shows[S.showIdx];
+  if (!sh) return scheduleView();
+  const d = WEEK[S.dayIdx];
+  const data = seatData(f, sh, d.iso);
+  const half = Math.floor(data.lay.cols / 2);
+  let rowsHTML = '';
+  data.rows.forEach(r => {
+    const left = r.seats.slice(0, half), right = r.seats.slice(half);
+    const seatBtn = id => {
+      const occ = data.taken.has(id), sel = S.sel.has(id);
+      const cls = occ ? 'occ' : (sel ? 'sel' : 'free');
+      return '<button class="seat ' + cls + '" data-act="seat" data-seat="' + id + '" ' +
+        (occ ? 'disabled aria-disabled="true" ' : '') +
+        'aria-label="كرسي ' + id + ' ' + (occ ? 'محجوز' : sel ? 'مختار' : 'متاح') + '"></button>';
+    };
+    rowsHTML += '<div class="srow">' +
+      '<span class="rl">' + r.letter + '</span>' +
+      '<div class="g g1" style="--n1:' + left.length + '">' + left.map(seatBtn).join('') + '</div>' +
+      '<div class="aisle"></div>' +
+      '<div class="g g2" style="--n2:' + right.length + '">' + right.map(seatBtn).join('') + '</div>' +
+      '<span class="rl">' + r.letter + '</span>' +
+    '</div>';
+  });
+
+  const selArr = sortedSeats([...S.sel]);
+  let html = navRow(f.title, WD_LONG[d.wd] + ' ' + d.day + ' ' + d.month + ' · ' + sh.time + ' · ' + sh.screen, 'back-film');
+  html += '<div class="screen-arc"></div><div class="screen-lbl">الشاشة</div>';
+  html += '<div class="seatwrap">' + rowsHTML + '</div>';
+  html += '<div class="legend"><span><i class="l1"></i>متاح</span><span><i class="l2"></i>مختار</span><span><i class="l3"></i>محجوز</span></div>';
+  html += '<div style="text-align:center;font-size:11px;color:#6d7484;padding:6px 18px 0">' +
+    (data.lay.rows * data.lay.cols - data.taken.size) + ' كرسي فاضي · أقصى ' + MAX_SEATS + ' كراسي للحجز الواحد</div>';
+  html += '<div class="bar">' +
+    '<div class="selinfo"><div class="n" id="selN">' + (selArr.length ? selArr.length + ' كرسي مختار' : 'اختاري الكراسي') + '</div>' +
+      '<div class="s" id="selS">' + (selArr.length ? selArr.join('، ') : 'اضغطي على كرسي عشان تختاريه') + '</div></div>' +
+    '<button class="cta" id="confirmBtn" data-act="confirm" ' + (selArr.length ? '' : 'disabled') + '>تأكيد الحجز</button>' +
+  '</div>';
+  html += '<div style="text-align:center;font-size:10.5px;color:#4d5464;padding:8px 18px 0">حجز تجريبي — مفيش دفع ولا بيانات كارت</div>';
+  return html;
+}
+
+function ticketView(){
+  const t = S.tickets.filter(x => x.ref === S.ticketRef)[0];
+  if (!t) return ticketsView();
+  const f = filmById(t.filmId);
+  const backTo = S.returnTo === 'tickets' ? 'tickets' : 'schedule';
+  let html = navRow('تذكرتك', 'اعرضها على البوابة', backTo === 'tickets' ? 'back-tickets' : 'back-schedule');
+  html += '<div class="ticket">' +
+    '<div class="top-strip"></div>' +
+    '<div class="tk-head">' + (f ? posterHTML(f) : '') +
+      '<div class="tt"><h3>' + esc(t.title) + '</h3>' +
+        '<div class="sub">' + esc(t.titleEn || '') + '</div>' +
+        '<div style="margin-top:7px"><span class="tk-status">مؤكد</span></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tk-grid">' +
+      '<div class="tk-cell"><div class="k">التاريخ</div><div class="v">' + esc(t.dayLabel) + '</div></div>' +
+      '<div class="tk-cell"><div class="k">الوقت</div><div class="v mono">' + esc(t.time) + '</div></div>' +
+      '<div class="tk-cell"><div class="k">القاعة</div><div class="v">' + esc(t.screen) + '</div></div>' +
+      '<div class="tk-cell"><div class="k">نوع الشاشة</div><div class="v">' + esc(t.hall) + '</div></div>' +
+      '<div class="tk-cell" style="grid-column:1 / -1"><div class="k">الكراسي</div><div class="v">' + esc(t.seats.join(' · ')) + '</div></div>' +
+    '</div>' +
+    '<div class="perf"></div>' +
+    '<div class="tk-code">' +
+      codeHTML(t.ref) +
+      '<div class="code-side">' +
+        '<div class="lbl">رقم الحجز</div>' +
+        '<div class="ref">' + esc(t.ref) + '</div>' +
+        '<div class="note">امسكي التذكرة دي على البوابة. الكود مرسوم بالكود نفسه، مش صورة.</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="tk-actions">' +
+      (function(){ const tf = filmById(t.filmId);
+        if (tf && !tf.video && tf.trailer && tf.trailer.id)
+          return '<a class="cta wide" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + tf.trailer.id + '">شوفي الإعلان على يوتيوب ↗</a>';
+        return '<button class="cta wide" data-act="watch" data-id="' + esc(t.filmId) + '" data-from="ticket">' +
+          '<svg viewBox="0 0 24 24" fill="#191306" style="width:16px;height:16px;vertical-align:-3px;margin-inline-end:6px"><path d="M8 5v14l11-7z"/></svg>شوفي الإعلان' +
+        '</button>'; })() +
+      '<button class="cta ghost" data-act="cancel" data-ref="' + esc(t.ref) + '">إلغاء التذكرة</button>' +
+      '<button class="cta ghost" data-act="' + (backTo === 'tickets' ? 'back-tickets' : 'back-schedule') + '">رجوع</button>' +
+    '</div>' +
+  '</div>';
+  html += '<div class="freenote" style="margin-top:14px">' +
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#7fd3a4" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>' +
+    '<div><b>مفيش دفع.</b> التذكرة محفوظة على الجهاز وهتفضل موجودة لو قفلتي الملف وفتحتيه تاني.</div></div>';
+  return html;
+}
+
+function playerView(){
+  const f = filmById(S.filmId);
+  if (!f) return scheduleView();
+  const d = WEEK[S.dayIdx];
+  const backAct = S.returnTo === 'ticket' ? 'back-ticket' : (S.returnTo === 'card' ? 'back-schedule' : 'back-film');
+  const hasVideo = !!(f.video || (f.trailer && f.trailer.id));
+  let html = navRow(f.title, hasVideo ? 'الإعلان الرسمي' : 'مفيش فيديو لسه', backAct);
+  html += f.video ? ('<div class="player">' + playerHTML(f) + '</div>') : ytCardHTML(f);
+  if (hasVideo){
+    html += '<div class="watchmeta"><span class="live">إعلان</span><span>' +
+      (f.video
+        ? ('اللي شغال هنا <b>الإعلان الرسمي</b> للفيلم، مش الفيلم كامل. <span id="vdur"></span>' +
+           (f.trailer && f.trailer.channel ? 'الإعلان من ' + esc(f.trailer.channel) + '.' : ''))
+        : ('إعلان <b>' + esc(f.title) + '</b> الرسمي بيتفتح على يوتيوب' +
+           (f.trailer && f.trailer.channel ? ' (قناة ' + esc(f.trailer.channel) + ')' : '') + '.')) +
+      '</span></div>';
+  }
+  html += '<div class="chips" style="padding:10px 18px 0">' +
+    '<span class="chip age">' + esc(f.age) + '</span>' +
+    '<span class="chip">' + f.year + '</span>' +
+    '' + (f.runtime ? '<span class="chip">' + f.runtime + ' دقيقة</span>' : '') + '' +
+    '<span class="chip">' + esc(f.lang) + '</span>' +
+  '</div>';
+  html += '<div class="synopsis">' + esc(f.synopsis) + '</div>';
+  html += '<div class="watchbar">' +
+    '<button class="cta" data-act="back-film">شوفي المواعيد</button>' +
+    '<button class="cta ghost" data-act="' + backAct + '">رجوع</button>' +
+  '</div>';
+
+  return html;
+}
+
+function ticketsView(){
+  if (!S.tickets.length){
+    return '<div class="sect" style="padding-top:18px"><h2>تذاكري</h2></div>' +
+      '<div class="empty"><div class="ic">🎟️</div><h3>مفيش تذاكر لسه</h3>' +
+      '<p>اختاري فيلم من البرنامج، بعدين وقت العرض، وبعدها الكراسي.<br>التذكرة هتظهر هنا وهتفضل محفوظة.</p>' +
+      '<button class="cta" data-act="tab" data-tab="schedule">شوفي البرنامج</button></div>';
+  }
+  let html = '<div class="sect" style="padding-top:18px"><h2>تذاكري</h2><span class="sub">' + S.tickets.length + ' تذكرة محفوظة</span></div>';
+  html += '<div class="tk-list">';
+  S.tickets.forEach(t => {
+    const f = filmById(t.filmId);
+    html += '<button class="mini" data-act="open-ticket" data-ref="' + esc(t.ref) + '">' +
+      (f ? posterHTML(f) : '') +
+      '<div class="m-body">' +
+        '<h4>' + esc(t.title) + '</h4>' +
+        '<div class="line">' + esc(t.dayLabel) + ' · ' + esc(t.time) + ' · ' + esc(t.screen) + '</div>' +
+        '<div class="seats">كراسي: ' + esc(t.seats.join('، ')) + '</div>' +
+      '</div>' +
+      '<div class="m-ref">' + esc(t.ref) + '</div>' +
+    '</button>';
+  });
+  html += '</div>';
+  html += freeNote();
+  return html;
+}
+
+/* ================= رسم ================= */
+function render(){
+  renderTabs();
+  const main = document.getElementById('main');
+  if (S.view === 'seats') main.innerHTML = seatsView();
+  else if (S.view === 'film') main.innerHTML = filmView();
+  else if (S.view === 'ticket') main.innerHTML = ticketView();
+  else if (S.view === 'player') main.innerHTML = playerView();
+  else if (S.view === 'pdplayer') main.innerHTML = pdPlayerView();
+  else if (S.view === 'egyplayer') main.innerHTML = egyPlayerView();
+  else if (S.tab === 'pd') main.innerHTML = (S.pdSrc === 'eg' ? egyView() : pdView());
+  else if (S.tab === 'tickets') main.innerHTML = ticketsView();
+  else main.innerHTML = scheduleView();
+  if (S.view === 'player'){
+    const v = main.querySelector('.player video');
+    if (v){
+      const fill = () => {
+        const el = document.getElementById('vdur');
+        if (el && v.duration && isFinite(v.duration) && v.duration > 0){
+          el.textContent = 'طوله ' + fmtDur(v.duration) + '. ';
+        }
+      };
+      v.addEventListener('loadedmetadata', fill);
+      fill();
+    }
+  }
+  if (S.view === 'schedule' && S.tab === 'schedule'){
+    const w = document.getElementById('week');
+    const el = w && w.children[S.dayIdx];
+    if (el && el.scrollIntoView) el.scrollIntoView({ inline:'center', block:'nearest' });
+  }
+}
+
+/* ================= أحداث ================= */
+function sortedSeats(arr){
+  return arr.slice().sort((a,b) => {
+    const ra = a.charCodeAt(0), rb = b.charCodeAt(0);
+    if (ra !== rb) return ra - rb;
+    return parseInt(a.slice(1),10) - parseInt(b.slice(1),10);
+  });
+}
+function makeRef(){
+  const A = 'ACDEFGHJKLMNPQRTUVWXY34679';
+  let s = '';
+  do {
+    s = '';
+    for (let i=0;i<6;i++) s += A[Math.floor(Math.random()*A.length)];
+  } while (S.tickets.some(t => t.ref === 'NL-' + s));
+  return 'NL-' + s;
+}
+
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.getAttribute('data-act');
+
+  if (act === 'tab'){
+    const tab = el.getAttribute('data-tab');
+    S.tab = tab; S.view = 'schedule';
+    if (tab === 'schedule' && S.dayIdx == null) S.dayIdx = 0;
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+  if (act === 'day'){
+    S.dayIdx = parseInt(el.getAttribute('data-i'),10) || 0;
+    render();
+    return;
+  }
+  if (act === 'film'){
+    S.filmId = el.getAttribute('data-id');
+    S.view = 'film';
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+  if (act === 'show'){
+    const fid0 = el.getAttribute('data-id');
+    const f0 = filmById(fid0);
+    if (f0 && !playsOnDay(f0, S.dayIdx)) return;
+    S.filmId = fid0;
+    S.showIdx = parseInt(el.getAttribute('data-si'),10) || 0;
+    S.sel = new Set();
+    S.view = 'seats';
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+  if (act === 'pd-film'){ S.pdId = el.getAttribute('data-id'); S.view = 'pdplayer'; render(); window.scrollTo(0,0); return; }
+  if (act === 'pd-back'){ S.view = 'schedule'; S.tab = 'pd'; S.pdSrc = 'pd'; render(); window.scrollTo(0,0); return; }
+  if (act === 'pd-src'){ S.pdSrc = el.getAttribute('data-src') === 'pd' ? 'pd' : 'eg'; S.view = 'schedule'; S.tab = 'pd'; render(); window.scrollTo(0,0); return; }
+  if (act === 'egy-film'){ S.egyId = el.getAttribute('data-id'); S.view = 'egyplayer'; render(); window.scrollTo(0,0); return; }
+  if (act === 'egy-back'){ S.view = 'schedule'; S.tab = 'pd'; S.pdSrc = 'eg'; render(); window.scrollTo(0,0); return; }
+  if (act === 'egy-cat'){ S.egyCat = el.getAttribute('data-cat') || 'الكل'; render(); return; }
+  if (act === 'pd-cat'){ S.pdCat = el.getAttribute('data-cat') || 'الكل'; render(); return; }
+  if (act === 'mode'){ S.browse = el.getAttribute('data-mode') === 'all'; render(); window.scrollTo(0,0); return; }
+  if (act === 'cat'){ S.cat = el.getAttribute('data-cat') || 'الكل'; render(); return; }
+  if (act === 'watch'){
+    S.filmId = el.getAttribute('data-id');
+    S.returnTo = el.getAttribute('data-from') || 'film';
+    S.view = 'player';
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+  if (act === 'back-ticket'){ S.view = 'ticket'; render(); window.scrollTo(0,0); return; }
+  if (act === 'back-film'){ S.view = 'film'; render(); window.scrollTo(0,0); return; }
+  if (act === 'back-schedule'){ S.view = 'schedule'; S.tab = 'schedule'; render(); window.scrollTo(0,0); return; }
+  if (act === 'back-tickets'){ S.view = 'schedule'; S.tab = 'tickets'; render(); window.scrollTo(0,0); return; }
+
+  if (act === 'seat'){
+    const id = el.getAttribute('data-seat');
+    if (S.sel.has(id)) S.sel.delete(id);
+    else {
+      if (S.sel.size >= MAX_SEATS){ toast('أقصى ' + MAX_SEATS + ' كراسي في الحجز الواحد'); return; }
+      S.sel.add(id);
+    }
+    // تحديث سريع بدون إعادة رسم كامل
+    el.classList.toggle('sel', S.sel.has(id));
+    el.classList.toggle('free', !S.sel.has(id));
+    el.setAttribute('aria-label', 'كرسي ' + id + ' ' + (S.sel.has(id) ? 'مختار' : 'متاح'));
+    const arr = sortedSeats([...S.sel]);
+    const n = document.getElementById('selN'), s = document.getElementById('selS'), b = document.getElementById('confirmBtn');
+    if (n) n.textContent = arr.length ? arr.length + ' كرسي مختار' : 'اختاري الكراسي';
+    if (s) s.textContent = arr.length ? arr.join('، ') : 'اضغطي على كرسي عشان تختاريه';
+    if (b) b.disabled = arr.length === 0;
+    return;
+  }
+
+  if (act === 'confirm'){
+    const f = filmById(S.filmId);
+    if (!f) return;
+    const sh = f.shows[S.showIdx];
+    const d = WEEK[S.dayIdx];
+    if (!sh) return;
+    if (!S.sel.size){ toast('اختاري كرسي الأول'); return; }
+    const fresh = seatData(f, sh, d.iso);
+    const chosen = sortedSeats([...S.sel]);
+    const clash = chosen.filter(id => fresh.taken.has(id) && !isMine(f, sh, d.iso, id));
+    if (clash.length){
+      S.sel = new Set(chosen.filter(id => clash.indexOf(id) === -1));
+      render();
+      toast('الكراسي ' + clash.join('، ') + ' اتحجزت حالًا — اختاري غيرها');
+      return;
+    }
+    const t = {
+      ref: makeRef(), filmId: f.id, title: f.title, titleEn: f.titleEn,
+      iso: d.iso, dayLabel: WD_LONG[d.wd] + '، ' + d.day + ' ' + d.month,
+      time: sh.time, screen: sh.screen, hall: sh.hall,
+      seats: chosen, created: Date.now()
+    };
+    S.tickets.unshift(t);
+    persist();
+    S.sel = new Set();
+    S.ticketRef = t.ref;
+    S.returnTo = 'schedule';
+    S.view = 'ticket';
+    render();
+    window.scrollTo(0,0);
+    toast('تم الحجز · ' + t.ref);
+    return;
+  }
+
+  if (act === 'open-ticket'){
+    S.ticketRef = el.getAttribute('data-ref');
+    S.returnTo = 'tickets';
+    S.view = 'ticket';
+    render();
+    window.scrollTo(0,0);
+    return;
+  }
+
+  if (act === 'cancel'){
+    const ref = el.getAttribute('data-ref');
+    if (el.getAttribute('data-armed') === '1'){
+      S.tickets = S.tickets.filter(t => t.ref !== ref);
+      persist();
+      S.returnTo = 'tickets';
+      S.view = 'schedule'; S.tab = 'tickets';
+      render();
+      window.scrollTo(0,0);
+      toast('اتلغت التذكرة والكراسي رجعت متاحة');
+    } else {
+      el.setAttribute('data-armed','1');
+      el.textContent = 'متأكدة؟ اضغطي تاني';
+      setTimeout(() => {
+        if (el && el.getAttribute('data-armed') === '1'){
+          el.removeAttribute('data-armed');
+          el.textContent = 'إلغاء التذكرة';
+        }
+      }, 3500);
+    }
+    return;
+  }
+});
+
+render();
+</script>
+<script>
+(function(){
+  if (window.__gridoraBack) return; window.__gridoraBack = 1;
+  var G = "/";
+  function back(){
+    try { if (window.opener && !window.opener.closed) { window.close(); } } catch(e){}
+    setTimeout(function(){ if (!window.closed) { location.href = G; } }, 160);
+  }
+  function mount(){
+    if (document.getElementById("gridora-back")) return;
+    var b = document.createElement("button");
+    b.id = "gridora-back"; b.type = "button"; b.dir = "rtl";
+    b.textContent = "\uD83C\uDFD9\uFE0F \u0627\u0631\u062C\u0639\u064A \u0644\u0644\u0639\u0628\u0629";
+    b.setAttribute("aria-label", "back to the game");
+    b.style.cssText = "position:fixed;left:10px;top:10px;z-index:2147483647;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.92);color:#dcfff6;font:800 14px/1 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;box-shadow:0 10px 22px -12px #000;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation";
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); back(); });
+    (document.documentElement || document.body).appendChild(b);
+  }
+  mount();
+  document.addEventListener("DOMContentLoaded", mount);
+  window.addEventListener("load", mount);
+  setInterval(mount, 800);
+})();
+</script><script>
+(function(){
+  const test=()=>{
+    const el=document.querySelector("#main article");
+    if(!el || !el.getClientRects().length || el.getBoundingClientRect().width<1) return false;
+    const st=getComputedStyle(el); if(st.visibility==='hidden'||Number(st.opacity)<.94)return false;
+    if(el.tagName==='CANVAS'){
+      const ctx=el.getContext('2d'); if(!ctx)return false;
+      const d=ctx.getImageData(0,0,el.width,el.height).data;
+      for(let i=0;i<d.length;i+=4)if(d[i+3] && d[i]+d[i+1]+d[i+2]>35) return true;
+      return false;
+    }
+    return true;
+  };
+  const fail=()=>__grVenue.fail(()=>location.reload(),__grBackToCity);
+  const started=performance.now();
+  const probe=()=>{
+    if(__grVenueError){fail();return;}
+    try{if(test()){GridoraLoading.paint(()=>__grVenueError?fail():__grVenue.ready());return;}}
+    catch(e){console.error('Gridora venue readiness failed',e);fail();return;}
+    if(performance.now()-started>10000){fail();return;} requestAnimationFrame(probe);
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',probe,{once:true});else probe();
+})();
+</script></body>
+</html>

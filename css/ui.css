@@ -9,15 +9,16 @@
 
 /* ---------- surfaces ---------- */
 .gr-card{
-  background:var(--gr-surface)!important;
-  border:1px solid var(--gr-line)!important;
-  border-radius:var(--r-lg)!important;
-  box-shadow:var(--sh-2);
-  padding:var(--sp-4)!important;
+  background:linear-gradient(180deg,rgba(19,26,37,.98) 0%,rgba(12,17,26,.98) 100%)!important;
+  border:1px solid rgba(127,214,196,.24)!important;
+  border-radius:20px!important;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04) inset!important;
+  padding:20px!important;
   color:var(--gr-text)!important;
   font-family:var(--font-text)!important;
+  gap:12px;
 }
-.gr-backdrop{backdrop-filter:blur(2px)}
+.gr-backdrop{backdrop-filter:blur(6px)!important;background:rgba(4,8,16,.62)!important}
 
 /* ---------- type ---------- */
 .gr-title,.gr-card b,.gr-card strong{
@@ -120,17 +121,27 @@ button.gr-chip[aria-pressed="true"],button.gr-chip.gr-on{
 
 /* boot splash */
 #boot{
-  background:radial-gradient(ellipse at 50% 40%,#12222A 0%,#0A0D13 70%)!important;
+  background:radial-gradient(ellipse at 50% 45%,#132060 0%,#0A1040 55%,#060a26 100%)!important;
   font:0/0 a!important;display:grid!important;place-items:center!important;
+  transition:opacity .45s ease,visibility .45s ease;
 }
-#boot .gr-boot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
-#boot .gr-wordmark{font-size:clamp(34px,11vw,52px);line-height:1}
-#boot .gr-boot-sub{font-family:var(--font-text);font-size:var(--fs-sm);color:var(--gr-text-3);letter-spacing:.04em}
+#boot.gr-boot-hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#boot .gr-boot{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px;text-align:center}
+#boot .gr-boot-logo{width:min(82vw,480px);height:auto;display:block;mix-blend-mode:lighten;filter:drop-shadow(0 0 28px rgba(70,130,255,.22))}
+#boot .gr-boot-sub{font-family:var(--font-text);font-size:var(--fs-sm);font-weight:700;color:#c9d6ff;letter-spacing:.02em;line-height:1.5}
+#boot .gr-boot-bar{width:min(200px,58vw);height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+#boot .gr-boot-bar > span{position:absolute;inset-block:0;width:42%;border-radius:99px;background:linear-gradient(90deg,#3b82f6,#ffffff,#f97316);animation:gr-boot-slide 1.15s ease-in-out infinite}
+@keyframes gr-boot-slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){#boot .gr-boot-bar > span{animation:none;width:60%;transform:translateX(35%)}}
 
-/* ---------- scrollbars ---------- */
-.gr-card *{scrollbar-width:thin;scrollbar-color:var(--gr-line) transparent}
-.gr-card ::-webkit-scrollbar{width:8px;height:8px}
-.gr-card ::-webkit-scrollbar-thumb{background:var(--gr-line);border-radius:var(--r-pill)}
+/* ---------- scrollbars (global sleek dark theme) ---------- */
+*{scrollbar-width:thin;scrollbar-color:rgba(127,214,196,.34) transparent}
+*::-webkit-scrollbar{width:6px;height:6px}
+*::-webkit-scrollbar-track{background:transparent;margin:4px 0}
+*::-webkit-scrollbar-thumb{background:rgba(127,214,196,.28);border-radius:99px;transition:background .15s}
+*::-webkit-scrollbar-thumb:hover{background:rgba(127,214,196,.55)}
+*::-webkit-scrollbar-corner{background:transparent}
+.gr-card,.sh-menu,.sh-ask{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
 /* colour swatches keep their own fill */
 button.gr-btn[data-gr-btn="swatch"]{
@@ -166,7 +177,53 @@ body:has(.gr-backdrop) > :is(button[data-grm-open],button[data-ride],button[data
 .gr-map-root .gr-map-actions button{height:auto;padding:var(--sp-1) var(--sp-2);line-height:1.3}
 
 
-/* Shop UI above the stage, but below the menu when the menu is open. */
+/* Shop UI: responsive placement that NEVER covers the bottom dialogue box,
+   the left icon rail, or the shopkeeper character. */
+#r.sh-desk .sh-menu{
+  position:fixed!important;
+  top:64px!important;
+  left:62px!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:min(400px,calc(100vw - 440px))!important;
+  max-height:calc(100dvh - 252px)!important;
+  overflow-y:auto!important;
+  margin:0!important;
+  z-index:32!important;
+  background:rgba(14,19,28,0.95)!important;
+  border:1px solid rgba(127,214,196,0.24)!important;
+  border-radius:16px!important;
+  box-shadow:0 18px 42px -18px rgba(0,0,0,0.85)!important;
+  backdrop-filter:blur(10px);
+  box-sizing:border-box!important;
+}
+#r.sh-desk .sh-ask{
+  position:fixed!important;
+  right:14px!important;
+  left:auto!important;
+  top:64px!important;
+  bottom:auto!important;
+  transform:none!important;
+  width:min(340px,36vw)!important;
+  max-height:calc(100dvh - 252px)!important;
+  overflow-y:auto!important;
+  margin:0!important;
+  z-index:34!important;
+  background:rgba(14,19,28,0.93)!important;
+  border:1px solid rgba(127,214,196,0.28)!important;
+  border-radius:16px!important;
+  padding:10px!important;
+  box-shadow:0 18px 42px -18px rgba(0,0,0,0.85)!important;
+  backdrop-filter:blur(10px);
+  box-sizing:border-box!important;
+}
+#r.sh-desk .sh-ask [data-out]{
+  max-height:150px;
+  overflow-y:auto;
+  white-space:pre-line;
+  font-size:14px!important;
+  line-height:1.65!important;
+}
 #r .sh-menu{z-index:32!important}
 #r .sh-ask > div:last-child{
   color:var(--gr-text-2)!important;background:var(--gr-surface);
@@ -175,4 +232,66 @@ body:has(.gr-backdrop) > :is(button[data-grm-open],button[data-ride],button[data
 #r .sh-sound button[data-mus]{padding:0!important}
 .gr-map-root .gr-map-zoom button{min-width:var(--tap);min-height:var(--tap)}
 
-#r .sh-menu button:is([data-inc],[data-dec]){min-width:var(--tap)}
+#r .sh-menu button:is([data-inc],[data-dec]){
+  min-width:36px!important;min-height:34px!important;border-radius:10px!important;
+  font-weight:900!important;transition:transform .08s,background-color .15s,border-color .15s!important;
+}
+#r .sh-menu button:is([data-inc],[data-dec]):active{transform:scale(.94)}
+#r .sh-menu button:hover,#r .sh-ask button:hover{filter:brightness(1.08)}
+#r .sh-ask [data-in]{transition:border-color .15s,box-shadow .15s}
+#r .sh-ask [data-in]:focus{outline:none;border-color:var(--gr-teal)!important;box-shadow:0 0 0 2px rgba(127,214,196,.22)}
+
+/* Tablets (641px - 960px) */
+@media (max-width:960px){
+  #r.sh-desk .sh-menu{
+    left:56px!important;
+    width:min(360px,calc(54vw - 56px))!important;
+    max-height:calc(100dvh - 245px)!important;
+  }
+  #r.sh-desk .sh-ask{
+    right:10px!important;
+    width:min(300px,42vw)!important;
+    max-height:calc(100dvh - 245px)!important;
+    padding:8px!important;
+  }
+}
+
+/* Phones (<= 640px): stacked cleanly ABOVE the bottom dialogue box */
+@media (max-width:640px){
+  #r.sh-desk .sh-menu{
+    left:10px!important;
+    right:10px!important;
+    width:auto!important;
+    top:58px!important;
+    bottom:auto!important;
+    max-height:calc(100dvh - 305px)!important;
+    z-index:35!important;
+  }
+  #r.sh-desk .sh-ask{
+    left:10px!important;
+    right:10px!important;
+    width:auto!important;
+    top:auto!important;
+    bottom:164px!important;
+    max-height:34dvh!important;
+    padding:8px!important;
+    z-index:34!important;
+  }
+  #r.sh-desk .sh-ask [data-out]{
+    max-height:84px;
+    font-size:13px!important;
+    padding:7px 9px!important;
+  }
+  #r.sh-desk .sh-ask [data-in]{
+    padding:9px 10px!important;
+    font-size:14px!important;
+  }
+  #r.sh-desk .sh-ask [data-btn]{
+    padding:0 12px!important;
+    font-size:14px!important;
+  }
+  #r.sh-desk .sh-ask [data-gr-mic]{
+    min-width:40px!important;
+    padding:0 8px!important;
+  }
+}

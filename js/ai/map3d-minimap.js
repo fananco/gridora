@@ -418,59 +418,103 @@
   }
 
   /* ---- the full map ---- */
+  var searchEl = null, filterText = "";
   function makeSheet() {
+    var st = document.getElementById("gr-mm-sheet-style");
+    if (!st) {
+      st = document.createElement("style");
+      st.id = "gr-mm-sheet-style";
+      st.textContent =
+        "[data-gr-map] .gr-map-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}" +
+        "[data-gr-map] .gr-map-cv{display:block;width:100%;height:46dvh;border-radius:14px;border:1.5px solid rgba(127,214,196,.45);background:#0a1017;touch-action:manipulation}" +
+        "[data-gr-map] .gr-map-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}" +
+        "[data-gr-map] .gr-map-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding:0 2px 8px}" +
+        "[data-gr-map] .gr-map-list::-webkit-scrollbar{width:6px}" +
+        "[data-gr-map] .gr-map-list::-webkit-scrollbar-thumb{background:rgba(127,214,196,.35);border-radius:99px}" +
+        "[data-gr-map] .gr-map-list::-webkit-scrollbar-track{background:transparent}" +
+        "@media(min-width:820px){" +
+        "[data-gr-map] .gr-map-body{flex-direction:row-reverse}" +
+        "[data-gr-map] .gr-map-cv{flex:1;width:auto;height:100%}" +
+        "[data-gr-map] .gr-map-side{flex:0 0 340px;width:340px}" +
+        "}";
+      document.head.appendChild(st);
+    }
+
     sheet = document.createElement("div");
     sheet.setAttribute("data-gr-map", "1");
     sheet.dir = "rtl";
     sheet.style.cssText = [
-      "position:fixed", "inset:0", "z-index:2147483200", "display:none",
+      "position:fixed", "inset:0", "z-index:2147483650", "display:none",
       "background:rgba(6,12,17,.97)", "color:#e7fff8",
-      "font:600 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
-      "padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px",
-      "box-sizing:border-box", "flex-direction:column", "gap:8px"
+      "font:600 13px/1.4 Cairo,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
+      "padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 12px",
+      "box-sizing:border-box", "flex-direction:column", "gap:10px"
     ].join(";");
 
     var head = document.createElement("div");
     head.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px";
     head.innerHTML =
-      '<span style="font-weight:900;font-size:15px">الخريطة والأماكن</span>' +
+      '<span style="font-weight:900;font-size:16px">🗺️ خريطة دمياط الجديدة والمعالم</span>' +
       '<span style="display:flex;gap:6px">' +
-      '<button data-gr-min type="button" style="all:unset;cursor:pointer;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.09);font-weight:800">تصغير</button>' +
-      '<button data-gr-close type="button" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:10px;background:rgba(127,214,196,.2);border:1.5px solid rgba(127,214,196,.7);font-weight:900">إغلاق</button>' +
+      '<button data-gr-min type="button" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.09);font-weight:800">تصغير</button>' +
+      '<button data-gr-close type="button" style="all:unset;cursor:pointer;padding:6px 14px;border-radius:10px;background:rgba(127,214,196,.2);border:1.5px solid rgba(127,214,196,.7);font-weight:900">إغلاق</button>' +
       '</span>';
     sheet.appendChild(head);
 
+    var body = document.createElement("div");
+    body.className = "gr-map-body";
+
     sheetCv = document.createElement("canvas");
-    sheetCv.style.cssText = "display:block;width:100%;height:44vh;border-radius:14px;border:2px solid rgba(127,214,196,.55);background:#0a1017;touch-action:manipulation";
-    sheet.appendChild(sheetCv);
+    sheetCv.className = "gr-map-cv";
+    body.appendChild(sheetCv);
+
+    var side = document.createElement("div");
+    side.className = "gr-map-side";
+
+    searchEl = document.createElement("input");
+    searchEl.type = "search";
+    searchEl.placeholder = "ابحث عن معلم، مدرسة، مستشفى، أو محل…";
+    searchEl.style.cssText =
+      "width:100%;box-sizing:border-box;padding:9px 12px;border-radius:11px;" +
+      "border:1.5px solid rgba(127,214,196,.3);background:#0c151d;color:#eefbf8;" +
+      "font:700 13px/1.3 inherit;outline:none";
+    searchEl.addEventListener("input", function () {
+      filterText = String(searchEl.value || "").trim().toLowerCase();
+      fillList();
+    });
+    side.appendChild(searchEl);
 
     listEl = document.createElement("div");
-    listEl.style.cssText = "flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-bottom:8px";
-    sheet.appendChild(listEl);
+    listEl.className = "gr-map-list";
+    side.appendChild(listEl);
+
+    body.appendChild(side);
+    sheet.appendChild(body);
     document.body.appendChild(sheet);
 
     head.querySelector("[data-gr-close]").addEventListener("click", function (e) { e.preventDefault(); closeSheet(); });
     head.querySelector("[data-gr-min]").addEventListener("click", function (e) {
       e.preventDefault(); closeSheet(); setCollapsed(true);
     });
+    window.addEventListener("resize", function () { if (sheetOpen) drawSheet(); });
     sheetCv.addEventListener("click", function (e) {
-      /* tap on the big map: pick the nearest place to the tap */
+      /* tap on the big map: pick the nearest place to the tap (1:1 aspect-preserving) */
       var r = sheetCv.getBoundingClientRect();
       var tx = (e.clientX - r.left) / r.width, tz = (e.clientY - r.top) / r.height;
       var best = null, bd = 1e9;
       for (var i = 0; i < places.length; i++) {
         var q = places[i];
-        var sx = (px(q.x) - sheetView.x0) / sheetView.size;
-        var sz = (pz(q.z) - sheetView.z0) / sheetView.size;
+        var sx = (px(q.x) - sheetView.x0) / sheetView.sizeW;
+        var sz = (pz(q.z) - sheetView.z0) / sheetView.sizeH;
         if (sx < -0.05 || sx > 1.05 || sz < -0.05 || sz > 1.05) continue;
-        var d = Math.hypot(sx - tx, sz - tz);
+        var d = Math.hypot((sx - tx) * r.width, (sz - tz) * r.height);
         if (d < bd) { bd = d; best = q; }
       }
-      if (best && bd < 0.12) routeTo(best);
+      if (best && bd < 34) routeTo(best);
     });
   }
 
-  var sheetView = { x0: 0, z0: 0, size: 1 };
+  var sheetView = { x0: 0, z0: 0, sizeW: 1, sizeH: 1 };
 
   function fillList() {
     if (!listEl) return;
@@ -486,19 +530,32 @@
     }
     for (var i = 0; i < places.length; i++) {
       (function (q) {
+        if (filterText) {
+          var hay = (q.name + " " + (q.other || "")).toLowerCase();
+          if (hay.indexOf(filterText) < 0) return;
+        }
         var d = Math.hypot(q.x - p.pos.x, q.z - p.pos.z);
         var row = document.createElement("button");
         row.type = "button";
         row.style.cssText = "all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.09);text-align:right";
         var dot = document.createElement("span");
         dot.style.cssText = "width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:" + q.accent;
+        var nameWrap = document.createElement("span");
+        nameWrap.style.cssText = "flex:1;min-width:0;display:flex;flex-direction:column;gap:1px";
         var name = document.createElement("span");
-        name.style.cssText = "flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800";
+        name.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800";
         name.textContent = q.name;
+        nameWrap.appendChild(name);
+        if (q.other) {
+          var sub = document.createElement("span");
+          sub.style.cssText = "font-size:11px;color:#8fb6b0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+          sub.textContent = q.other;
+          nameWrap.appendChild(sub);
+        }
         var meta = document.createElement("span");
-        meta.style.cssText = "color:#9ff0d8;font-weight:800;font-size:12px";
+        meta.style.cssText = "color:#9ff0d8;font-weight:800;font-size:12px;flex:0 0 auto";
         meta.textContent = fmtDist(d);
-        row.appendChild(dot); row.appendChild(name); row.appendChild(meta);
+        row.appendChild(dot); row.appendChild(nameWrap); row.appendChild(meta);
         row.addEventListener("click", function (e) {
           e.preventDefault();
           if (!routeTo(q)) {
@@ -514,19 +571,24 @@
   function drawSheet() {
     if (!sheetCv || !sheetOpen) return;
     var r = sheetCv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     var W = Math.round(r.width * 2), H = Math.round(r.height * 2);
     if (sheetCv.width !== W || sheetCv.height !== H) { sheetCv.width = W; sheetCv.height = H; }
     var c = sheetCtx;
     var p = api.player;
-    /* the view: centred on him, a wide window of the city */
-    var size = BIG * 0.42;
-    var cx = Math.max(size / 2, Math.min(BIG - size / 2, px(p.pos.x)));
-    var cz = Math.max(size / 2, Math.min(BIG - size / 2, pz(p.pos.z)));
-    sheetView.x0 = cx - size / 2; sheetView.z0 = cz - size / 2; sheetView.size = size;
+    /* 1:1 isotropic viewport matched to canvas aspect ratio (NEVER stretched!) */
+    var aspect = W / H;
+    var sizeH = BIG * 0.46;
+    var sizeW = sizeH * aspect;
+    if (sizeW > BIG * 0.96) { sizeW = BIG * 0.96; sizeH = sizeW / aspect; }
+    var cx = Math.max(sizeW / 2, Math.min(BIG - sizeW / 2, px(p.pos.x)));
+    var cz = Math.max(sizeH / 2, Math.min(BIG - sizeH / 2, pz(p.pos.z)));
+    sheetView.x0 = cx - sizeW / 2; sheetView.z0 = cz - sizeH / 2;
+    sheetView.sizeW = sizeW; sheetView.sizeH = sizeH;
     c.clearRect(0, 0, W, H);
     c.fillStyle = "#0a1017"; c.fillRect(0, 0, W, H);
-    c.drawImage(base, sheetView.x0, sheetView.z0, size, size, 0, 0, W, H);
-    drawOverlays(c, W, H, sheetView.x0, sheetView.z0, size, true);
+    c.drawImage(base, sheetView.x0, sheetView.z0, sizeW, sizeH, 0, 0, W, H);
+    drawOverlays(c, W, H, sheetView.x0, sheetView.z0, sizeW, true);
   }
 
   /* route, places and the player arrow, in any canvas window */
@@ -603,12 +665,16 @@
     if (!places.length) places = collectPlaces();
     sheetOpen = true;
     sheet.style.display = "flex";
+    var backBtn = document.getElementById("back-to-gridora");
+    if (backBtn) backBtn.style.visibility = "hidden";
     fillList();
     drawSheet();
   }
   function closeSheet() {
     sheetOpen = false;
     if (sheet) sheet.style.display = "none";
+    var backBtn = document.getElementById("back-to-gridora");
+    if (backBtn) backBtn.style.visibility = "";
   }
 
   /* the small map draws its own streets instead of magnifying the base bitmap:

@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><script>
+var __grVenueError=false;
+window.addEventListener('error',function(ev){ if(ev.error || ev.target?.tagName==='SCRIPT') __grVenueError=true; }, true);
+var __grReadAvatar=function(){try{return sessionStorage.getItem('gr-venue-avatar');}catch(_){return '';}};
+var __grBackToCity=function(){try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}}catch(_){} if(!window.closed) location.replace('/');};
+</script><script>(function(){
+  function start(doc,name,avatar){
+    let o=doc.getElementById('gr-load');
+    if(!o){
+      const ss=doc.createElement('style'); ss.textContent="#gr-load{all:initial;box-sizing:border-box;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 44%,#154344 0%,#10252e 44%,#090f19 85%);color:#f4fffd;text-align:center;direction:rtl;font:600 16px/1.5 system-ui,Tahoma,sans-serif;padding:24px;isolation:isolate}#gr-load *{box-sizing:border-box}#gr-load[hidden],#gr-load [hidden]{display:none!important}#gr-load .gr-card{width:min(100%,350px)}#gr-load .gr-brand{display:block;font:950 clamp(42px,13vw,66px)/1 system-ui,sans-serif;letter-spacing:.06em;color:#e9fffb;text-shadow:0 0 38px #75ebcc88;direction:ltr}#gr-load .gr-rule{margin:18px auto;height:1px;width:72%;background:linear-gradient(90deg,transparent,#7edbc4,transparent)}#gr-load .gr-character{height:160px;margin:16px auto 12px;display:flex;align-items:center;justify-content:center;position:relative}#gr-load .gr-shadow{position:absolute;bottom:12px;width:84px;height:20px;background:#050d14a8;filter:blur(4px);border-radius:50%;animation:gr-shadow .66s ease-in-out infinite alternate}#gr-load .gr-avatar{width:114px;height:146px;object-fit:contain;position:relative;animation:gr-walk .66s ease-in-out infinite alternate}#gr-load .gr-heading{font:bold 24px/1.5 system-ui,Tahoma,sans-serif;color:#fff;margin:0}#gr-load .gr-detail{font-size:15px;color:#abe5da;margin:8px auto 0}#gr-load .gr-dots{font:bold 22px/1 system-ui;letter-spacing:.22em;margin-top:13px;color:#7edbc4;animation:gr-dots 1.35s ease-in-out infinite alternate}#gr-load .gr-actions{margin:19px auto 0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}#gr-load button{min-height:47px;border:1px solid #93e7d6;background:#8ce0cc;color:#10202a;padding:8px 17px;border-radius:14px;font:750 15px system-ui,Tahoma,sans-serif;cursor:pointer}#gr-load [data-return]{background:#102631;color:#ddfaf3}#gr-load[data-phase=failed] .gr-dots{visibility:hidden}#gr-load[data-phase=failed] .gr-avatar,#gr-load[data-phase=failed] .gr-shadow{animation:none}@keyframes gr-walk{from{transform:translate(-10px,3px) rotate(-6deg)}to{transform:translate(10px,-9px) rotate(6deg)}}@keyframes gr-shadow{to{transform:scale(.86);opacity:.7}}@keyframes gr-dots{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){#gr-load *{animation:none!important}}\n"; doc.head.append(ss);
+      o=doc.createElement('div'); o.id='gr-load'; o.lang='ar';
+      o.innerHTML='<div class="gr-card"><strong class="gr-brand">GRIDORA</strong><div class="gr-rule"></div><div class="gr-character" aria-hidden="true"><i class="gr-shadow"></i><img class="gr-avatar" alt=""></div><p class="gr-heading" role="status" aria-live="polite"></p><p class="gr-detail"></p><div class="gr-dots" aria-hidden="true">● ● ●</div><div class="gr-actions" hidden><button type="button" data-retry>حاولي تاني</button><button type="button" data-return>ارجعي للعبة</button></div></div>';
+      (doc.body||doc.documentElement).appendChild(o);
+    }
+    const av=o.querySelector('.gr-avatar'); av.src=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(avatar||'')?avatar:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTAgMTQ2Ij48cGF0aCBmaWxsPSIjMTcyZjQwIiBkPSJNMzYgODhoNDBsLTIgNDRINjBsLTUtMjgtNSAyOEgzNnoiLz48cGF0aCBmaWxsPSIjZjNmNWYwIiBkPSJNMzUgMTI5aDE1djEwSDMwcS0zIDAtMi0zem0yNiAwaDE0bDcgN3EwIDMtMyAzSDYxeiIvPjxwYXRoIGZpbGw9IiMzNjI2MzAiIGQ9Ik0zMiAzNlEyOSA3IDUxIDVxMjktMSAzMiAyN2wtMSA0Mi01Mi0xeiIvPjxwYXRoIGZpbGw9IiM3NWQ4YzUiIGQ9Ik0zNCA1OXEyMC0xMiA0MiAwbDEgMzZIMzN6Ii8+PHBhdGggZD0iTTM1IDYzbC0xMiAyMiAyIDExbTQ4LTMyIDE0IDIwLTIgOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjNiZmFlIiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBmaWxsPSIjZjdiNThkIiBkPSJNMzYgMzFxMTItMyAyMy0xNiAzIDE0IDE1IDE5djlhMTkgMTkgMCAxIDEtMzggMHoiLz48cGF0aCBzdHJva2U9IiM0NzMxM2QiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNNDQgNDNoMm0xNyAwaDJtLTEzIDlxNCAzIDggMCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0zMiA3N2g0NCIgc3Ryb2tlPSIjYzhmNmU3IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4K";
+    const title=o.querySelector('.gr-heading'), details=o.querySelector('.gr-detail'), actions=o.querySelector('.gr-actions');
+    o.dataset.phase='loading'; o.hidden=false; o.setAttribute('aria-busy','true'); title.textContent='بنجهّز المكان…'; details.textContent=name||''; actions.hidden=true;
+    return {ready(){o.hidden=true;o.removeAttribute('aria-busy');}, fail(retry,back){o.dataset.phase='failed';o.setAttribute('aria-busy','false');title.textContent='المكان ما فتحش';details.textContent='اتأكدي من النت وجربي تاني.';actions.hidden=false; const b=o.querySelector('[data-return]'),r=o.querySelector('[data-retry]');r.onclick=retry;b.onclick=back;r.focus();}};
+  }
+  window.GridoraLoading={start,paint(fn){requestAnimationFrame(()=>requestAnimationFrame(fn));}};
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c17">
+<meta name="description" content="أكاديمية شارك تانك: دروس عربية في مصطلحات البيزنس والاستثمار، كل مفهوم مشروح بصورة، واختبار لازم تعديه عشان تفتح الدرس اللي بعده.">
+<title>أكاديمية شارك تانك — اتعلم البيزنس بالعربي</title>
+<style>/* ===== أكاديمية شارك تانك — styles ===== */
+:root{
+  --bg:#070c17; --bg2:#0b1424; --card:#111d31; --card2:#16243c;
+  --line:rgba(255,255,255,.09);
+  --gold:#f5c451; --gold2:#ffb01f;
+  --teal:#2ee6c5; --cyan:#38bdf8; --green:#3ddc97; --red:#ff6b6b; --violet:#a78bfa;
+  --txt:#eaf2ff; --dim:#9db0cc; --dim2:#6f83a3;
+  --r:20px;
+  --sh:0 18px 40px -18px rgba(0,0,0,.85);
+  --head:"Cairo","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --body:"Cairo","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 500px at 80% -8%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(700px 420px at 10% 4%, rgba(245,196,81,.12), transparent 62%),
+    radial-gradient(800px 600px at 50% 110%, rgba(46,230,197,.08), transparent 60%),
+    var(--bg);
+  color:var(--txt); font-family:var(--body); direction:rtl;
+  min-height:100vh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* subtle grid */
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:44px 44px; mask-image:radial-gradient(circle at 50% 0%,#000 20%,transparent 78%);
+}
+#app{position:relative; max-width:520px; margin:0 auto; min-height:100vh; padding-bottom:34px}
+button{font-family:inherit; color:inherit; border:0; background:none; cursor:pointer}
+h1,h2,h3,h4{font-family:var(--head); margin:0; line-height:1.35; letter-spacing:0}
+p{margin:0; line-height:1.85}
+
+/* ---------- top bar ---------- */
+.top{position:sticky; top:0; z-index:30; padding:12px 16px 10px;
+  background:linear-gradient(180deg,rgba(7,12,23,.96),rgba(7,12,23,.72) 70%,transparent);
+  backdrop-filter:blur(10px)}
+.top-row{display:flex; align-items:center; gap:10px}
+.logo{display:flex; align-items:center; gap:8px; font-family:var(--head); font-weight:800; font-size:16px}
+.logo .mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+  background:linear-gradient(145deg,#123049,#0a1b2c); border:1px solid rgba(245,196,81,.35);
+  box-shadow:0 0 0 3px rgba(245,196,81,.06), inset 0 1px 0 rgba(255,255,255,.12)}
+.logo b{color:var(--gold)}
+.spacer{flex:1}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--txt)}
+.chip.gold{background:rgba(245,196,81,.12); border-color:rgba(245,196,81,.34); color:#ffe6a8}
+.chip.fire{background:rgba(255,107,107,.12); border-color:rgba(255,107,107,.3); color:#ffc9c9}
+.iconbtn{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:16px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.xpbar{margin-top:10px; height:9px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; position:relative}
+.xpbar>i{display:block; height:100%; width:0%; border-radius:999px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold) 60%,#ffe9a8);
+  box-shadow:0 0 14px rgba(245,196,81,.55); transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.xpmeta{display:flex; justify-content:space-between; font-size:11.5px; color:var(--dim); margin-top:6px}
+
+/* ---------- hero / map ---------- */
+.wrap{padding:0 16px}
+.hero{margin-top:6px; padding:18px; border-radius:24px; position:relative; overflow:hidden;
+  background:linear-gradient(150deg,#12233a,#0b1626 60%,#0a1523);
+  border:1px solid rgba(245,196,81,.18); box-shadow:var(--sh)}
+.hero::after{content:""; position:absolute; width:220px;height:220px;border-radius:50%; left:-70px; top:-90px;
+  background:radial-gradient(circle,rgba(46,230,197,.22),transparent 65%)}
+.hero h1{font-size:23px; font-weight:900; letter-spacing:-.2px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--dim); font-size:13.5px; margin-top:8px; line-height:1.8}
+.hero .stats{display:flex; gap:8px; margin-top:14px}
+.hero .stat{flex:1; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; padding:9px 10px; text-align:center}
+.hero .stat b{display:block; font-family:var(--head); font-size:17px; color:#fff}
+.hero .stat span{font-size:11px; color:var(--dim2)}
+
+.pathhead{display:flex;align-items:center;gap:10px;margin:22px 4px 4px}
+.pathhead h2{font-size:15px; color:#fff; font-weight:800}
+.pathhead .line{flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+
+/* ---------- lesson path ---------- */
+.path{position:relative; padding:14px 0 6px}
+.node-row{display:flex; align-items:center; gap:14px; position:relative; padding:9px 0}
+.node-row::before{content:""; position:absolute; top:50%; right:31px; width:2px; height:100%;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.16) 0 6px,transparent 6px 12px); z-index:0}
+.node-row:last-child::before{display:none}
+.node{position:relative; z-index:1; width:64px;height:64px;flex:0 0 64px; border-radius:22px; display:grid; place-items:center;
+  font-family:var(--head); font-weight:900; font-size:20px; color:#08131f;
+  background:linear-gradient(160deg,#ffe7a6,var(--gold) 45%,#e6a521);
+  box-shadow:0 10px 22px -10px rgba(245,196,81,.75), inset 0 1px 0 rgba(255,255,255,.6);
+  border:1px solid rgba(255,255,255,.35); transition:transform .18s}
+.node:active{transform:scale(.95)}
+.node.done{background:linear-gradient(160deg,#8ff3d3,var(--teal) 45%,#12a98e); box-shadow:0 10px 22px -10px rgba(46,230,197,.7), inset 0 1px 0 rgba(255,255,255,.5)}
+.node.locked{background:linear-gradient(160deg,#25324a,#1a2436); color:#5c6f8c; border:1px solid rgba(255,255,255,.08); box-shadow:none}
+.node.current{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 10px 22px -10px rgba(245,196,81,.75),0 0 0 0 rgba(245,196,81,.35)}50%{box-shadow:0 10px 22px -10px rgba(245,196,81,.9),0 0 0 10px rgba(245,196,81,0)}}
+.node .lock{font-size:19px}
+.ninfo{flex:1; min-width:0; background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:16px; padding:11px 13px}
+.ninfo h3{font-size:14.5px; font-weight:800}
+.ninfo small{display:block; color:var(--dim2); font-size:11.5px; margin-top:3px}
+.ninfo .stars{color:var(--gold); font-size:12px; letter-spacing:2px; margin-top:5px}
+.ninfo.locked h3{color:#7f92ae}
+.ninfo.locked small{color:#5c6f8c}
+
+/* ---------- lesson screen ---------- */
+.lessonhead{display:flex; align-items:center; gap:10px; padding:12px 16px 4px}
+.back{width:38px;height:38px;border-radius:12px; display:grid; place-items:center; font-size:18px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line)}
+.lessonhead .t{flex:1; min-width:0}
+.lessonhead .t small{color:var(--gold); font-size:11px; font-weight:800; letter-spacing:.4px}
+.lessonhead .t h2{font-size:16px; font-weight:900; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dots{display:flex; gap:5px; padding:10px 16px 0}
+.dots i{flex:1; height:4px; border-radius:99px; background:rgba(255,255,255,.12)}
+.dots i.on{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.dots i.past{background:rgba(46,230,197,.55)}
+
+.card{margin:14px 16px 0; border-radius:26px; overflow:hidden; background:linear-gradient(165deg,var(--card2),var(--card));
+  border:1px solid var(--line); box-shadow:var(--sh)}
+.visual{position:relative; background:
+   radial-gradient(420px 220px at 50% -10%, rgba(56,189,248,.14), transparent 70%),
+   linear-gradient(180deg,#0d1a2b,#0a1420); border-bottom:1px solid var(--line); padding:8px 6px 2px}
+.visual svg{display:block; width:100%; height:auto}
+.cbody{padding:16px 18px 20px}
+.termline{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.termline h3{font-size:22px; font-weight:900}
+.termline em{font-style:normal; font-size:12px; color:var(--dim2); letter-spacing:.4px; direction:ltr}
+.def{margin-top:9px; font-size:14.5px; color:#d7e3f5; line-height:1.95}
+.ex{margin-top:14px; padding:12px 13px; border-radius:16px; background:rgba(56,189,248,.07);
+  border:1px solid rgba(56,189,248,.18); font-size:13px; color:#cfe6f8; line-height:1.85}
+.ex b{color:var(--cyan); font-weight:800}
+.key{margin-top:12px; padding:12px 13px; border-radius:16px; display:flex; gap:9px; align-items:flex-start;
+  background:rgba(245,196,81,.09); border:1px solid rgba(245,196,81,.26); font-size:13.5px; line-height:1.8; color:#ffe9b8}
+.key .k{font-size:16px; line-height:1.4}
+.lessonfoot{padding:16px; display:flex; gap:10px}
+.btn{flex:1; padding:15px 18px; border-radius:17px; font-family:var(--head); font-weight:900; font-size:15.5px;
+  background:linear-gradient(160deg,#ffe7a6,var(--gold) 40%,#e3a51f); color:#0a1320;
+  box-shadow:0 14px 26px -14px rgba(245,196,81,.85), inset 0 1px 0 rgba(255,255,255,.55); transition:transform .16s}
+.btn:active{transform:translateY(2px) scale(.99)}
+.btn.ghost{flex:0 0 auto; padding:15px 20px; background:rgba(255,255,255,.05); color:var(--txt); border:1px solid var(--line); box-shadow:none}
+.btn.teal{background:linear-gradient(160deg,#a9ffe9,var(--teal) 45%,#0fa88d); color:#04201b; box-shadow:0 14px 26px -14px rgba(46,230,197,.8), inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* ---------- quiz ---------- */
+.qtop{display:flex; align-items:center; gap:10px; padding:14px 16px 6px}
+.qtop .qcount{font-family:var(--head); font-size:13px; font-weight:800; color:var(--gold)}
+.qtop .qbar{flex:1; height:7px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden}
+.qtop .qbar>i{display:block; height:100%; background:linear-gradient(90deg,var(--teal),var(--cyan)); transition:width .35s}
+.qcard{margin:10px 16px 0; padding:18px; border-radius:24px; background:linear-gradient(165deg,var(--card2),var(--card)); border:1px solid var(--line); box-shadow:var(--sh)}
+.qtag{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:#bcd3ef;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); padding:5px 10px; border-radius:99px}
+.qcard h3{font-size:17.5px; font-weight:900; margin-top:12px; line-height:1.6}
+.opts{display:flex; flex-direction:column; gap:10px; margin-top:16px}
+.opt{display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:16px; text-align:right;
+  background:rgba(255,255,255,.04); border:1.5px solid var(--line); font-size:14px; line-height:1.6; transition:.18s}
+.opt .ltr{width:26px;height:26px;flex:0 0 26px;border-radius:9px; display:grid;place-items:center; font-size:12px; font-weight:800;
+  background:rgba(255,255,255,.07); color:var(--dim); border:1px solid var(--line)}
+.opt:active{transform:scale(.985)}
+.opt.ok{border-color:rgba(61,220,151,.75); background:rgba(61,220,151,.14)}
+.opt.ok .ltr{background:rgba(61,220,151,.9); color:#04231a}
+.opt.bad{border-color:rgba(255,107,107,.75); background:rgba(255,107,107,.13)}
+.opt.bad .ltr{background:rgba(255,107,107,.9); color:#2a0606}
+.opt.dim{opacity:.5}
+.explain{margin:14px 16px 0; padding:14px; border-radius:18px; font-size:13px; line-height:1.9; display:none;
+  background:rgba(167,139,250,.09); border:1px solid rgba(167,139,250,.25); color:#e2d9ff}
+.explain.show{display:block; animation:pop .3s ease}
+.explain b{color:#c9b6ff}
+@keyframes pop{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+
+/* ---------- result ---------- */
+.result{margin:18px 16px 0; padding:26px 20px; border-radius:28px; text-align:center; position:relative; overflow:hidden;
+  background:linear-gradient(170deg,#13253c,#0b1626); border:1px solid rgba(245,196,81,.22); box-shadow:var(--sh)}
+.result.fail{border-color:rgba(255,107,107,.28)}
+.result .big{font-size:52px; line-height:1; margin-bottom:6px}
+.result h2{font-size:24px; font-weight:900}
+.result p{color:var(--dim); font-size:13.5px; margin-top:8px; line-height:1.85}
+.result .ring{display:flex; gap:8px; justify-content:center; margin:16px 0 6px}
+.result .ring i{font-size:26px; font-style:normal; opacity:.22; transition:.3s}
+.result .ring i.on{opacity:1; animation:pop .45s ease}
+.rew{display:flex; gap:8px; justify-content:center; margin-top:14px}
+.rew div{flex:1; background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:15px; padding:10px}
+.rew b{display:block; font-family:var(--head); font-size:18px; color:var(--gold)}
+.rew span{font-size:11px; color:var(--dim2)}
+
+/* ---------- modal / toast ---------- */
+.mask{position:fixed; inset:0; z-index:60; background:rgba(4,8,15,.72); backdrop-filter:blur(6px);
+  display:grid; place-items:center; padding:22px; animation:pop .22s ease}
+.modal{width:100%; max-width:380px; border-radius:26px; padding:24px 20px; text-align:center;
+  background:linear-gradient(170deg,#16243c,#0c1727); border:1px solid rgba(255,255,255,.1); box-shadow:0 30px 60px -20px #000}
+.modal .mi{font-size:44px}
+.modal h3{font-size:20px; font-weight:900; margin-top:8px}
+.modal p{color:var(--dim); font-size:13.5px; margin-top:8px; line-height:1.9}
+.modal .btn{margin-top:18px; width:100%}
+.toast{position:fixed; z-index:80; right:50%; transform:translate(50%,20px); bottom:26px; opacity:0; pointer-events:none;
+  padding:11px 18px; border-radius:14px; font-size:13px; font-weight:700; background:#1b2a44; border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 18px 34px -14px #000; transition:.28s}
+.toast.show{opacity:1; transform:translate(50%,0)}
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:70}
+
+/* ---------- svg text defaults ---------- */
+svg text{font-family:"Noto Sans Arabic","Cairo","Segoe UI",Tahoma,sans-serif}
+.sv-lbl{fill:#9db0cc; font-size:12px}
+.sv-val{fill:#eaf2ff; font-size:12.5px; font-weight:700}
+.sv-big{fill:#fff; font-size:17px; font-weight:800}
+.sv-cap{fill:#7d90ad; font-size:11px}
+
+/* ---------- misc ---------- */
+.foot-note{margin:22px 16px 0; padding:14px; border-radius:16px; font-size:12px; color:var(--dim2); line-height:1.9;
+  border:1px dashed rgba(255,255,255,.12); text-align:center}
+.reset{display:block; margin:14px auto 0; font-size:12px; color:var(--dim2); text-decoration:underline; background:none}
+.fadein{animation:fade .35s ease}
+@keyframes fade{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+@media (min-width:560px){ #app{max-width:560px} .hero h1{font-size:26px} }
+
+/* caption under each diagram */
+.vcap{padding:6px 16px 12px; text-align:center; font-size:11.5px; color:var(--dim2); line-height:1.7}
+button[disabled]{cursor:default}
+
+/* icons */
+.ico{display:inline-block; vertical-align:-.18em; flex:0 0 auto}
+.mark .ico{color:var(--gold)}
+.lock{display:inline-grid;place-items:center;color:#6f83a3}
+.ninfo h3{display:flex;align-items:center;gap:7px;color:#fff}
+.ninfo h3 .ico{color:var(--gold)}
+.ninfo.locked h3 .ico{color:#5c6f8c}
+.key .k{display:inline-grid;place-items:center;color:var(--gold);margin-top:1px}
+.result .big .ico{color:var(--gold);filter:drop-shadow(0 8px 20px rgba(245,196,81,.45))}
+.modal .mi .ico{color:#8aa0bd}
+.btn .ico{vertical-align:-.22em;margin-inline-start:6px}
+.qcard h3{text-align:right}
+.logo{font-size:15px; white-space:nowrap}
+.logo .mark{width:32px;height:32px;border-radius:10px}
+.top-row{gap:8px}
+.chip{padding:5px 9px; font-size:12px; white-space:nowrap}
+.explain b.good{color:#3ddc97}
+.explain b.bad{color:#ff8a8a}
+
+/* modal close + mask */
+.modal{position:relative}
+.mclose{position:absolute; top:10px; left:10px; width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); color:#9db0cc; font-size:13px; line-height:1}
+.mask{animation:maskin .18s ease}
+@keyframes maskin{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body><script>var __grVenue=GridoraLoading.start(document,"\u0627\u0644\u0623\u0643\u0627\u062f\u064a\u0645\u064a\u0629",__grReadAvatar());</script>
+<div id="app"></div>
+<canvas id="confetti"></canvas>
+<div id="toast" class="toast"></div>
+<script>/* بيانات الدروس — الجزء الأول (الدرس 1 و 2) */
+window.LESSONS = window.LESSONS || [];
+window.LESSONS.push(
+{
+  id: 1, title: "أساسيات الشركة", sub: "الإيراد، التكلفة، والربح", emoji: "💵",
+  terms: [
+    {
+      ar: "الإيرادات", en: "Revenue",
+      def: "الإيراد هو كل فلوس داخلة من بيع المنتج أو الخدمة، قبل ما تخصم أي تكلفة. لو بعت 1000 تيشيرت بـ200 جنيه، إيرادك 200 ألف، حتى لو لسه مدفعتش تكلفة التيشيرتات.",
+      ex: "في شارك تانك أول رقم بيتقال: «إيراداتنا السنة اللي فاتت 2 مليون جنيه». المستثمر عايز يشوف الفلوس بتدخل بسرعة إيه.",
+      key: "الإيراد مش مكسب. هو أول سطر في الحساب، مش آخر سطر.",
+      vis: { kind: "columns", unit: "ألف", color: "teal", caption: "مبيعات 4 شهور = 850 ألف جنيه",
+        items: [{label:"يناير",value:120},{label:"فبراير",value:180},{label:"مارس",value:240},{label:"أبريل",value:310}] }
+    },
+    {
+      ar: "التكلفة المباشرة", en: "COGS",
+      def: "تكلفة البضاعة المبيعة هي الفلوس اللي بتدفعها عشان تعمل المنتج نفسه: الخامات، التصنيع، الشحن. مش بتشمل مرتبات المكتب ولا الإعلانات.",
+      ex: "لو التيشيرت بيتكلفك 80 جنيه خامات وشحن وبيتباع بـ200، فتكلفتك المباشرة 80 جنيه، والباقي 120 قبل مصاريف الشركة.",
+      key: "دي التكلفة اللي بتتكرر مع كل قطعة تبيعها. كل ما تبيع أكتر، بتدفعها أكتر.",
+      vis: { kind: "stack", head: "سعر البيع 200 جنيه", caption: "التكلفة بتتحرك مع كل قطعة، مش ثابتة زي الإيجار",
+        segs: [{label:"تكلفة مباشرة", pct:40, color:"red"},{label:"الباقي قبل المصاريف", pct:60, color:"teal"}] }
+    },
+    {
+      ar: "الربح الإجمالي", en: "Gross Profit",
+      def: "الإيراد ناقص التكلفة المباشرة. ده اللي بيفضل معاك عشان تغطي مصاريف الشركة (إيجار، مرتبات، إعلانات) وتعرف تعمل ربح ولا لأ.",
+      ex: "«بنبيع بـ2 مليون وتكلفتنا المباشرة 800 ألف، يعني ربح إجمالي 1.2 مليون». الرقم ده هو اللي بيخلي الشارك يسأل: وبعد المصاريف؟",
+      key: "ربح إجمالي عالي وشركة بتخسر، معناها إن المصاريف بتاكل كل حاجة.",
+      vis: { kind: "waterfall", unit: "ألف", caption: "من 2 مليون إيراد لـ1.2 مليون ربح إجمالي",
+        bars: [{label:"الإيراد", value:2000, kind:"base"},{label:"− التكلفة", value:-800, kind:"down"},{label:"ربح إجمالي", value:1200, kind:"total"}] }
+    },
+    {
+      ar: "الربح الصافي", en: "Net Profit",
+      def: "اللي بيفضل بعد ما تخصم من الربح الإجمالي كل المصاريف: مرتبات، إيجار، إعلانات، فوايد، ضرائب. لو الرقم ده موجب، الشركة فعلاً كسبانة.",
+      ex: "لما بيقولوا «صافي ربح 8%» يعني من كل 100 جنيه مبيعات بيفضل معاهم 8 جنيه بس بعد كل حاجة.",
+      key: "ده الرقم اللي بيتحط في جيبك فعلاً. الباقي كله بيروح تكاليف.",
+      vis: { kind: "waterfall", unit: "ألف", caption: "المصاريف نزلت بالربح من 1.2 مليون لـ300 ألف",
+        bars: [{label:"الإيراد", value:2000, kind:"base"},{label:"− التكلفة", value:-800, kind:"down"},{label:"− مصاريف", value:-900, kind:"down"},{label:"صافي الربح", value:300, kind:"total"}] }
+    },
+    {
+      ar: "الهامش", en: "Margin",
+      def: "الهامش هو الربح كنسبة من الإيراد، مش كرقم. ربح 100 ألف من مبيعات مليون = هامش 10%. نفس الربح من مبيعات 200 ألف = هامش 50%، ودي شركة أحسن بكتير.",
+      ex: "«هامشنا الإجمالي 65%» جملة بتفرّح الشارك، لأن معناها إن كل بيعة بتسيب فلوس كتير للشركة.",
+      key: "الهامش بيقيس كفاءة الشركة، مش حجمها.",
+      vis: { kind: "donut", pct: 65, color:"gold", big:"65%", label:"هامش إجمالي", sub:"من كل 100 جنيه مبيعات" }
+    }
+  ],
+  quiz: [
+    { q: "شركة باعت بـ500 ألف جنيه، وتكلفة المنتج نفسه 200 ألف. الربح الإجمالي كام؟",
+      opts: ["300 ألف جنيه","500 ألف جنيه","200 ألف جنيه","مش ممكن نعرفه"], a:0,
+      why: "الربح الإجمالي = الإيراد − التكلفة المباشرة = 500 − 200 = 300 ألف." },
+    { q: "إيراد الشركة مليون جنيه وصافي الربح 50 ألف. الهامش الصافي كام؟",
+      opts: ["5%","50%","20%","95%"], a:0,
+      why: "50 ألف ÷ مليون = 0.05 يعني 5%. الهامش نسبة، مش رقم." },
+    { q: "ليه بنقول «الإيراد مش مكسب»؟",
+      opts: ["لأن الإيراد بيتحسب قبل خصم التكاليف","لأن الإيراد بيتحسب بعد الضرايب","لأن الإيراد بيروح للمستثمر","لأن الإيراد مش بيتحسب أصلاً"], a:0,
+      why: "الإيراد أول سطر: كل اللي دخل. المكسب هو اللي بيفضل بعد التكاليف والمصاريف." },
+    { q: "ربح إجمالي 400 ألف، ومصاريف الشركة 450 ألف. النتيجة؟",
+      opts: ["خسارة صافية 50 ألف","ربح صافي 50 ألف","ربح إجمالي 850 ألف","تعادل"], a:0,
+      why: "400 − 450 = −50 ألف. ربح إجمالي موجب ومصاريف أكبر منه = خسارة صافية." },
+    { q: "هامش إجمالي 65% معناه إيه بالظبط؟",
+      opts: ["كل 100 جنيه مبيعات بيفضل منها 65 بعد التكلفة المباشرة","الشركة كسبانة 65% من رأس المال","65% من العملاء رجعوا تاني","المصاريف 65% من الإيراد"], a:0,
+      why: "الهامش الإجمالي = الربح الإجمالي ÷ الإيراد. الـ65% دي حصة كل 100 جنيه بيع." }
+  ]
+},
+{
+  id: 2, title: "الكاش والتمويل", sub: "التدفق، الحرق، والمدرج", emoji: "💧",
+  terms: [
+    {
+      ar: "التدفق النقدي", en: "Cash Flow",
+      def: "حركة الفلوس الحقيقية في الخزنة: داخل من تحصيل العملاء، ونازل في مرتبات وموردين وإيجار. شركة ممكن تكون رابحة على الورق ومفلسة كاش، لو عملاؤها بيدفعوا بعد 3 شهور.",
+      ex: "«عندنا عقود بـ5 مليون بس التحصيل بعد 6 شهور». الشارك بيسأل فورًا: هتصرف منين الشهور دي؟",
+      key: "الربح رأي، الكاش حقيقة.",
+      vis: { kind: "line", unit: "ألف", color:"teal", zero:true, caption: "الخزنة نزلت تحت الصفر في الشهر 3 و4",
+        points: [80,60,-20,-60,10,90,140,120,200,260,240,320] }
+    },
+    {
+      ar: "معدل الحرق", en: "Burn Rate",
+      def: "قد إيه بتصرف شهريًا أكتر من اللي بتدخله. لو بتصرف 300 ألف وبتدخل 200، حرقك 100 ألف في الشهر.",
+      ex: "«بنحرق 150 ألف شهريًا» رقم بيقول للمستثمر إنت محتاج فلوس كل قد إيه.",
+      key: "الحرق مش عيب. العيب إنك متعرفوش.",
+      vis: { kind: "bars2", unit: "ألف", legend:["الصرف","الدخل"], caption: "الفرق بين العمودين = الحرق الشهري",
+        items: [{label:"الشهر 1",a:300,b:200},{label:"الشهر 2",a:320,b:220},{label:"الشهر 3",a:290,b:260}] }
+    },
+    {
+      ar: "المدرج", en: "Runway",
+      def: "عدد الشهور اللي فلوسك الحالية تكفيك قبل ما تخلص. لو معاك 900 ألف وبتصرف 100 ألف في الشهر، مدرجك 9 شهور.",
+      ex: "«مدرجنا 14 شهر» معناها عندهم وقت يختبروا ويجيبوا نتائج قبل ما يحتاجوا تمويل جديد.",
+      key: "المدرج هو عمرك بالسنت. لو قصير، كل قرار بيبقى مستعجل.",
+      vis: { kind: "gauge", pct: 0.75, color:"gold", big:"9", label:"شهور", sub:"معاك 900 ألف • بتصرف 100 ألف في الشهر" }
+    },
+    {
+      ar: "التمويل الذاتي", en: "Bootstrapping",
+      def: "إنك تكبّر شركتك من أرباحها ومن فلوسك، من غير مستثمرين. بتكبر أبطأ، بس بتحتفظ بكل حصة في شركتك.",
+      ex: "«بنينا الشركة بـ50 ألف من جيبنا ووصلنا لـ2 مليون إيراد». قصة بتحبها الشاركس لأنها بتثبت إن المنتج بيبيع لوحده.",
+      key: "بطيء بس ملكك. مفيش حد بياخد منك حصة.",
+      vis: { kind: "flow", caption: "كل دورة بتزوّد حجمك من غير ما تبيع حصة",
+        steps: [{icon:"🛍️",label:"تبيع"},{icon:"💰",label:"تحصّل"},{icon:"🔁",label:"تعيد الاستثمار"},{icon:"📈",label:"تكبر"}] }
+    },
+    {
+      ar: "دين مقابل حصة", en: "Debt vs Equity",
+      def: "قرض بترجعه بفايدة ومش بياخد منك ملكية. أو حصة في الشركة بتبيعها مقابل فلوس ومش بترجعها، بس بتشارك الملكية والأرباح.",
+      ex: "«مش عايزين نخسر حصة، هناخد قرض». الشارك بيرد: القرض بيتطلب أقساط ثابتة، ولو الشهر وحش هتتزنق.",
+      key: "القرض بيكلفك كاش، والحصة بتكلفك ملكية. اختار اللي تقدر تدفعه.",
+      vis: { kind: "compare", caption:"نفس الفلوس، تكلفة مختلفة تمامًا",
+        left:{title:"دين", value:"فايدة 12%", sub:"أقساط ثابتة كل شهر • مفيش ملكية", color:"red"},
+        right:{title:"حصة", value:"20%", sub:"مفيش أقساط • ملكية للأبد", color:"violet"} }
+    }
+  ],
+  quiz: [
+    { q: "معاك 600 ألف، وبتصرف 75 ألف شهريًا، ومفيش دخل جديد. المدرج كام شهر؟",
+      opts: ["8 شهور","6 شهور","12 شهر","75 شهر"], a:0,
+      why: "600 ÷ 75 = 8. المدرج = الكاش ÷ الحرق الشهري." },
+    { q: "شركة رابحة على الورق بس الكاش خلص. أشهر سبب؟",
+      opts: ["العملاء بيدفعوا متأخر","الهامش عالي جدًا","الإيراد كبير","التكلفة قليلة"], a:0,
+      why: "الربح بيتسجل وقت البيع، والكاش بيدخل وقت التحصيل. الفرق بينهم هو اللي بيقتل شركات." },
+    { q: "الفرق الأساسي بين الدين والحصة؟",
+      opts: ["الدين بيرجع بفايدة ومش بياخد ملكية","الدين بياخد حصة في الشركة","الحصة بترجع بفايدة","مفيش فرق، الاتنين تمويل"], a:0,
+      why: "الدين التزام سداد بفايدة. الحصة بيع جزء من الملكية من غير سداد." },
+    { q: "حرق 100 ألف شهريًا معناه إيه؟",
+      opts: ["بتصرف أكتر من دخلك بـ100 ألف كل شهر","بتكسب 100 ألف كل شهر","معاك 100 ألف في الخزنة","بتدفع ضرائب 100 ألف"], a:0,
+      why: "الحرق = الصرف − الدخل. رقم سالب في التدفق النقدي كل شهر." },
+    { q: "أكبر ميزة إنك تبني شركتك بتمويل ذاتي؟",
+      opts: ["بتحتفظ بكل حصص شركتك","بتكبر أسرع من أي شركة ممولة","مش محتاج عملاء","مش محتاج ربح"], a:0,
+      why: "البوتسترابينج بيكلفك سرعة، بس بيسيبك مالك الشركة بالكامل." }
+  ]
+});
+
+/* بيانات الدروس — الجزء الثاني (الدرس 3 و 4) */
+window.LESSONS = window.LESSONS || [];
+window.LESSONS.push(
+{
+  id: 3, title: "التقييم والحصص", sub: "كام شركتك ومين بيملك إيه", emoji: "⚖️",
+  terms: [
+    {
+      ar: "التقييم", en: "Valuation",
+      def: "التقييم هو سعر الشركة كلها لو حد اشتراها النهارده. مش فلوس في الخزنة، ده رقم بيتحسب من الإيراد والنمو والفريق والسوق والبراند.",
+      ex: "«شركتنا متقيّمة بـ10 مليون» معناها إن اللي بيدفع مليون جنيه لازم ياخد 10% من الشركة.",
+      key: "التقييم مش حقيقة، هو رقم اتفق عليه اتنين. وكل ما الشركة تنمو، بيتغير.",
+      vis: { kind: "scale", caption: "السعر النهائي = اللي المستثمر مستعد يدفعه × اللي انت مستعد تسيبه",
+        left:{label:"شركتك", sub:"فريق • إيراد • براند"}, right:{label:"10 مليون جنيه", sub:"اللي المستثمر بيقوله"} }
+    },
+    {
+      ar: "قبل الفلوس / بعد الفلوس", en: "Pre / Post Money",
+      def: "لو قيمتك 8 مليون قبل الاستثمار (pre)، والمستثمر حط 2 مليون، فالتقييم بعد الفلوس (post) = 10 مليون. حصته = 2 ÷ 10 = 20%، مش 25%.",
+      ex: "أشهر غلطة في شارك تانك: صاحب المشروع يقول «هاخد 2 مليون على 20%» وهو فاكر إن ده pre. الشارك بيصلحله الحساب على طول.",
+      key: "الحصة بتتحسب على التقييم بعد الفلوس، مش قبله.",
+      vis: { kind: "stack", head: "التقييم بعد الفلوس = 10 مليون", caption: "8 مليون شركة + 2 مليون كاش جديد = 10 مليون",
+        segs: [{label:"قبل الفلوس 8 مليون", pct:80, color:"teal"},{label:"فلوس المستثمر 2 مليون", pct:20, color:"gold"}] }
+    },
+    {
+      ar: "الحصة", en: "Equity",
+      def: "الحصة هي نسبة ملكيتك من الشركة. لو عندك 100% وبعت 20% لمستثمر، فضلك 80%، وكل الأرباح وقرارات البيع والشراء بتتقسم بالنسبة دي.",
+      ex: "«هناخد 20% من الشركة» يعني خُمس كل حاجة: خُمس الأرباح، وخُمس فلوس أي بيع للشركة.",
+      key: "الحصة بتتقاس بالنسبة، مش بالفلوس. المستثمر بيشتري نسبة من مستقبلك.",
+      vis: { kind: "squares", caption: "20 سهم من كل 100 سهم بقت للمستثمر", filled:20, total:100, color:"gold", head:"20%" }
+    },
+    {
+      ar: "التخفيف", en: "Dilution",
+      def: "كل ما تصدر أسهم جديدة لمستثمرين أو فريق، نسبتك من الشركة تقل حتى لو عدد أسهمك زي ما هو. ده اسمه تخفيف.",
+      ex: "مؤسس عنده 100%. جولة أولى بـ20% تنزله لـ80%. جولة تانية بـ20% من الجديد تنزله لـ64%، ومع إنه ما باعش سهم واحد.",
+      key: "التخفيف مش خسارة فلوس، هو خسارة نسبة. عشان كده بتفكر في كل جولة قبل ما تاخدها.",
+      vis: { kind: "dilution", caption: "نفس المؤسس، ثلاث محطات",
+        groups: [{label:"قبل", pct:100},{label:"بعد جولة 1", pct:80},{label:"بعد جولة 2", pct:64}] }
+    },
+    {
+      ar: "جدول الملكية", en: "Cap Table",
+      def: "جدول بيوضح مين بيملك كام في الشركة: المؤسسين، الفريق، المستثمرين، وأي أسهم محجوزة للفريق الجديد. المستثمر بيطلبه في أول اجتماع.",
+      ex: "«مؤسسين 60%، مستثمر سابق 20%، فريق 15%، احتياطي 5%». الرقم ده بيقول للشارك هو داخل مع مين.",
+      key: "لو الجدول مش واضح، المستثمر بيفتكر إن في حد مستخبي في الملكية.",
+      vis: { kind: "stack", head: "ملكية الشركة", caption: "أي صفقة جديدة بتتفق على الأرقام دي",
+        segs: [{label:"مؤسسين", pct:60, color:"gold"},{label:"مستثمر سابق", pct:20, color:"violet"},{label:"فريق", pct:15, color:"teal"},{label:"احتياطي", pct:5, color:"dim"}] }
+    }
+  ],
+  quiz: [
+    { q: "شركة تقييمها قبل الفلوس 8 مليون، والمستثمر حط 2 مليون. حصته كام؟",
+      opts: ["20%","25%","2%","80%"], a:0,
+      why: "التقييم بعد الفلوس 8 + 2 = 10 مليون، والحصة 2 ÷ 10 = 20%. لو حسبتها على الـ8 هتطلع 25% وده غلط شائع." },
+    { q: "شركة تقييمها بعد الفلوس 12 مليون، ومستثمر عايز 25%. المبلغ المطلوب منه؟",
+      opts: ["3 مليون","4 مليون","25 مليون","12 مليون"], a:0,
+      why: "12 × 25% = 3 مليون. النسبة بتتحسب على التقييم الكامل." },
+    { q: "مؤسس عنده 100%، خد جولة 20% وبعدها جولة تانية 20% من الجديد. نسبته؟",
+      opts: ["64%","60%","80%","40%"], a:0,
+      why: "100 × 0.8 = 80، وبعدين 80 × 0.8 = 64. كل جولة بتاكل من الباقي، مش من الأصل." },
+    { q: "التخفيف معناه إيه؟",
+      opts: ["نسبتك بتقل لما أسهم جديدة تتصدر","بتخسر فلوس من جيبك","الشركة بتقفل","المستثمر بياخد كل حاجة"], a:0,
+      why: "عدد أسهمك زي ما هو، بس العدد الكلي كبر، فنسبتك قلت." },
+    { q: "جدول الملكية بيوضح إيه؟",
+      opts: ["مين بيملك كام في الشركة","الأرباح الشهرية","عدد العملاء","أسعار المنافسين"], a:0,
+      why: "الكاب تيبل هو خريطة الملكية: مؤسسين، فريق، مستثمرين، واحتياطي." }
+  ]
+},
+{
+  id: 4, title: "العرض في شارك تانك", sub: "الطلب، التفاوض، والاتفاق", emoji: "🦈",
+  terms: [
+    {
+      ar: "الطلب", en: "The Ask",
+      def: "الطلب هو الرقم اللي بتطلبه والمقابل اللي بتعرضه: «عايز 300 ألف مقابل 10%». لازم يكون محسوب على احتياج حقيقي، مش رقم في الهوا.",
+      ex: "«عايز 500 ألف مقابل 5%» على شركة إيرادها 100 ألف، الشارك بيرد: محتاج الـ500 دي في إيه بالظبط؟",
+      key: "الطلب لازم يقول الفلوس هتعمل إيه، مش بس هتشتري إيه.",
+      vis: { kind: "badge", icon:"🎯", big:"300 ألف", label:"مقابل 10%", sub:"طلب واضح = رقم + مقابل + خطة صرف", color:"gold" }
+    },
+    {
+      ar: "العرض المقابل", en: "Counter Offer",
+      def: "لما المستثمر يوافق على الفكرة بس يغيّر الشروط: نفس الفلوس بحصة أكبر، أو فلوس أقل بنفس الحصة، أو شرط إضافي. التفاوض مش رفض.",
+      ex: "«هحط 300 ألف بس على 20%، ومعايا شريك بيقفل توزيع». ده عرض مقابل، مش رفض.",
+      key: "العرض المقابل معناه إنه شايف قيمة، بس عايز سعر أحسن.",
+      vis: { kind: "compare", caption:"نفس الفلوس، حصة مختلفة",
+        left:{title:"طلبك", value:"10%", sub:"300 ألف", color:"teal"},
+        right:{title:"عرضهم", value:"20%", sub:"300 ألف + شريك توزيع", color:"gold"} }
+    },
+    {
+      ar: "الاتفاق", en: "Deal",
+      def: "لما الشارك يقول «I'm in» ويتم الاتفاق على الفلوس والحصة، الاتفاق بيبقى مبدئي لحد ما يخلص الفحص والورق. المصافحة مش عقد.",
+      ex: "كتير من صفقات شارك تانك بتفشل بعد التصوير في العناية الواجبة. الاتفاق على الهوا مش اتفاق.",
+      key: "«I'm in» بداية، مش نهاية. الورق هو اللي بيحكم.",
+      vis: { kind: "badge", icon:"🤝", big:"I'm in", label:"اتفاق مبدئي", sub:"مش عقد نهائي قبل الفحص والورق", color:"teal" }
+    },
+    {
+      ar: "نسبة على المبيعات", en: "Royalty",
+      def: "بدل حصة في الشركة، المستثمر ياخد نسبة من كل بيعة لحد ما يرجع فلوسه أو أكتر. بيستخدمها مع المنتجات اللي بتبيع بسرعة زي الأكل والشرب.",
+      ex: "«هحط 200 ألف وتديني 5% من كل بيعة لحد ما أوصل 400 ألف». الشارك بيحبها لما التقييم عالي والمخاطرة في المنتج نفسه.",
+      key: "رويالتي = تدفع من المبيعات، مش من ملكيتك. مريحة في الأول، غالية في النهاية.",
+      vis: { kind: "stack", head: "كل بيعة بـ100 جنيه", caption: "5% بتخرج كل بيعة لحد ما المبلغ المتفق عليه يرجع",
+        segs: [{label:"للمستثمر 5%", pct:5, color:"gold"},{label:"ليك 95%", pct:95, color:"teal"}] }
+    },
+    {
+      ar: "شرط الأداء", en: "Milestone",
+      def: "اتفاق بيتربط بتحقيق رقم معين: «هحط الفلوس على دفعتين، التانية لما توصل لـ1000 عميل». بيحمي المستثمر من إن الفلوس تتصرف من غير نتيجة.",
+      ex: "«هحوّل 100 ألف دلوقتي و100 ألف لما تفتح 3 فروع». ده شرط أداء واضح، مش وعد.",
+      key: "الشروط بتخلي الاتفاق خطة، مش حلم. لازم تكون أرقام تقدر تقيسها.",
+      vis: { kind: "flow", caption:"الفلوس بتتحرك مع النتيجة، مش مع الكلام",
+        steps: [{icon:"💸",label:"دفعة أولى"},{icon:"🚩",label:"1000 عميل"},{icon:"💸",label:"دفعة تانية"},{icon:"🏁",label:"الاتفاق كامل"}] }
+    }
+  ],
+  quiz: [
+    { q: "الشارك قال «I'm in». ده معناه إيه؟",
+      opts: ["اتفاق مبدئي محتاج ورق وفحص","عقد نهائي ومقفول","رفض مهذب","طلب عرض جديد"], a:0,
+      why: "«I'm in» اتفاق على الشروط الأساسية، والصفقة بتتقفل بعد العناية الواجبة والورق." },
+    { q: "طلبك 300 ألف على 10%، وجالك عرض 300 ألف على 20%. ده إيه؟",
+      opts: ["عرض مقابل","رفض","احتيال","نفس الطلب بالظبط"], a:0,
+      why: "نفس الفلوس بحصة أكبر = عرض مقابل. التفاوض على السعر، مش على الفكرة." },
+    { q: "المستثمر طلب رويالتي 5% من كل بيعة. هو بياخد إيه؟",
+      opts: ["نسبة من الإيراد لحد مبلغ متفق عليه","حصة 5% للأبد","5% من الأرباح الصافية","5% من رأس المال"], a:0,
+      why: "الرويالتي بتتحسب على المبيعات وبتقف عند سقف متفق عليه، ومش بتديله ملكية." },
+    { q: "شرط الأداء بيحمي مين أكتر؟",
+      opts: ["المستثمر من صرف الفلوس من غير نتيجة","صاحب المشروع من الضرايب","العميل من ارتفاع السعر","الشارك من أي خسارة"], a:0,
+      why: "الدفعة التانية مربوطة بنتيجة قابلة للقياس، فالفلوس مش بتتصرف على وعود." },
+    { q: "أحسن طلب في شارك تانك هو؟",
+      opts: ["رقم واضح مربوط بخطة صرف","أعلى رقم ممكن","أقل حصة ممكنة","رقم من غير مقابل"], a:0,
+      why: "الطلب المحسوب على احتياج حقيقي وبيقول الفلوس هتعمل إيه هو اللي بياخد جدية." }
+  ]
+});
+
+/* بيانات الدروس — الجزء الثالث (الدرس 5 و 6) */
+window.LESSONS = window.LESSONS || [];
+window.LESSONS.push(
+{
+  id: 5, title: "المستثمر والاتفاق", sub: "الورق اللي بيحدد كل حاجة", emoji: "📄",
+  terms: [
+    {
+      ar: "ترم شيت", en: "Term Sheet",
+      def: "ورقة بتلخص شروط الصفقة قبل العقد الكامل: كام فلوس، كام حصة، مين بيدير، وإيه اللي بيحصل لو الشركة اتباعت. غالبًا مش ملزمة قانونًا، بس هي أساس كل اللي بعدها.",
+      ex: "«الترم شيت فيه 12 صفحة». دي مش تفاصيل زيادة، دي الشروط اللي هتحدد مين بياخد فلوس أول لما الشركة تتباع.",
+      key: "الترم شيت هو الصفقة الحقيقية. العقد بس بيترجمها لكلام قانوني.",
+      vis: { kind: "checklist", icon:"📑", head:"الترم شيت", caption:"كل بند بيتفاوض عليه قبل العقد",
+        items:["المبلغ والحصة","تفضيل التصفية","مجلس الإدارة","حقوق البيع والشراء"] }
+    },
+    {
+      ar: "العناية الواجبة", en: "Due Diligence",
+      def: "الفحص اللي المستثمر بيعمله قبل ما يحوّل الفلوس: الأرقام، العقود، الضرايب، الملكية، والقضايا. أي حاجة مش واضحة بتأجل الصفقة أو تقتلها.",
+      ex: "«الصفقة اتلغت في العناية الواجبة» معناها الأرقام اللي اتقالت في العرض مش مطابقة لدفاتر الشركة.",
+      key: "الشفافية في الأرقام بتختصر العناية الواجبة. الغموض بيكلفك الصفقة كلها.",
+      vis: { kind: "checklist", icon:"🔎", head:"قبل تحويل الفلوس", caption:"المستثمر بيفحص قبل ما يدفع",
+        items:["دفاتر مالية 3 سنين","عقود العملاء والموردين","ملكية فكرية مسجلة","موقف ضريبي واضح"] }
+    },
+    {
+      ar: "تفضيل التصفية", en: "Liquidation Preference",
+      def: "شرط بيقول المستثمر ياخد فلوسه الأول قبل المؤسسين لو الشركة اتباعت أو اتقفلت. «1x» معناها ياخد اللي حطه، و«2x» معناها ياخد الضعف.",
+      ex: "الشركة اتباعت بـ5 مليون والمستثمر حط 3 مليون بتفضيل 1x: هو بياخد 3 مليون الأول، والباقي 2 مليون بيتقسم على الملكية.",
+      key: "ده أهم شرط بتوقّع عليه، ومحدش بيشرحه في التليفزيون.",
+      vis: { kind: "flow", caption:"ترتيب الصرف لو الشركة اتباعت",
+        steps: [{icon:"1️⃣",label:"المستثمر"},{icon:"2️⃣",label:"الديون"},{icon:"3️⃣",label:"المؤسسين"},{icon:"4️⃣",label:"الفريق"}] }
+    },
+    {
+      ar: "السند القابل للتحويل", en: "Convertible Note",
+      def: "قرض صغير بتاخده من مستثمر دلوقتي، وبيتحول لأسهم في الجولة الجديدة بسعر مخفض. بيأجل التقييم لحد ما الشركة تكبر.",
+      ex: "«خدنا 500 ألف سند قابل للتحويل» معناها الفلوس دخلت كقرض، وهتتحول حصة في الجولة الجاية بخصم 20%.",
+      key: "بيسرّع الفلوس ويأجل السؤال الصعب: شركتك تسوى كام؟",
+      vis: { kind: "flow", caption:"قرض النهارده، أسهم بكرة",
+        steps: [{icon:"💵",label:"قرض 500 ألف"},{icon:"📈",label:"جولة جديدة"},{icon:"📊",label:"تحويل لأسهم"},{icon:"🎁",label:"بخصم 20%"}] }
+    },
+    {
+      ar: "الملكية الفكرية", en: "Intellectual Property",
+      def: "البراند، الاسم، الكود، التصميمات، الوصفات، وحقوق النشر. دي أصول الشركة اللي محدش يقدر ياخدها، وقيمتها بتزيد لما تكون مسجلة.",
+      ex: "«الاسم مش مسجل» سؤال بيرعب الشارك: يعني أي حد يقدر يفتح بنفس الاسم ويسحب منك عملاءك.",
+      key: "سجّل اسمك وعلامتك قبل ما تكبر. التسجيل أرخص من الخسارة.",
+      vis: { kind: "shield", head:"أصولك اللي مش بتتسرق", caption:"اللي بيتباع مع الشركة لما حد يشتريها",
+        items:["الاسم والبراند","الكود","التصميم","الوصفة"] }
+    }
+  ],
+  quiz: [
+    { q: "الترم شيت هو إيه؟",
+      opts: ["ملخص شروط الصفقة قبل العقد النهائي","العقد النهائي الموقّع","خطة التسويق","تقرير الضرايب"], a:0,
+      why: "الترم شيت بيلخص الشروط الأساسية، والعقد الكامل بيتبني عليه بعدين." },
+    { q: "تفضيل التصفية 1x معناه إيه؟",
+      opts: ["المستثمر ياخد فلوسه الأول قبل تقسيم الباقي","المستثمر ياخد ضعف فلوسه","المستثمر ياخد كل حاجة","المستثمر ياخد 1% بس"], a:0,
+      why: "1x = يسترد رأس المال الأول. 2x = يسترد الضعف. الباقي بيتقسم على الملكية." },
+    { q: "الشركة اتباعت بـ5 مليون، ومستثمر حط 3 مليون بتفضيل 1x. الباقي للمؤسسين كام؟",
+      opts: ["2 مليون","5 مليون","3 مليون","صفر"], a:0,
+      why: "5 − 3 = 2 مليون، وبيتقسم على باقي الملكية." },
+    { q: "السند القابل للتحويل هو إيه؟",
+      opts: ["قرض بيتحول لأسهم في الجولة الجديدة","حصة دائمة من أول يوم","قرض بنكي بضمان","منحة مش بترجع"], a:0,
+      why: "بيدخل كقرض، وبيتحول أسهم بسعر مخفض في الجولة اللي بعدها." },
+    { q: "ليه تسجيل العلامة التجارية مهم قبل التمويل؟",
+      opts: ["بيحمي الاسم من إن حد يفتح بيه","بيزود الإيراد فورًا","بيقلل الضرايب","مش مهم خالص"], a:0,
+      why: "الاسم غير المسجل أصل مكشوف، والمستثمر بيعتبره خطر على الشركة." }
+  ]
+},
+{
+  id: 6, title: "النمو والوحدة الاقتصادية", sub: "العميل بيكلفك كام وبيجيب كام", emoji: "📈",
+  terms: [
+    {
+      ar: "تكلفة اكتساب العميل", en: "CAC",
+      def: "إجمالي فلوس التسويق والمبيعات ÷ عدد العملاء الجدد. لو صرفت 10 آلاف وجبت 100 عميل، تكلفة العميل 100 جنيه.",
+      ex: "«CAC عندنا 250 جنيه». رقم لازم يتقارن بقيمة العميل، مش يتقال لوحده.",
+      key: "إعلان بيجيب عميل بـ1000 جنيه وعميله بيسوى 300 هو خسارة مؤكدة.",
+      vis: { kind: "funnel", caption:"10 آلاف جنيه تسويق ÷ 100 عميل = 100 جنيه للعميل",
+        steps:[{label:"مشاهدات", value:10000},{label:"ضغطات", value:800},{label:"عملاء", value:100}] }
+    },
+    {
+      ar: "قيمة العميل", en: "LTV",
+      def: "كل الفلوس اللي العميل بيدفعها لك على مدار تعامله معاك. عميل بيدفع 100 جنيه شهريًا ويفضل سنة = 1200 جنيه.",
+      ex: "«LTV عندنا 1200 وCAC 250» معناها كل جنيه بتصرفه في التسويق بيرجع 4.8 جنيه.",
+      key: "القاعدة: LTV لازم يكون أكبر من CAC بكتير، مش شوية.",
+      vis: { kind: "line2", caption:"LTV بيرتفع كل شهر، وCAC مصروف مرة واحدة",
+        series:[{label:"LTV", color:"teal", points:[100,200,300,400,500,600,700,800,900,1000,1100,1200]},
+                {label:"CAC", color:"red", points:[250,250,250,250,250,250,250,250,250,250,250,250]}] }
+    },
+    {
+      ar: "معدل التسرب", en: "Churn",
+      def: "نسبة العملاء اللي بيسيبوا الخدمة كل شهر. 5% تسرب شهري معناها إنك بتفقد نص عملائك في سنة تقريبًا لو مش بتجيب جديد.",
+      ex: "«التسرب عندنا 2% شهريًا». رقم بيطمن المستثمر إن النمو مش بيروح في الصرف على عملاء جدد.",
+      key: "دلو فيه خرم: كل ما تحط مية أكتر، بتخرج من الخرم. سد الخرم أرخص من الزيادة.",
+      vis: { kind: "squares", caption:"5 من كل 100 عميل بيسيبوا كل شهر", filled:5, total:100, cross:true, color:"red", head:"5%" }
+    },
+    {
+      ar: "الإيراد المتكرر", en: "MRR / ARR",
+      def: "الإيراد الشهري المتكرر من الاشتراكات، والسنوي = MRR × 12. ده أهم رقم في شركات الاشتراك لأنه متوقع، مش بيبدأ من صفر كل شهر.",
+      ex: "«MRR 200 ألف وARR 2.4 مليون». رقم بيقول للمستثمر إن في تدفق ثابت مش موسمي.",
+      key: "الإيراد المتكرر بيخلي الشركة قابلة للتقييم، والإيراد المتقطع بيخليها مراهنة.",
+      vis: { kind: "stackedColumns", unit:"ألف", caption:"الجزء الغامق هو المتكرر من الشهر اللي قبله",
+        items:[{label:"شهر 1", base:120, add:20},{label:"شهر 2", base:140, add:30},{label:"شهر 3", base:170, add:30}] }
+    },
+    {
+      ar: "الوحدة الاقتصادية", en: "Unit Economics",
+      def: "حساب الربح من عميل واحد أو منتج واحد: السعر ناقص التكلفة المباشرة ناقص تكلفة اكتسابه. لو الوحدة بتخسر، الشركة كلها بتخسر أكتر كل ما تكبر.",
+      ex: "«بنبيع بـ100، تكلفتنا 30، وتسويق 20، فبيفضل 50 للوحدة». ده هامش مساهمة صحي.",
+      key: "شركة بتكبر بوحدة خاسرة هي ماكينة خسارة أسرع، مش شركة.",
+      vis: { kind: "stack", head:"الوحدة بـ100 جنيه", caption:"الباقي 50 جنيه بيمول مصاريف الشركة والربح",
+        segs:[{label:"تكلفة مباشرة 30", pct:30, color:"red"},{label:"تسويق 20", pct:20, color:"violet"},{label:"مساهمة 50", pct:50, color:"teal"}] }
+    }
+  ],
+  quiz: [
+    { q: "صرفت 10 آلاف على إعلان وجبت 100 عميل جديد. CAC كام؟",
+      opts: ["100 جنيه","10 جنيه","1000 جنيه","جنيه واحد"], a:0,
+      why: "10,000 ÷ 100 = 100 جنيه لكل عميل." },
+    { q: "عميل بيدفع 100 جنيه شهريًا ويفضل سنة. LTV كام؟",
+      opts: ["1200 جنيه","100 جنيه","12000 جنيه","12 جنيه"], a:0,
+      why: "100 × 12 شهر = 1200 جنيه." },
+    { q: "LTV 1200 وCAC 250. الوحدة الاقتصادية صحية ليه؟",
+      opts: ["كل جنيه تسويق بيرجع 4.8 جنيه","كل جنيه بيرجع 0.2 جنيه","الاتنين متساويين","مش كفاية بيانات"], a:0,
+      why: "1200 ÷ 250 = 4.8. النسبة دي بتقول إن الاكتساب مربح." },
+    { q: "تسرب 5% شهريًا معناه إيه؟",
+      opts: ["بتفقد 5 من كل 100 عميل كل شهر","بتكسب 5 عملاء كل شهر","بتزود السعر 5%","العملاء بيدفعوا متأخر"], a:0,
+      why: "التسرب نسبة من العملاء الحاليين بتسيب كل شهر، وبيتراكم على مدار السنة." },
+    { q: "الوحدة الاقتصادية بتقيس إيه؟",
+      opts: ["ربح عميل واحد بعد التكلفة وتكلفة اكتسابه","حجم الشركة","عدد الموظفين","قيمة السهم في البورصة"], a:0,
+      why: "لو الوحدة الواحدة مربحة، التكبير بيضاعف الربح. ولو خاسرة، بيضاعف الخسارة." }
+  ]
+});
+
+/* بيانات الدروس — الجزء الرابع (الدرس 7 و 8) */
+window.LESSONS = window.LESSONS || [];
+window.LESSONS.push(
+{
+  id: 7, title: "السوق والمنافسة", sub: "بتاخد من مين وإيه اللي بيحميك", emoji: "🎯",
+  terms: [
+    {
+      ar: "حجم السوق", en: "TAM / SAM / SOM",
+      def: "TAM = كل السوق الممكن، SAM = الجزء اللي تقدر تخدمه بمنتجك ومنطقتك، SOM = الحصة اللي تقدر تاخدها فعلاً في أول سنتين. المستثمر بيسأل على التلاتة، مش على رقم واحد كبير.",
+      ex: "«السوق 50 مليار» لوحده مش كفاية. الشارك بيرد: طب انت هتاخد كام منهم السنة الجاية؟",
+      key: "رقم السوق الكبير بيبان فاضي لو مفيش SOM واقعي تحته.",
+      vis: { kind: "rings", caption:"من الكل، للجزء اللي تقدر تخدمه، للحصة اللي هتاخدها",
+        rings:[{label:"TAM", value:"50 مليار", pct:100, color:"dim"},{label:"SAM", value:"2 مليار", pct:62, color:"violet"},{label:"SOM", value:"60 مليون", pct:26, color:"gold"}] }
+    },
+    {
+      ar: "الحصة السوقية", en: "Market Share",
+      def: "نسبتك من مبيعات السوق: مبيعاتك ÷ حجم السوق. 12% معناها إن من كل 100 جنيه بتتصرف في المجال، 12 جنيه بيروحولك.",
+      ex: "«حصدنا 12% من سوق القاهرة في سنتين». رقم بيقول للمستثمر انت بتاكل من مين.",
+      key: "الحصة بتتقاس في سوق محدد. لو مش محدد، الرقم ملوش معنى.",
+      vis: { kind: "stack", head: "السوق كلّه 100%", caption: "انت الجزء الصغير اللي بيكبر",
+        segs:[{label:"انت 12%", pct:12, color:"gold"},{label:"منافس أ 38%", pct:38, color:"violet"},{label:"منافس ب 25%", pct:25, color:"teal"},{label:"الباقي 25%", pct:25, color:"dim"}] }
+    },
+    {
+      ar: "الميزة التنافسية", en: "Moat",
+      def: "الحاجة اللي تمنع حد ياخد عملاءك: براند قوي، تكلفة تحويل عالية، شبكة مستخدمين، براءة اختراع، أو تكلفة إنتاج أقل من الكل. من غير خندق، أي حد يقلدك بكرة.",
+      ex: "«أي حد يقدر يعمل زيي» اعتراف خطير في شارك تانك. الشارك بيسأل دايمًا: إيه اللي يمنع نسخة أرخص منك؟",
+      key: "المنتج بيتقلد، والخندق هو اللي بيفضل.",
+      vis: { kind: "moat", head:"شركتك", caption:"الخندق = الحاجة اللي بتخلي التقليد مش سهل",
+        items:["براند","شبكة مستخدمين","براءة اختراع","تكلفة أقل"] }
+    },
+    {
+      ar: "نقطة التعادل", en: "Break-even",
+      def: "عدد الوحدات اللي لازم تبيعها عشان تغطي كل تكاليفك وتوصل لصفر ربح. المصاريف الثابتة ÷ (سعر الوحدة − التكلفة المتغيرة).",
+      ex: "مصاريفك الثابتة 100 ألف في الشهر، وكل بيعة بتسيب 50 جنيه: محتاج 2000 بيعة عشان تتعادل.",
+      key: "قبل نقطة التعادل انت بتدفع من جيبك. بعدها كل بيعة ربح.",
+      vis: { kind: "line", unit: "ألف", color:"gold", zero:true, marker:true, caption:"عند 2000 بيعة الشركة بتقلب من خسارة لربح",
+        points:[-100,-80,-60,-40,-20,0,20,40,60,80,100,120] }
+    },
+    {
+      ar: "قابلية التوسع", en: "Scalability",
+      def: "قدرة الشركة تكبر من غير ما تكاليفها تكبر بنفس السرعة. سوفتوير بيكبر بسرعة، مطعم بيكبر بفرع جديد وفلوس جديدة.",
+      ex: "«كل عميل جديد بيزيد تكلفتنا 2% بس». ده كلام شركة قابلة للتوسع، وده اللي بيدور عليه المستثمر.",
+      key: "التوسع مش إنك تشتغل أكتر، هو إن كل جنيه جديد يجيب إيراد أكبر من اللي قبله.",
+      vis: { kind: "line2", caption:"الإيراد بيطير، والتكلفة بتزحف",
+        series:[{label:"الإيراد", color:"teal", points:[100,160,240,380,560,820,1100,1500]},
+                {label:"التكلفة", color:"red", points:[100,130,160,200,250,300,360,420]}] }
+    }
+  ],
+  quiz: [
+    { q: "TAM و SAM و SOM معناهم إيه بالترتيب؟",
+      opts: ["كل السوق / الجزء اللي تقدر تخدمه / الحصة اللي هتاخدها","الحصة / السوق / المنافس","سوقك المحلي / سوق المنطقة / السوق العالمي","الإيراد / الربح / الحصة"], a:0,
+      why: "TAM كل السوق، SAM الجزء القابل للخدمة، SOM الحصة الواقعية اللي تقدر تاخدها." },
+    { q: "مصاريف ثابتة 100 ألف، وكل بيعة بتسيب 50 جنيه. نقطة التعادل؟",
+      opts: ["2000 بيعة","500 بيعة","5000 بيعة","50 بيعة"], a:0,
+      why: "100,000 ÷ 50 = 2000 وحدة عشان تغطي المصاريف الثابتة." },
+    { q: "مبيعاتك 12 مليون والسوق 100 مليون. حصتك السوقية؟",
+      opts: ["12%","8.3%","88%","1.2%"], a:0,
+      why: "12 ÷ 100 = 12%." },
+    { q: "إيه اللي يعتبر خندق حقيقي؟",
+      opts: ["شبكة مستخدمين وتكلفة تحويل عالية","تصميم حلو","إعلان على فيسبوك","سعر أرخص لشهر واحد"], a:0,
+      why: "الخندق هو حاجة يصعب تقليدها أو تكلف تقليدها كتير، زي الشبكة والتحويل." },
+    { q: "قابلية التوسع معناها إيه؟",
+      opts: ["الإيراد يكبر أسرع من التكلفة","عدد الموظفين يزيد","تفتح فروع كتير","تشتري معدات أكتر"], a:0,
+      why: "التوسع الحقيقي إن كل جنيه إضافي يجيب إيراد أكبر، مش تكلفة أكبر." }
+  ]
+},
+{
+  id: 8, title: "الخروج والمكسب", sub: "فلوسك بترجع إمتى وكام", emoji: "🏁",
+  terms: [
+    {
+      ar: "العائد على الاستثمار", en: "ROI",
+      def: "(المكسب − التكلفة) ÷ التكلفة. حطيت 100 ألف وطلعت 250: مكسبك 150، والعائد 150%.",
+      ex: "«دخلت بـ200 ألف وخرجت بـ800». ده ROI 300%، ورقم بيخلي الشارك يحسب بسرعة.",
+      key: "ROI بيقيس نسبة المكسب، مش حجمه. 300% على 1000 جنيه مش زي 300% على مليون.",
+      vis: { kind: "badge", icon:"💹", big:"+300%", label:"عائد على الاستثمار", sub:"200 ألف دخلت، 800 ألف خرجت", color:"teal" }
+    },
+    {
+      ar: "المضاعف", en: "Multiple",
+      def: "كام مرة فلوسك رجعت. «3x» معناها فلوسك بقت تلاتة. المستثمرين بيستهدفوا 3x لـ10x في الشركات الناشئة لأن نسبة كبيرة من الصفقات بترجع صفر.",
+      ex: "«الصندوق عمل 4x على الشركة» يعني كل مليون حطه بقى 4 مليون.",
+      key: "المضاعف بيقيس النتيجة النهائية، مش الأرباح السنوية.",
+      vis: { kind: "badge", icon:"✖️", big:"×3", label:"المضاعف", sub:"كل جنيه دخل بقى تلاتة", color:"gold" }
+    },
+    {
+      ar: "الخروج", en: "Exit",
+      def: "اللحظة اللي فيها المؤسسين والمستثمرين بيحوّلوا ملكيتهم لفلوس: بيع الشركة لشركة أكبر، أو بيع حصص، أو طرح في البورصة. ده اللي بيستناه المستثمر من أول يوم.",
+      ex: "«الخروج المتوقع في 5 سنين» جزء من أي عرض تمويل، لأن المستثمر مش بيدخل يفضل للأبد.",
+      key: "من أول يوم بتحسب إزاي المستثمر هيخرج، مش بس إزاي هيخش.",
+      vis: { kind: "flow", caption:"من ملكية لفلوس سائلة",
+        steps:[{icon:"🏢",label:"شركتك"},{icon:"🤝",label:"مشتري"},{icon:"💵",label:"ثمن البيع"},{icon:"🍰",label:"توزيع على الملكية"}] }
+    },
+    {
+      ar: "الطرح العام", en: "IPO",
+      def: "إنك تبيع أسهم الشركة للجمهور في البورصة لأول مرة. أكبر خروج وأصعبه: شفافية كاملة، تقارير ربع سنوية، وقواعد صارمة.",
+      ex: "«الشركة هتطرح في البورصة السنة الجاية». خروج كبير، بس معاه التزامات إفصاح كاملة.",
+      key: "IPO مش نجاح نهائي، هو بداية شغل تحت عين الناس.",
+      vis: { kind: "flow", caption:"من شركة خاصة لشركة عامة",
+        steps:[{icon:"🏦",label:"بورصة"},{icon:"📜",label:"طرح"},{icon:"🔔",label:"افتتاح التداول"},{icon:"🌍",label:"جمهور مستثمر"}] }
+    },
+    {
+      ar: "السيطرة", en: "Control",
+      def: "مين بياخد القرار في الشركة: المؤسس، مجلس الإدارة، أو المستثمرين. الحصة الكبيرة مش دايمًا سيطرة، لأن الشروط بتحدد مين بيعيّن المدير ويوافق على البيع.",
+      ex: "«عندي 51% وكرسيين من خمسة في المجلس». رقمين مختلفين، والتاني هو اللي بيحكم فعلاً.",
+      key: "اقرأ شروط المجلس والتصويت قبل ما تفرح بالنسبة.",
+      vis: { kind: "seats", head:"مجلس الإدارة", caption:"3 كراسي ليك من 5 = الأغلبية في القرار",
+        filled:3, total:5, sub:"3 من 5 كراسي" }
+    }
+  ],
+  quiz: [
+    { q: "حطيت 100 ألف جنيه وطلعت بـ250 ألف. ROI كام؟",
+      opts: ["150%","250%","50%","2.5%"], a:0,
+      why: "المكسب 150 ألف ÷ التكلفة 100 ألف = 150%." },
+    { q: "مضاعف 3x معناه إيه؟",
+      opts: ["فلوسك بقت تلاتة أضعاف","ربح 3%","استثمار لمدة 3 سنين","3 عملاء جداد"], a:0,
+      why: "المضاعف = المبلغ اللي خرج ÷ المبلغ اللي دخل. 3x يعني تلاتة أضعاف." },
+    { q: "الخروج معناه إيه؟",
+      opts: ["تحويل الملكية لفلوس ببيع الشركة أو طرحها","قفل الشركة وخسارة كل حاجة","سحب الفلوس من البنك","شراء منافس"], a:0,
+      why: "الخروج هو اللحظة اللي الملكية فيها بتتحول لكاش، للمؤسسين والمستثمرين." },
+    { q: "ليه المستثمر بيسأل عن خطة الخروج؟",
+      opts: ["عشان يعرف فلوسه هترجع إمتى وكام","عشان بيحب البورصة","عشان يقلل الضرايب","عشان يوظف ناس"], a:0,
+      why: "المستثمر بيحسب العائد من لحظة الخروج، مش من الأرباح الشهرية." },
+    { q: "3 كراسي من 5 في مجلس الإدارة معناه إيه؟",
+      opts: ["أغلبية قرارات المجلس ليك","ملكية 60% من الشركة","ربح 60% من الأرباح","الشركة مش هتتباع"], a:0,
+      why: "السيطرة بتتقاس بكراسي المجلس وحقوق التصويت، مش بالنسبة بس." }
+  ]
+});
+</script>
+<script>/* ===== أيقونات SVG صغيرة (بدل الإيموجي) ===== */
+(function(){
+const P = {
+  coin: '<circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/>',
+  cart: '<path d="M3 4h2l2.4 10h9.2L19 7H6"/><circle cx="9" cy="18.4" r="1.6"/><circle cx="17" cy="18.4" r="1.6"/>',
+  loop: '<path d="M4.2 9.2A8 8 0 0117 6.4"/><path d="M19.8 14.8A8 8 0 017 17.6"/><path d="M17 2.6v3.9h-3.9M7 21.4v-3.9h3.9"/>',
+  chart: '<path d="M4 19V4.8"/><path d="M4 19h16"/><path d="M7 15.2l4-4.2 3 2.8 4.6-5.6"/>',
+  doc: '<path d="M6.2 3.2h7.6L18 7.4V21H6.2z"/><path d="M13.8 3.2v4.2H18"/><path d="M9 12h6M9 16h6"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="M15.6 15.6L20 20"/>',
+  check: '<path d="M5 12.6l4.4 4.4L19 6.6"/>',
+  cross: '<path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/>',
+  hand: '<path d="M4 12.4l3.6-3.6 3.4 3.4"/><path d="M20 12.4L16.4 8.8 12.4 12.8"/><path d="M8 16l3.6 3.6 3.4-3.4"/><path d="M11.2 9.2l2.6 2.6"/>',
+  flag: '<path d="M6 21V3.6"/><path d="M6 4.6h11.4l-2.2 4.2 2.2 4.2H6"/>',
+  bank: '<path d="M3 9.8L12 4l9 5.8"/><path d="M5.4 10.4v8.4M9.6 10.4v8.4M14.4 10.4v8.4M18.6 10.4v8.4"/><path d="M3 21h18"/>',
+  bell: '<path d="M6.2 16.4V11a5.8 5.8 0 0111.6 0v5.4l1.8 2.8H4.4z"/><path d="M10 21h4"/>',
+  building: '<rect x="4.4" y="3.6" width="15.2" height="17.4" rx="2.2"/><path d="M8.2 8h2M13.8 8h2M8.2 12h2M13.8 12h2M8.2 16h2M13.8 16h2"/>',
+  cake: '<path d="M4 20.4h16v-6a3 3 0 00-3-3H7a3 3 0 00-3 3z"/><path d="M12 11.4V8.2"/><circle cx="12" cy="6.4" r="1.2"/>',
+  ticket: '<path d="M3 9.4V6h18v3.4a2.6 2.6 0 000 5.2V18H3v-3.4a2.6 2.6 0 000-5.2z"/><path d="M9.4 6v12" stroke-dasharray="2 2.4"/>',
+  shield: '<path d="M12 3l7.2 3v6.2c0 4.5-3.1 7.8-7.2 9.2-4.1-1.4-7.2-4.7-7.2-9.2V6z"/>',
+  lock: '<rect x="5" y="10.6" width="14" height="9.4" rx="2.6"/><path d="M8.2 10.6V8a3.8 3.8 0 017.6 0v2.6"/>',
+  star: '<path d="M12 3.4l2.7 5.5 6 .9-4.35 4.25 1.03 6-5.38-2.85L6.62 20.1l1.03-6L3.3 9.8l6-.9z" fill="currentColor" stroke="none"/>',
+  medal: '<circle cx="12" cy="14.6" r="5.4"/><path d="M7.6 3.2L11 9.6M16.4 3.2L13 9.6"/>',
+  flame: '<path d="M12 21c4.1 0 6.2-2.7 6.2-5.7 0-4.5-4.1-5.5-4.1-9.6-2.1 1-3.1 3.1-3.1 4.7 0 1.2-.8 1.6-1.4 1-.9-1-1.7-2-1.7-3.7C6.5 9.6 5.8 11.5 5.8 14.5 5.8 18.3 7.9 21 12 21z" fill="currentColor" stroke="none"/>',
+  speaker: '<path d="M4 10v4h3.2l4 3V7l-4 3z"/><path d="M15 9.2a4 4 0 010 5.6"/><path d="M17.6 6.6a7.6 7.6 0 010 10.8"/>',
+  mute: '<path d="M4 10v4h3.2l4 3V7l-4 3z"/><path d="M15 9.4l5 5.2M20 9.4l-5 5.2"/>',
+  bulb: '<path d="M9.4 18.2h5.2"/><path d="M10.4 21h3.2"/><path d="M12 3a6 6 0 00-3.6 10.8V16h7.2v-2.2A6 6 0 0012 3z"/>',
+  target: '<circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/>',
+  trophy: '<path d="M8 3.8h8v5.4a4 4 0 01-8 0z"/><path d="M8 5H5.2v1.8A3.2 3.2 0 008.4 10M16 5h2.8v1.8A3.2 3.2 0 0115.6 10"/><path d="M12 13.4v3.8"/><path d="M9.2 21h5.6"/><path d="M10 21c0-2.2 1-4 2-4s2 1.8 2 4"/>',
+  arrowRight: '<path d="M10 5l7 7-7 7"/>',
+  arrowLeft: '<path d="M14 5l-7 7 7 7"/>',
+  book: '<path d="M4.4 5.6A2.4 2.4 0 016.8 3.2H19v15.4H6.8A2.4 2.4 0 004.4 21z"/><path d="M19 18.6v2.2H6.8"/>',
+  percent: '<path d="M6.6 18L17.4 6"/><circle cx="7.8" cy="7.8" r="2.5"/><circle cx="16.2" cy="16.2" r="2.5"/>',
+  scale: '<path d="M3.6 7.6h16.8"/><path d="M12 3.6v4"/><path d="M7.6 7.6L4.2 14.4h6.8z"/><path d="M16.4 7.6l-3.4 6.8h6.8z"/><path d="M12 20.4h-1.6a3.2 3.2 0 01-3.2-3.2"/>',
+  drop: '<path d="M12 3s6.2 6.8 6.2 10.8A6.2 6.2 0 115.8 13.8C5.8 9.8 12 3 12 3z"/>',
+  network: '<circle cx="12" cy="5.6" r="2.6"/><circle cx="5.8" cy="17.6" r="2.6"/><circle cx="18.2" cy="17.6" r="2.6"/><path d="M10.9 8L7 15.4M13.1 8l3.9 7.4M8.4 17.6h7.2"/>',
+  shark: '<path d="M12 3.4c.6 3.9 3.2 6.9 7.4 8.9-3.7.3-5.9 1.4-7.4 3.4-1.5-2-3.7-3.1-7.4-3.4C8.8 10.3 11.4 7.3 12 3.4z"/><path d="M3.4 19.6c2.9-1.7 5.8-1.7 8.6 0 2.8 1.7 5.7 1.7 8.6 0"/>',
+  key: '<circle cx="8" cy="12" r="3.2"/><path d="M11.2 12H21"/><path d="M17.4 12v3.2M20.4 12v2.2"/>',
+  briefcase: '<rect x="3.2" y="7.4" width="17.6" height="12.4" rx="2.2"/><path d="M9 7.4V5h6v2.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.9"/>',
+  users: '<circle cx="9" cy="9" r="3.2"/><path d="M3.4 19.4c0-3.1 2.5-5.4 5.6-5.4s5.6 2.3 5.6 5.4"/><path d="M15.6 6.2a3 3 0 010 5.8M17 14.4c2.2.5 3.6 2.4 3.6 5"/>'
+};
+const EMO = {
+  "🛍️":"cart","💰":"coin","🔁":"loop","📈":"chart","💸":"coin","🚩":"flag","🏁":"flag","💵":"coin",
+  "🤝":"hand","🎯":"target","📑":"doc","🔎":"search","💹":"chart","✖️":"loop","🏢":"building","🏦":"bank",
+  "📜":"doc","🔔":"bell","🌍":"network","🍰":"cake","💡":"bulb","🔥":"flame","🦈":"shark","🔒":"lock",
+  "🏅":"medal","🏆":"trophy","🎉":"star","💪":"flame","💧":"drop","⚖️":"scale","📄":"doc","💳":"ticket",
+  "1️⃣":"1","2️⃣":"2","3️⃣":"3","4️⃣":"4"
+};
+window.ICON = function(name, size, cls){
+  const key = EMO[name] || name;
+  const s = size || 20;
+  if(/^[1-9]$/.test(key)){
+    return `<svg class="ico ${cls||""}" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${key}</text></svg>`;
+  }
+  const d = P[key] || P.coin;
+  return `<svg class="ico ${cls||""}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+};
+window.ICON_NAMES = Object.keys(P);
+})();
+</script>
+<script>/* ===== رسومات SVG لكل مفهوم ===== */
+(function(){
+const C = {gold:"#f5c451", teal:"#2ee6c5", red:"#ff6b6b", violet:"#a78bfa", cyan:"#38bdf8", green:"#3ddc97", dim:"#5b6b85", white:"#eaf2ff", ink:"#0b1424"};
+const col = k => C[k] || k || C.teal;
+const W = 400, H = 212;
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function wrap(inner){
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a6"/><stop offset="1" stop-color="#e0a21c"/></linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9dffe9"/><stop offset="1" stop-color="#0fa88d"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3b3"/><stop offset="1" stop-color="#e04a4a"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3c4ff"/><stop offset="1" stop-color="#7c5cf0"/></linearGradient>
+    <linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3e6ff"/><stop offset="1" stop-color="#1d8fd1"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(46,230,197,.35)"/><stop offset="1" stop-color="rgba(46,230,197,0)"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>${inner}</svg>`;
+}
+const T = (x,y,t,cls="sv-lbl",extra="") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="middle" ${extra}>${esc(t)}</text>`;
+const gradOf = k => ({gold:"url(#gGold)",teal:"url(#gTeal)",red:"url(#gRed)",violet:"url(#gViolet)",cyan:"url(#gCyan)"}[k] || col(k));
+
+/* ---------- 1. أعمدة ---------- */
+function columns(v){
+  const items = v.items, max = Math.max(...items.map(i=>i.value))*1.15;
+  const n = items.length, gap = 18, bw = (W-56-gap*(n-1))/n, base = 168;
+  let g = `<line x1="24" y1="${base}" x2="${W-24}" y2="${base}" stroke="rgba(255,255,255,.12)"/>`;
+  items.forEach((it,i)=>{
+    const x = W-24-bw-(i*(bw+gap)); // RTL: first item on the right
+    const h = Math.max(6,(it.value/max)*126);
+    const c = gradOf(it.color || v.color || "teal");
+    g += `<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="9" fill="${c}" opacity=".95"/>`;
+    g += `<rect x="${x}" y="${base-h}" width="${bw}" height="5" rx="2.5" fill="rgba(255,255,255,.55)"/>`;
+    g += T(x+bw/2, base-h-9, it.value, "sv-val");
+    g += T(x+bw/2, base+18, it.label, "sv-lbl");
+  });
+  g += `<line x1="24" y1="24" x2="${W-24}" y2="24" stroke="rgba(255,255,255,.06)" stroke-dasharray="4 6"/>`;
+  return wrap(g);
+}
+
+/* ---------- 2. عمودين لكل شهر ---------- */
+function bars2(v){
+  const items = v.items, max = Math.max(...items.flatMap(i=>[i.a,i.b]))*1.2;
+  const groups = items.length, gw = (W-56)/groups, bw = Math.min(30, gw*0.3), base = 168;
+  let g = `<line x1="24" y1="${base}" x2="${W-24}" y2="${base}" stroke="rgba(255,255,255,.12)"/>`;
+  g += `<circle cx="${W-30}" cy="25" r="5" fill="url(#gRed)"/>`+T(W-42,30,v.legend[0],"sv-lbl","text-anchor='start'");
+  g += `<circle cx="${W-126}" cy="25" r="5" fill="url(#gTeal)"/>`+T(W-138,30,v.legend[1],"sv-lbl","text-anchor='start'");
+  items.forEach((it,i)=>{
+    const cx = W-28-gw*(i+0.5);
+    [[it.a,"red",-bw/2-3],[it.b,"teal",bw/2+3]].forEach(([val,ck,off])=>{
+      const h = Math.max(5,(val/max)*118), x = cx+off-bw/2;
+      g += `<rect x="${x}" y="${base-h}" width="${bw}" height="${h}" rx="7" fill="${gradOf(ck)}"/>`;
+      g += T(cx+off, base-h-7, val, "sv-lbl");
+    });
+    g += T(cx, base+18, it.label, "sv-lbl");
+  });
+  return wrap(g);
+}
+
+/* ---------- 3. أعمدة مكدسة (متكرر + جديد) ---------- */
+function stackedColumns(v){
+  const items = v.items, max = Math.max(...items.map(i=>i.base+i.add))*1.18;
+  const n = items.length, gap = 26, bw = (W-64-gap*(n-1))/n, base = 168;
+  let g = `<line x1="24" y1="${base}" x2="${W-24}" y2="${base}" stroke="rgba(255,255,255,.12)"/>`;
+  g += `<circle cx="${W-30}" cy="24" r="5" fill="url(#gTeal)"/>`+T(W-42,29,"متكرر","sv-lbl","text-anchor='start'");
+  g += `<circle cx="${W-120}" cy="24" r="5" fill="url(#gGold)"/>`+T(W-132,29,"عملاء جداد","sv-lbl","text-anchor='start'");
+  items.forEach((it,i)=>{
+    const x = W-32-bw-(i*(bw+gap));
+    const hb = (it.base/max)*122, ha = (it.add/max)*122;
+    g += `<rect x="${x}" y="${base-hb}" width="${bw}" height="${hb}" rx="8" fill="url(#gTeal)" opacity=".9"/>`;
+    g += `<rect x="${x}" y="${base-hb-ha}" width="${bw}" height="${ha+8}" rx="8" fill="url(#gGold)"/>`;
+    g += T(x+bw/2, base-hb-ha-9, it.base+it.add, "sv-val");
+    g += T(x+bw/2, base+18, it.label, "sv-lbl");
+  });
+  return wrap(g);
+}
+
+/* ---------- 4. شلال الربح ---------- */
+function waterfall(v){
+  const bars = v.bars, max = Math.max(...bars.map(b=>b.value))*1.2;
+  const n = bars.length, gap = 12, bw = (W-56-gap*(n-1))/n, base = 172, unit = 128/max;
+  let g = `<line x1="24" y1="${base}" x2="${W-24}" y2="${base}" stroke="rgba(255,255,255,.12)"/>`;
+  let run = 0, prevTop = base, prevX = null;
+  bars.forEach((b,i)=>{
+    const x = W-28-bw-(i*(bw+gap));
+    let top, h, c;
+    if(b.kind === "base" || b.kind === "total"){
+      run = b.value; h = b.value*unit; top = base-h; c = gradOf(b.kind==="total"?"gold":"cyan");
+    } else {
+      const start = run; run = run + b.value;
+      const a = base-Math.max(start,run)*unit, bb = base-Math.min(start,run)*unit;
+      top = a; h = Math.max(4, bb-a); c = gradOf(b.value<0?"red":"teal");
+    }
+    g += `<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="8" fill="${c}"/>`;
+    if(prevX !== null){
+      g += `<line x1="${prevX}" y1="${prevTop}" x2="${x+bw}" y2="${prevTop}" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/>`;
+    }
+    const lbl = b.kind==="down" ? b.value : b.value;
+    g += T(x+bw/2, top-8, (b.kind==="down"&&b.value<0?"−":"")+Math.abs(lbl), "sv-val");
+    g += T(x+bw/2, base+18, b.label, "sv-lbl");
+    prevTop = b.kind==="down" ? base-run*unit : top;
+    prevX = x;
+  });
+  return wrap(g);
+}
+
+/* ---------- 5. دونات ---------- */
+function donut(v){
+  const cx=200, cy=104, r=62, circ=2*Math.PI*r, pct=v.pct/100;
+  const g = `
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="20"/>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${gradOf(v.color||"gold")}" stroke-width="20" stroke-linecap="round"
+    stroke-dasharray="${(circ*pct).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})" filter="url(#glow)"/>
+  <circle cx="${cx}" cy="${cy}" r="${r-26}" fill="rgba(255,255,255,.03)"/>
+  ${T(cx, cy+8, v.big, "sv-big", 'style="font-size:26px"')}
+  ${T(cx, cy+30, v.label, "sv-lbl")}
+  ${T(cx, 196, v.sub, "sv-cap")}`;
+  return wrap(g);
+}
+
+/* ---------- 6. شريط مقسّم ---------- */
+function stack(v){
+  const x0=22, w=W-44, y=96, h=46;
+  let g = "";
+  let cx = x0+w;
+  const segs = v.segs;
+  segs.forEach((s,i)=>{
+    const sw = w*(s.pct/100);
+    const rx = i===0? "14" : "0";
+    g += `<rect x="${cx-sw}" y="${y}" width="${Math.max(2,sw)}" height="${h}" fill="${s.color==="dim"?"#3a4a63":gradOf(s.color)}" opacity=".95"/>`;
+    if(sw > 46) g += T(cx-sw/2, y+h/2+5, s.pct+"%", "sv-val", 'style="font-size:13px"');
+    cx -= sw;
+  });
+  g += `<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="rgba(255,255,255,.16)"/>`;
+  g += T(W/2, y-24, v.head, "sv-big", 'style="font-size:15px"');
+  // legend: عمودين من اليمين
+  const ly0 = y + h + 26;
+  segs.forEach((s,i)=>{
+    const cx0 = Math.floor(i/2) === 0 ? W-22 : W/2 + 16;
+    const yy = ly0 + (i%2)*20;
+    g += `<circle cx="${cx0}" cy="${yy-4}" r="4.5" fill="${s.color==="dim"?"#3a4a63":gradOf(s.color)}"/>`;
+    g += `<text x="${cx0-12}" y="${yy}" class="sv-lbl" text-anchor="start">${esc(s.label)}</text>`;
+  });
+  return wrap(g);
+}
+
+/* ---------- 7. شبكة 100 مربع ---------- */
+function grid(pct, color, cross, x, y, size, gap, dimAll){
+  let g = "";
+  for(let i=0;i<100;i++){
+    const r = Math.floor(i/10), c = i%10;
+    const gx = x + c*(size+gap), gy = y + r*(size+gap);
+    const on = i < Math.round(pct);
+    g += `<rect x="${gx}" y="${gy}" width="${size}" height="${size}" rx="2.5"
+      fill="${on ? gradOf(color) : (dimAll? "#1b2739":"rgba(255,255,255,.07)")}" opacity="${on?1:.9}"/>`;
+    if(cross && on) g += `<path d="M${gx+size*.3} ${gy+size*.3} L${gx+size*.7} ${gy+size*.7} M${gx+size*.7} ${gy+size*.3} L${gx+size*.3} ${gy+size*.7}" stroke="#0b1424" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+  return g;
+}
+function squares(v){
+  const size = 13, gap = 3.4, gw = 10*size+9*gap, x = (W-gw)/2;
+  let g = `<rect x="${x-10}" y="34" width="${gw+20}" height="${gw+20}" rx="14" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.07)"/>`;
+  g += grid(v.filled, v.color||"gold", v.cross, x, 44, size, gap);
+  g += T(W/2, 26, v.head, "sv-big", 'style="font-size:19px"');
+  return wrap(g);
+}
+function dilution(v){
+  const groups = v.groups, gw = (W-40)/groups.length, size = 7, gap = 1.8, block = 10*size+9*gap;
+  let g = "";
+  groups.forEach((gr,i)=>{
+    const x = W-20-gw*(i+0.5)-block/2;
+    const y = 40;
+    g += grid(gr.pct, i===0?"teal":"gold", false, x, y, size, gap, false);
+    g += `<rect x="${x-6}" y="${y-6}" width="${block+12}" height="${block+12}" rx="10" fill="none" stroke="rgba(255,255,255,.09)"/>`;
+    g += T(x+block/2, y+block+26, gr.label, "sv-lbl");
+    g += T(x+block/2, y+block+46, gr.pct+"%", "sv-val");
+  });
+  return wrap(g);
+}
+
+/* ---------- 8. خط بياني ---------- */
+function linePath(points, w, h, pad){
+  const max = Math.max(...points), min = Math.min(...points);
+  const range = (max-min) || 1;
+  return points.map((p,i)=>{
+    const x = pad + (i*(w-pad*2))/(points.length-1);
+    const y = h - pad - ((p-min)/range)*(h-pad*2-10);
+    return [x,y];
+  });
+}
+function lineChart(v, series, opts){
+  const pad = 26, top = 34, bottom = 172;
+  let all = series.flatMap(s=>s.points);
+  let min = Math.min(...all, opts.zero?0:Infinity), max = Math.max(...all);
+  if(opts.zero) min = Math.min(min, 0);
+  const range = (max-min)||1;
+  const X = i => W-pad - (i*(W-pad*2))/(series[0].points.length-1);
+  const Y = p => bottom - ((p-min)/range)*(bottom-top);
+  let g = `<line x1="22" y1="${bottom}" x2="${W-22}" y2="${bottom}" stroke="rgba(255,255,255,.14)"/>`;
+  if(opts.zero && min<0){
+    const zy = Y(0);
+    g += `<line x1="22" y1="${zy}" x2="${W-22}" y2="${zy}" stroke="rgba(255,255,255,.3)" stroke-dasharray="5 5"/>`;
+    g += `<text x="${W-44}" y="${zy-7}" class="sv-cap" text-anchor="middle">صفر</text>`;
+  }
+  series.forEach(s=>{
+    const pts = s.points.map((p,i)=>`${X(i).toFixed(1)},${Y(p).toFixed(1)}`).join(" ");
+    const area = `M${X(0)},${bottom} L${pts.split(" ").join(" L")} L${X(s.points.length-1)},${bottom} Z`;
+    g += `<path d="${area}" fill="${col(s.color)}" opacity=".08"/>`;
+    g += `<polyline points="${pts}" fill="none" stroke="${col(s.color)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const li = s.points.length-1;
+    g += `<circle cx="${X(li)}" cy="${Y(s.points[li])}" r="5" fill="${col(s.color)}" filter="url(#glow)"/>`;
+  });
+  if(opts.marker){
+    const mi = Math.floor(series[0].points.length/2);
+    g += `<circle cx="${X(mi)}" cy="${Y(series[0].points[mi])}" r="7" fill="#fff"/>`;
+    g += `<circle cx="${X(mi)}" cy="${Y(series[0].points[mi])}" r="12" fill="none" stroke="rgba(255,255,255,.4)"/>`;
+    g += `<text x="${X(mi)}" y="${Y(series[0].points[mi])+30}" class="sv-val" text-anchor="middle">نقطة التعادل</text>`;
+  }
+  if(series.length>1){
+    let lx = W-26;
+    series.forEach(s=>{
+      g += `<circle cx="${lx-58}" cy="24" r="5" fill="${col(s.color)}"/>`;
+      g += `<text x="${lx-48}" y="29" class="sv-lbl" text-anchor="start">${esc(s.label)}</text>`;
+      lx -= 110;
+    });
+  }
+  return wrap(g);
+}
+const line = v => lineChart(v, [{color:v.color||"teal", points:v.points}], {zero:v.zero, marker:v.marker});
+const line2 = v => lineChart(v, v.series, {});
+
+/* ---------- 9. دوائر متداخلة ---------- */
+function rings(v){
+  const cx = 142, cy = 106;
+  let g = "";
+  const rad = [80, 56, 34];
+  v.rings.forEach((r,i)=>{
+    g += `<circle cx="${cx}" cy="${cy}" r="${rad[i]}" fill="${col(r.color)}" opacity="${[0.10,0.16,0.26][i]}" stroke="${col(r.color)}" stroke-width="1.8" stroke-opacity=".8"/>`;
+  });
+  g += `<circle cx="${cx}" cy="${cy}" r="7" fill="url(#gGold)"/>`;
+  v.rings.forEach((r,i)=>{
+    const yy = 54 + i*42;
+    g += `<rect x="228" y="${yy-16}" width="${W-228-20}" height="34" rx="11" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)"/>`;
+    g += `<circle cx="${W-30}" cy="${yy-3}" r="4.5" fill="${col(r.color)}"/>`;
+    g += `<text x="${W-42}" y="${yy-3}" class="sv-lbl" text-anchor="start">${esc(r.label)}</text>`;
+    g += `<text x="${W-42}" y="${yy+12}" class="sv-val" text-anchor="start" style="font-size:11.5px">${esc(r.value)}</text>`;
+  });
+  return wrap(g);
+}
+
+/* ---------- 10. خطوات بأسهم ---------- */
+function flow(v){
+  const steps = v.steps, n = steps.length, slot = (W-28)/n;
+  let g = "";
+  steps.forEach((s,i)=>{
+    const cx = W-14-slot*(i+0.5);
+    const cy = 100;
+    g += `<circle cx="${cx}" cy="${cy}" r="26" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>`;
+    g += `<circle cx="${cx}" cy="${cy}" r="26" fill="${col(i%2?"violet":"gold")}" opacity=".14"/>`;
+    g += `<g transform="translate(${cx-13},${cy-13})" style="color:${col(i%2?"violet":"gold")}">${window.ICON(s.icon,26)}</g>`;
+    g += `<text x="${cx}" y="${cy+50}" class="sv-lbl" text-anchor="middle" style="font-size:10.5px">${esc(s.label)}</text>`;
+    if(i<n-1){
+      const ax = cx-slot+8, bx = cx-26-10;
+      g += `<path d="M${ax+6} ${cy} L${bx} ${cy}" stroke="rgba(245,196,81,.55)" stroke-width="2" stroke-dasharray="4 4"/>`;
+      g += `<path d="M${bx+7} ${cy-4} L${bx} ${cy} L${bx+7} ${cy+4}" fill="none" stroke="rgba(245,196,81,.75)" stroke-width="2"/>`;
+    }
+  });
+  return wrap(g);
+}
+
+/* ---------- 11. عدّاد نصف دائري ---------- */
+function gauge(v){
+  const cx=200, cy=150, r=84, a0=Math.PI, a1=0;
+  const arc = (from,to,color,width)=>{
+    const p0=[cx+r*Math.cos(from), cy-r*Math.sin(from)], p1=[cx+r*Math.cos(to), cy-r*Math.sin(to)];
+    const large = Math.abs(to-from)>Math.PI?1:0;
+    return `<path d="M${p0[0]} ${p0[1]} A${r} ${r} 0 ${large} 1 ${p1[0]} ${p1[1]}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+  };
+  const end = Math.PI*(1-v.pct);
+  let g = arc(a0,a1,"rgba(255,255,255,.08)",20);
+  g += arc(a0,Math.max(0.02,end),gradOf(v.color||"gold"),20);
+  g += `<text x="${cx}" y="${cy-18}" text-anchor="middle" class="sv-big" style="font-size:44px">${esc(v.big)}</text>`;
+  g += `<text x="${cx}" y="${cy+8}" text-anchor="middle" class="sv-lbl" style="font-size:14px">${esc(v.label)}</text>`;
+  g += `<text x="${cx}" y="${cy+44}" text-anchor="middle" class="sv-cap">${esc(v.sub)}</text>`;
+  return wrap(g);
+}
+
+/* ---------- 12. مقارنة عمودين ---------- */
+function compare(v){
+  const mk = (side, x)=>{
+    const c = gradOf(side.color);
+    return `<rect x="${x}" y="30" width="168" height="152" rx="18" fill="rgba(255,255,255,.035)" stroke="${col(side.color)}" stroke-opacity=".35"/>
+    <rect x="${x}" y="30" width="168" height="4" rx="2" fill="${c}"/>
+    <text x="${x+84}" y="60" class="sv-lbl" text-anchor="middle" style="font-size:12.5px">${esc(side.title)}</text>
+    <text x="${x+84}" y="104" class="sv-big" text-anchor="middle" style="font-size:30px;fill:${col(side.color)}">${esc(side.value)}</text>
+    <text x="${x+84}" y="132" class="sv-lbl" text-anchor="middle" style="font-size:10.5px">${esc(side.sub)}</text>`;
+  };
+  let g = mk(v.left, 22) + mk(v.right, W-22-168);
+  g += `<circle cx="200" cy="106" r="16" fill="#0b1424" stroke="rgba(255,255,255,.14)"/><text x="200" y="111" text-anchor="middle" class="sv-lbl">vs</text>`;
+  return wrap(g);
+}
+
+/* ---------- 13. بطاقة رقم ---------- */
+function badge(v){
+  const c = gradOf(v.color||"gold");
+  const g = `<circle cx="200" cy="86" r="62" fill="${col(v.color||"gold")}" opacity=".08"/>
+  <circle cx="200" cy="86" r="44" fill="${col(v.color||"gold")}" opacity=".13" stroke="${col(v.color||"gold")}" stroke-opacity=".3"/>
+  <text x="200" y="98" text-anchor="middle" style="font-size:34px"></text>
+  <g transform="translate(178,64)" style="color:${col(v.color||"gold")}">${window.ICON(v.icon,44)}</g>
+  <text x="200" y="176" class="sv-big" text-anchor="middle" style="font-size:32px;fill:${col(v.color||"gold")}">${esc(v.big)}</text>
+  <text x="200" y="198" class="sv-lbl" text-anchor="middle" style="font-size:12.5px">${esc(v.label)}</text>
+  <text x="200" y="16" class="sv-cap" text-anchor="middle">${esc(v.sub)}</text>`;
+  return wrap(g);
+}
+
+/* ---------- 14. قمع ---------- */
+function funnel(v){
+  const steps = v.steps, n = steps.length;
+  let g = "";
+  const topY = 34, hh = 42;
+  steps.forEach((s,i)=>{
+    const wTop = 300 - i*72, wBot = 300 - (i+1)*72;
+    const y = topY + i*(hh+14);
+    const x0 = (W-wTop)/2, x1 = (W+wTop)/2, x2 = (W+wBot)/2, x3 = (W-wBot)/2;
+    const c = [ "cyan","violet","gold" ][i%3];
+    g += `<path d="M${x0} ${y} L${x1} ${y} L${x2} ${y+hh} L${x3} ${y+hh} Z" fill="${col(c)}" opacity="${0.9-i*0.18}" stroke="${col(c)}" stroke-opacity=".5"/>`;
+    g += `<text x="${W/2}" y="${y+27}" text-anchor="middle" class="sv-val" style="font-size:13px;fill:#08131f;font-weight:800">${esc(s.label)}</text>`;
+    g += `<text x="${x1+12}" y="${y+27}" class="sv-lbl" text-anchor="start">${esc(s.value)}</text>`;
+  });
+  return wrap(g);
+}
+
+/* ---------- 15. قائمة فحص ---------- */
+function checklist(v){
+  let g = `<rect x="150" y="22" width="228" height="170" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)"/>
+  <rect x="150" y="22" width="228" height="34" rx="16" fill="rgba(245,196,81,.12)"/>
+  <text x="${W-32}" y="44" class="sv-val" text-anchor="start" style="font-size:12.5px">${esc(v.head)}</text>
+  <circle cx="88" cy="104" r="52" fill="rgba(245,196,81,.08)" stroke="rgba(245,196,81,.3)"/>
+  <g transform="translate(65,81)" style="color:#f5c451">${window.ICON(v.icon,46)}</g>`;
+  v.items.forEach((it,i)=>{
+    const y = 80 + i*28;
+    g += `<circle cx="${W-36}" cy="${y-4}" r="8" fill="rgba(61,220,151,.18)" stroke="rgba(61,220,151,.55)"/>`;
+    g += `<path d="M${W-40} ${y-4} l3 3.4 l6 -7" fill="none" stroke="#3ddc97" stroke-width="2" stroke-linecap="round"/>`;
+    g += `<text x="${W-52}" y="${y}" class="sv-lbl" text-anchor="start" style="font-size:11px">${esc(it)}</text>`;
+  });
+  return wrap(g);
+}
+
+/* ---------- 16. درع ---------- */
+function shield(v){
+  const cx=118, cy=108;
+  let g = `<path d="M${cx} ${cy-64} L${cx+58} ${cy-38} L${cx+58} ${cy+10} C${cx+58} ${cy+48} ${cx+26} ${cy+66} ${cx} ${cy+78} C${cx-26} ${cy+66} ${cx-58} ${cy+48} ${cx-58} ${cy+10} L${cx-58} ${cy-38} Z"
+    fill="rgba(46,230,197,.08)" stroke="rgba(46,230,197,.5)" stroke-width="2"/>`;
+  g += `<path d="M${cx-16} ${cy+4} l12 12 l22 -26" fill="none" stroke="#2ee6c5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g += `<text x="${cx}" y="${cy+62}" class="sv-cap" text-anchor="middle">${esc(v.head)}</text>`;
+  v.items.forEach((it,i)=>{
+    const y = 54 + i*34;
+    g += `<rect x="212" y="${y-20}" width="${W-212-22}" height="28" rx="9" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)"/>`;
+    g += `<circle cx="${W-32}" cy="${y-6}" r="4" fill="#2ee6c5"/>`;
+    g += `<text x="${W-44}" y="${y-1}" class="sv-lbl" text-anchor="start" style="font-size:11px">${esc(it)}</text>`;
+  });
+  return wrap(g);
+}
+
+/* ---------- 17. خندق ---------- */
+function moat(v){
+  const cx=200, cy=104;
+  let g = "";
+  [104, 82, 60].forEach((r,i)=>{
+    g += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*0.66}" fill="none" stroke="rgba(56,189,248,${0.16+i*0.14})" stroke-width="${2+i}" stroke-dasharray="${i===2?"":"8 7"}"/>`;
+  });
+  g += `<rect x="${cx-44}" y="${cy-32}" width="88" height="64" rx="14" fill="rgba(245,196,81,.16)" stroke="rgba(245,196,81,.55)"/>`;
+  g += `<text x="${cx}" y="${cy+5}" text-anchor="middle" class="sv-val" style="font-size:12px">${esc(v.head)}</text>`;
+  const pos = [[104,40],[296,40],[104,172],[296,172]];
+  v.items.forEach((it,i)=>{
+    const [x,y] = pos[i];
+    const w = Math.max(78, it.length*7.6+22);
+    g += `<rect x="${x-w/2}" y="${y-16}" width="${w}" height="30" rx="15" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>`;
+    g += `<text x="${x}" y="${y+3}" class="sv-lbl" text-anchor="middle" style="font-size:10.5px">${esc(it)}</text>`;
+  });
+  return wrap(g);
+}
+
+/* ---------- 18. كراسي مجلس ---------- */
+function seats(v){
+  const n = v.total, filled = v.filled, slot = 300/n;
+  let g = `<text x="${W/2}" y="34" class="sv-big" text-anchor="middle" style="font-size:16px">${esc(v.head)}</text>`;
+  for(let i=0;i<n;i++){
+    const cx = 350 - slot*(i+0.5);
+    const on = i < filled;
+    g += `<rect x="${cx-26}" y="70" width="52" height="52" rx="16" fill="${on?"url(#gGold)":"rgba(255,255,255,.06)"}" stroke="${on?"rgba(255,255,255,.4)":"rgba(255,255,255,.12)"}"/>`;
+    g += `<circle cx="${cx}" cy="88" r="8" fill="${on?"#0b1424":"#54657f"}"/><rect x="${cx-13}" y="99" width="26" height="12" rx="6" fill="${on?"#0b1424":"#54657f"}"/>`;
+  }
+  g += `<text x="${W/2}" y="156" class="sv-lbl" text-anchor="middle" style="font-size:13px">${esc(v.sub)}</text>`;
+  g += `<rect x="60" y="170" width="${W-120}" height="8" rx="4" fill="rgba(255,255,255,.1)"/>`;
+  g += `<rect x="60" y="170" width="${(W-120)*filled/n}" height="8" rx="4" fill="url(#gGold)"/>`;
+  return wrap(g);
+}
+
+
+/* ---------- 19. ميزان التقييم ---------- */
+function scale(v){
+  const cy = 106, lx = 104, rx = 296;
+  let g = `<path d="M${lx} 44 L${rx} 44" stroke="#f5c451" stroke-width="7" stroke-linecap="round"/>`;
+  g += `<circle cx="200" cy="44" r="7" fill="#0b1424" stroke="#f5c451" stroke-width="3"/>`;
+  g += `<path d="M186 44 L200 20 L214 44" fill="none" stroke="rgba(245,196,81,.6)" stroke-width="2"/>`;
+  g += `<path d="M200 44 L200 118" stroke="rgba(255,255,255,.25)" stroke-width="3"/>`;
+  g += `<path d="M176 132 L224 132 L200 112 Z" fill="rgba(245,196,81,.16)" stroke="rgba(245,196,81,.55)" stroke-width="2"/>`;
+  [[lx,"teal",v.left],[rx,"gold",v.right]].forEach(([x,ck,side])=>{
+    g += `<path d="M${x} 46 L${x} 66" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`;
+    g += `<path d="M${x-36} 66 h72 l-12 28 h-48 z" fill="${col(ck)}" opacity=".18" stroke="${col(ck)}" stroke-opacity=".75" stroke-width="1.8"/><path d="M${x-30} 74 h60" stroke="${col(ck)}" stroke-opacity=".5" stroke-width="1.6"/>`;
+    g += `<text x="${x}" y="164" class="sv-big" text-anchor="middle" style="font-size:15px;fill:${col(ck)}">${esc(side.label)}</text>`;
+    g += `<text x="${x}" y="184" class="sv-cap" text-anchor="middle">${esc(side.sub)}</text>`;
+  });
+  return wrap(g);
+}
+
+const KINDS = {scale, columns, bars2, stackedColumns, waterfall, donut, stack, squares, dilution, line, line2, rings, flow, gauge, compare, badge, funnel, checklist, shield, moat, seats};
+window.renderVisual = function(vis){
+  const fn = KINDS[vis.kind];
+  const svg = fn ? fn(vis) : "";
+  return `<div class="visual">${svg}${vis.caption?`<div class="vcap">${esc(vis.caption)}</div>`:""}</div>`;
+};
+window.VISUAL_KINDS = Object.keys(KINDS);
+})();
+</script>
+<script>/* ===== منطق التطبيق ===== */
+(function(){
+const KEY = "shark-academy-v1";
+const PASS = 4; // لازم 4 من 5 صح
+const LVL = 150;
+const $ = s => document.querySelector(s);
+const ICON = window.ICON;
+function hydrateIcons(root){
+  (root || document).querySelectorAll("[data-ico]").forEach(el=>{
+    if(el.firstElementChild) return;
+    el.innerHTML = ICON(el.getAttribute("data-ico"), +(el.getAttribute("data-s")||18));
+  });
+}
+const app = $("#app");
+
+let S = load();
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+    return { xp: d.xp|0, muted: !!d.muted, lessons: d.lessons || {} };
+  }catch(e){ return { xp:0, muted:false, lessons:{} }; }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const lessons = window.LESSONS;
+const total = lessons.length;
+const doneCount = () => lessons.filter(l => S.lessons[l.id] && S.lessons[l.id].done).length;
+const starsTotal = () => lessons.reduce((a,l)=> a + ((S.lessons[l.id] && S.lessons[l.id].stars) || 0), 0);
+const unlocked = id => {
+  const i = lessons.findIndex(l => l.id === id);
+  if(i < 0) return false;
+  return i === 0 || !!(S.lessons[lessons[i-1].id] && S.lessons[lessons[i-1].id].done);
+};
+const nextLesson = () => lessons.find(l => !(S.lessons[l.id] && S.lessons[l.id].done)) || lessons[lessons.length-1];
+
+/* ---------- صوت ---------- */
+let AC = null;
+function beep(freqs, dur, type){
+  if(S.muted) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || "sine"; o.frequency.value = f;
+      const t = AC.currentTime + i*(dur*0.8);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.02);
+    });
+  }catch(e){}
+}
+const sfx = {
+  ok: () => beep([660, 880], 0.14, "triangle"),
+  bad: () => beep([220, 165], 0.18, "sawtooth"),
+  tap: () => beep([520], 0.06, "sine"),
+  win: () => beep([523, 659, 784, 1046], 0.16, "triangle"),
+  lock: () => beep([180, 140], 0.12, "square")
+};
+
+/* ---------- كونفيتي ---------- */
+function confetti(){
+  const cv = $("#confetti"); if(!cv) return;
+  const ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#f5c451","#2ee6c5","#a78bfa","#38bdf8","#3ddc97","#ffe7a6"];
+  const P = Array.from({length:120}, ()=>({
+    x: innerWidth/2 + (Math.random()-0.5)*220, y: innerHeight*0.32,
+    vx: (Math.random()-0.5)*9, vy: -Math.random()*11-3,
+    s: 4+Math.random()*6, c: cols[(Math.random()*cols.length)|0], r: Math.random()*6, vr:(Math.random()-0.5)*0.4
+  }));
+  let t0 = performance.now();
+  const start = t0;
+  (function tick(t){
+    const dt = Math.min(32, t-t0); t0 = t;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{
+      p.vy += 0.32; p.x += p.vx; p.y += p.vy; p.vx *= 0.995; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.globalAlpha = 0.9;
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6); ctx.restore();
+    });
+    if(t - start < 2600) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height);
+  })(t0);
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){
+  const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove("show"), 2200);
+}
+
+/* ---------- هيدر ---------- */
+function header(){
+  const lvl = 1 + Math.floor(S.xp / LVL);
+  const into = S.xp % LVL;
+  return `<div class="top">
+    <div class="top-row">
+      <div class="logo"><span class="mark"><span class="i" data-ico="shark" data-s="20"></span></span><span>أكاديمية <b>شارك تانك</b></span></div>
+      <div class="spacer"></div>
+      <div class="chip gold"><span class="i" data-ico="medal" data-s="13"></span> ${lvl}</div>
+      <button class="iconbtn" data-act="mute" aria-label="الصوت"><span class="i" data-ico="${S.muted?"mute":"speaker"}" data-s="17"></span></button>
+    </div>
+    <div class="xpbar"><i style="width:${Math.round(into/LVL*100)}%"></i></div>
+    <div class="xpmeta"><span>مستوى ${lvl} • ${S.xp} نقطة</span><span>${LVL-into} نقطة للمستوى الجاي</span></div>
+  </div>`;
+}
+
+/* ---------- خريطة الدروس ---------- */
+function mapScreen(){
+  const cur = nextLesson();
+  const LOCK = '<span class="lock"><span class="i" data-ico="lock" data-s="20"></span></span>';
+  const cards = lessons.map((l,i)=>{
+    const st = S.lessons[l.id];
+    const open = unlocked(l.id);
+    const cls = st && st.done ? "done" : (open ? "current" : "locked");
+    const stars = st ? "★".repeat(st.stars) + "☆".repeat(3-st.stars) : (open? "" : "");
+    return `<div class="node-row">
+      <button class="node ${cls}" data-act="${open?"lesson":"locked"}" data-id="${l.id}" aria-label="${l.title}">
+        ${open ? (st&&st.done? "✓" : l.id) : LOCK}
+      </button>
+      <div class="ninfo ${open?"":"locked"}" data-act="${open?"lesson":"locked"}" data-id="${l.id}">
+        <h3><span class="i" data-ico="${l.emoji}" data-s="15"></span> ${l.title}</h3>
+        <small>${l.terms.length} مصطلحات • ${l.quiz.length} أسئلة${open?"":" • مقفول"}</small>
+        ${stars? `<div class="stars">${stars}</div>`:""}
+      </div>
+    </div>`;
+  }).join("");
+
+  return header() + `<div class="wrap">
+    <div class="hero">
+      <h1>اتعلم بيزنس زي اللي بيقفوا <span>قدام الشاركس</span></h1>
+      <p>${total} دروس، ${lessons.reduce((a,l)=>a+l.terms.length,0)} مصطلح، وكل مفهوم مشروح بصورة. خلّص الأسئلة صح عشان تفتح اللي بعده.</p>
+      <div class="stats">
+        <div class="stat"><b>${doneCount()}/${total}</b><span>دروس خلصت</span></div>
+        <div class="stat"><b>${S.xp}</b><span>نقطة XP</span></div>
+        <div class="stat"><b>${starsTotal()}</b><span>نجوم</span></div>
+      </div>
+    </div>
+    <div class="pathhead"><h2>مسارك</h2><div class="line"></div><span class="chip">${doneCount()===total?'<span class="i" data-ico="star" data-s="13"></span> خلصت كل الدروس':"الدرس الجاي: "+cur.title}</span></div>
+    <div class="path">${cards}</div>
+    <div class="foot-note">المصطلحات دي هي نفسها اللي بتتسأل في عروض شارك تانك: من الإيراد والهامش، للتقييم والحصص، لحد الخروج.</div>
+    <button class="reset" data-act="reset">مسح التقدم والبدء من الأول</button>
+  </div>`;
+}
+
+/* ---------- شاشة الدرس ---------- */
+function lessonScreen(id, idx){
+  const l = lessons.find(x=>x.id===id); if(!l) return mapScreen();
+  if(!unlocked(id)){ return mapScreen() + lockedModal(id); }
+  const i = Math.max(0, Math.min(l.terms.length-1, idx|0));
+  const t = l.terms[i];
+  const dots = l.terms.map((_,k)=>`<i class="${k<i?"past":(k===i?"on":"")}"></i>`).join("");
+  return header() + `
+  <div class="lessonhead">
+    <button class="back" data-act="map" aria-label="رجوع">→</button>
+    <div class="t"><small>الدرس ${l.id} • ${i+1} من ${l.terms.length}</small><h2>${l.title}</h2></div>
+  </div>
+  <div class="dots">${dots}</div>
+  <div class="card fadein">
+    ${window.renderVisual(t.vis)}
+    <div class="cbody">
+      <div class="termline"><h3>${t.ar}</h3><em>${t.en}</em></div>
+      <p class="def">${t.def}</p>
+      <div class="ex"><b>في شارك تانك:</b> ${t.ex}</div>
+      <div class="key"><span class="k"><span class="i" data-ico="bulb" data-s="18"></span></span><span>${t.key}</span></div>
+    </div>
+  </div>
+  <div class="lessonfoot">
+    ${i>0?`<button class="btn ghost" data-act="concept" data-id="${l.id}" data-i="${i-1}">السابق</button>`:""}
+    ${i<l.terms.length-1
+      ? `<button class="btn" data-act="concept" data-id="${l.id}" data-i="${i+1}">التالي ←</button>`
+      : `<button class="btn teal" data-act="quiz" data-id="${l.id}">يلا للاختبار <span class="i" data-ico="shark" data-s="15"></span></button>`}
+  </div>`;
+}
+
+/* ---------- الاختبار ---------- */
+let Q = null;
+function rng(seed){ let s = seed>>>0 || 1; return ()=>{ s = (s*1664525 + 1013904223)>>>0; return s/4294967296; }; }
+function buildQuiz(l){
+  const items = l.quiz.map((q,qi)=>{
+    const opts = q.opts.map((t,i)=>({t, ok:i===q.a}));
+    const r = rng(l.id*97 + qi*31 + 11);
+    for(let i=opts.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
+    return { q:q.q, opts, why:q.why };
+  });
+  return { lesson:l, items, idx:0, picked:null, correct:0, streak:0, best:0, answers:[] };
+}
+function quizScreen(id){
+  const l = lessons.find(x=>x.id===id); if(!l) return mapScreen();
+  if(!unlocked(id)){ return mapScreen() + lockedModal(id); }
+  if(!Q || Q.lesson.id !== id) Q = buildQuiz(l);
+  const it = Q.items[Q.idx];
+  const opts = it.opts.map((o,i)=>{
+    let cls = "opt";
+    if(Q.picked !== null){
+      if(o.ok) cls += " ok";
+      else if(i === Q.picked) cls += " bad";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" data-act="opt" data-i="${i}" ${Q.picked!==null?"disabled":""}>
+      <span class="ltr">${["أ","ب","ج","د"][i]}</span><span>${o.t}</span></button>`;
+  }).join("");
+  const pct = Math.round((Q.idx)/Q.items.length*100);
+  return header() + `
+  <div class="qtop">
+    <button class="back" data-act="map" aria-label="رجوع">→</button>
+    <span class="qcount">سؤال ${Q.idx+1} من ${Q.items.length}</span>
+    <div class="qbar"><i style="width:${pct}%"></i></div>
+    ${Q.streak>1?`<span class="chip fire"><span class="i" data-ico="flame" data-s="12"></span> ${Q.streak}</span>`:""}
+  </div>
+  <div class="qcard fadein">
+    <span class="qtag"><span class="i" data-ico="shark" data-s="13"></span> ${Q.lesson.title}</span>
+    <h3>${it.q}</h3>
+    <div class="opts">${opts}</div>
+  </div>
+  ${Q.picked!==null?`<div class="explain show"><b class="${it.opts[Q.picked] && it.opts[Q.picked].ok?"good":"bad"}">${it.opts[Q.picked] && it.opts[Q.picked].ok ? '<span class="i" data-ico="check" data-s="14"></span> صح' : '<span class="i" data-ico="cross" data-s="14"></span> مش صح'}</b> ${it.why}</div>`:""}
+  ${Q.picked!==null?`<div class="lessonfoot">
+    <button class="btn" data-act="nextq">${Q.idx<Q.items.length-1?"السؤال اللي بعده ←":"شوف النتيجة"}</button>
+  </div>`:""}`;
+}
+function pickOption(i){
+  if(!Q || Q.picked !== null) return;
+  Q.picked = i;
+  const ok = Q.items[Q.idx].opts[i].ok;
+  if(ok){ Q.correct++; Q.streak++; Q.best = Math.max(Q.best, Q.streak); sfx.ok(); }
+  else { Q.streak = 0; sfx.bad(); }
+  render();
+}
+function nextQuestion(){
+  if(!Q) return;
+  if(Q.picked === null) return;
+  if(Q.idx < Q.items.length-1){ Q.idx++; Q.picked = null; sfx.tap(); render(); }
+  else finishQuiz();
+}
+function finishQuiz(){
+  const l = Q.lesson, passed = Q.correct >= PASS;
+  const stars = Q.correct === Q.items.length ? 3 : (passed ? 2 : 0);
+  const prev = S.lessons[l.id] || {};
+  if(passed){
+    S.lessons[l.id] = { done:true, stars: Math.max(stars, prev.stars||0), best: Math.max(Q.correct, prev.best||0) };
+    const gain = 50 + stars*15;
+    S.xp += (prev.done ? 10 : gain);
+    save();
+  }
+  const result = {passed, stars, correct:Q.correct, total:Q.items.length, lesson:l};
+  Q = null;
+  renderResult(result);
+}
+function renderResult(r){
+  const gain = r.passed ? 50 + r.stars*15 : 0;
+  const next = lessons[lessons.findIndex(l=>l.id===r.lesson.id)+1];
+  app.innerHTML = header() + `
+  <div class="result ${r.passed?"":"fail"} fadein">
+    <div class="big"><span class="i" data-ico="${r.passed?(r.stars===3?"trophy":"star"):"flame"}" data-s="54"></span></div>
+    <h2>${r.passed?(r.stars===3?"كامل العدد!":"عدّيت الدرس"):"لسه محتاج تحل صح"}</h2>
+    <p>${r.passed
+      ? `جاوبت ${r.correct} من ${r.total} صح. ${next? "الدرس اللي بعده اتفتح لك." : "خلصت كل الدروس، بقيت بتتكلم بيزنس بثقة."}`
+      : `جاوبت ${r.correct} من ${r.total}. محتاج ${PASS} صح عشان تعدي. راجع المفاهيم وجرب تاني، مفيش عقاب.`}</p>
+    <div class="ring">${[1,2,3].map(i=>`<i class="${i<=r.stars?"on":""}">★</i>`).join("")}</div>
+    <div class="rew">
+      <div><b>${r.correct}/${r.total}</b><span>إجابات صح</span></div>
+      <div><b>+${gain}</b><span>نقطة XP</span></div>
+      <div><b>${starsTotal()}</b><span>إجمالي النجوم</span></div>
+    </div>
+  </div>
+  <div class="lessonfoot">
+    ${r.passed
+      ? (next? `<button class="btn" data-act="lesson" data-id="${next.id}">يلا للدرس ${next.id} ←</button>`
+             : `<button class="btn" data-act="map">شوف مسارك</button>`)
+      : `<button class="btn" data-act="retry" data-id="${r.lesson.id}">جرّب تاني</button>`}
+    <button class="btn ghost" data-act="map">المسار</button>
+  </div>
+  <div class="foot-note">${r.passed?"الدرس اتحفظ في تقدمك. تقدر ترجع له في أي وقت.":"نصيحة: افتح الدرس من المسار واقرأ المفهوم اللي غلطت فيه، بعدها ارجع للاختبار."}</div>`;
+  hydrateIcons(app);
+  if(r.passed){ sfx.win(); confetti(); }
+}
+
+/* ---------- مودال القفل ---------- */
+function lockedModal(id){
+  const l = lessons.find(x=>x.id===id) || lessons[0];
+  const i = lessons.findIndex(x=>x.id===l.id);
+  const prev = lessons[Math.max(0,i-1)];
+  return `<div class="mask" data-act="close-modal">
+    <div class="modal" data-stop="1">
+      <button class="mclose" data-act="close-modal" aria-label="إغلاق">✕</button>
+      <div class="mi"><span class="i" data-ico="lock" data-s="44"></span></div>
+      <h3>الدرس ده مقفول</h3>
+      <p>عشان تفتح «${l.title}» لازم تخلص «${prev.title}» وتعدّي اختباره. ${PASS} إجابات صح من ${prev.quiz.length}.</p>
+      <button class="btn" data-act="lesson" data-id="${prev.id}">يلا للدرس اللي قبله</button>
+      <button class="btn ghost" data-act="close-modal" style="margin-top:10px;width:100%">رجوع للمسار</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- راوتر ---------- */
+function render(){
+  const h = (location.hash || "#/").replace(/^#\/?/, "");
+  const p = h.split("/").filter(Boolean);
+  if(p[0]==="lesson"){
+    app.innerHTML = lessonScreen(+p[1] || 1, +p[2] || 0);
+  } else if(p[0]==="quiz"){
+    app.innerHTML = quizScreen(+p[1] || 1);
+  } else if(p[0]==="locked"){
+    app.innerHTML = mapScreen() + lockedModal(+p[1] || 2);
+  } else {
+    app.innerHTML = mapScreen();
+  }
+  hydrateIcons(app);
+  window.scrollTo(0,0);
+}
+function go(hash){ location.hash = hash; }
+
+/* ---------- أحداث ---------- */
+document.addEventListener("click", e=>{
+  if(e.target.closest("[data-stop]") && !e.target.closest("[data-act]")) return;
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const act = el.dataset.act, id = +el.dataset.id;
+  if(act==="lesson"){ sfx.tap(); go(`#/lesson/${id}`); }
+  else if(act==="locked"){ sfx.lock(); go(`#/locked/${id}`); }
+  else if(act==="concept"){ sfx.tap(); go(`#/lesson/${id}/${+el.dataset.i}`); }
+  else if(act==="quiz"){ sfx.tap(); Q = null; go(`#/quiz/${id}`); }
+  else if(act==="opt"){ pickOption(+el.dataset.i); }
+  else if(act==="nextq"){ nextQuestion(); }
+  else if(act==="retry"){ Q = null; go(`#/quiz/${id}`); render(); }
+  else if(act==="map"){ Q = null; go(`#/`); }
+  else if(act==="close-modal"){ go(`#/`); }
+  else if(act==="mute"){ S.muted = !S.muted; save(); render(); }
+  else if(act==="reset"){
+    if(confirm("هتمسح كل تقدمك وترجع من الأول. متأكد؟")){ S = {xp:0, muted:S.muted, lessons:{}}; save(); Q=null; render(); }
+  }
+});
+window.addEventListener("hashchange", ()=>{ if(!Q) render(); });
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape" && document.querySelector(".mask")) go("#/");
+});
+
+/* دعم سكرين شوت للاختبار: ?a=1 يجاوب أول سؤال صح */
+window.addEventListener("load", ()=>{
+  render();
+  const qp = new URLSearchParams(location.search);
+  if(qp.get("answer") && Q){
+    const it = Q.items[Q.idx];
+    const i = it.opts.findIndex(o=>o.ok);
+    pickOption(i);
+  }
+});
+})();
+</script>
+<script>
+(function(){
+  if (window.__gridoraBack) return; window.__gridoraBack = 1;
+  var G = "/";
+  function back(){
+    try { if (window.opener && !window.opener.closed) { window.close(); } } catch(e){}
+    setTimeout(function(){ if (!window.closed) { location.href = G; } }, 160);
+  }
+  function mount(){
+    if (document.getElementById("gridora-back")) return;
+    var b = document.createElement("button");
+    b.id = "gridora-back"; b.type = "button"; b.dir = "rtl";
+    b.textContent = "\uD83C\uDFD9\uFE0F \u0627\u0631\u062C\u0639\u064A \u0644\u0644\u0639\u0628\u0629";
+    b.setAttribute("aria-label", "back to the game");
+    b.style.cssText = "position:fixed;left:10px;top:10px;z-index:2147483647;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.92);color:#dcfff6;font:800 14px/1 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;box-shadow:0 10px 22px -12px #000;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation";
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); back(); });
+    (document.documentElement || document.body).appendChild(b);
+  }
+  mount();
+  document.addEventListener("DOMContentLoaded", mount);
+  window.addEventListener("load", mount);
+  setInterval(mount, 800);
+})();
+</script><script>
+(function(){
+  const test=()=>{
+    const el=document.querySelector("#app .node");
+    if(!el || !el.getClientRects().length || el.getBoundingClientRect().width<1) return false;
+    const st=getComputedStyle(el); if(st.visibility==='hidden'||Number(st.opacity)<.94)return false;
+    if(el.tagName==='CANVAS'){
+      const ctx=el.getContext('2d'); if(!ctx)return false;
+      const d=ctx.getImageData(0,0,el.width,el.height).data;
+      for(let i=0;i<d.length;i+=4)if(d[i+3] && d[i]+d[i+1]+d[i+2]>35) return true;
+      return false;
+    }
+    return true;
+  };
+  const fail=()=>__grVenue.fail(()=>location.reload(),__grBackToCity);
+  const started=performance.now();
+  const probe=()=>{
+    if(__grVenueError){fail();return;}
+    try{if(test()){GridoraLoading.paint(()=>__grVenueError?fail():__grVenue.ready());return;}}
+    catch(e){console.error('Gridora venue readiness failed',e);fail();return;}
+    if(performance.now()-started>10000){fail();return;} requestAnimationFrame(probe);
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',probe,{once:true});else probe();
+})();
+</script></body>
+</html>
