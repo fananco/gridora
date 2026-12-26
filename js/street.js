@@ -34325,7 +34325,7 @@ function Pf(e) {
       (z(D), D.key === "Enter" && (D.preventDefault(), Te()));
     }),
       v.input.addEventListener("keyup", z),
-      v.btn.addEventListener("click", Te),
+      v.btn.addEventListener("click", () => { try { et.unlock(); } catch (e) {} Te(); }),
       v.retryBtn.addEventListener("click", () => {
         ((v.retrying = !0), Te());
       }));

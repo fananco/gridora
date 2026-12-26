@@ -63,12 +63,16 @@
 
   var state = { data: null, override: getOverride(), open: false, inShop: false };
 
-  var badge, pop, fxCanvas, fxCtx, rafId = 0, tick = 0;
+  var badge, pop, fxCanvas, fxCtx, rafId = 0, tick = 0, lastMob = 0;
+  var isMobile = (function () {
+    try { return (root.innerWidth <= 768) || (navigator.maxTouchPoints > 1 && root.innerWidth <= 1024); } catch (e) { return false; }
+  })();
   var drops = [], clouds = [], windLines = [], stars = [], fogBands = [];
 
   function seedParticles(w, h) {
+    var k = isMobile ? 0.45 : 1;
     drops = [];
-    for (var i = 0; i < 110; i++) {
+    for (var i = 0; i < Math.round(110 * k); i++) {
       drops.push({
         x: Math.random() * (w + 140),
         y: Math.random() * h,
@@ -77,7 +81,7 @@
       });
     }
     clouds = [];
-    for (var c = 0; c < 7; c++) {
+    for (var c = 0; c < Math.round(7 * k); c++) {
       clouds.push({
         x: Math.random() * (w + 260) - 130,
         y: 26 + Math.random() * Math.min(200, h * 0.28),
@@ -87,7 +91,7 @@
       });
     }
     windLines = [];
-    for (var wl = 0; wl < 22; wl++) {
+    for (var wl = 0; wl < Math.round(22 * k); wl++) {
       windLines.push({
         x: Math.random() * w,
         y: 50 + Math.random() * (h - 90),
@@ -97,7 +101,7 @@
       });
     }
     stars = [];
-    for (var st = 0; st < 55; st++) {
+    for (var st = 0; st < Math.round(55 * k); st++) {
       stars.push({
         x: Math.random() * w,
         y: Math.random() * Math.min(260, h * 0.42),
@@ -106,7 +110,7 @@
       });
     }
     fogBands = [];
-    for (var fb = 0; fb < 5; fb++) {
+    for (var fb = 0; fb < Math.round(5 * k) + 1; fb++) {
       fogBands.push({
         x: Math.random() * w - w * 0.2,
         y: (h / 5) * fb + 30,
@@ -201,8 +205,13 @@
     ctx.globalAlpha = 1;
   }
 
-  function renderFx() {
+  function renderFx(ts) {
     if (!fxCanvas || !fxCtx) return;
+    if (isMobile) {
+      var gap = 45;
+      if (ts && lastMob && ts - lastMob < gap) { rafId = root.requestAnimationFrame(renderFx); return; }
+      lastMob = ts || 0;
+    }
     tick++;
     var fx = currentFx();
     var w = fxCanvas.width, h = fxCanvas.height;
