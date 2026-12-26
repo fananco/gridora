@@ -31,10 +31,10 @@
     /* our own serverless shopkeeper, unless the page is a static mirror */
     try {
       var h = (root.location && root.location.hostname) || "";
-      /* the key lives only in the Vercel function; every other origin (the GitHub
-         Pages mirror) calls that same function across origins. */
-      if (/github\.io$/.test(h)) return "https://gridora-ai.vercel.app/api/shopkeeper";
-      if (h) return "/api/shopkeeper";
+      /* the key lives only in the Vercel function; static hosts (GitHub Pages,
+         local http.server) call that same function across origins. */
+      if (/(^|\.)vercel\.app$/.test(h)) return "/api/shopkeeper";
+      if (h) return "https://gridora-ai.vercel.app/api/shopkeeper";
     } catch (e) {}
     return "";
   }

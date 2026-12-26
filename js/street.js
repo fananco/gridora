@@ -29827,7 +29827,7 @@ function of(e, t) {
     let h = l.querySelector("[data-res]"),
       /* Gridora AI: our own serverless image endpoint on our own key. The GitHub
          Pages mirror calls the same function across origins; the key never ships. */
-      p = typeof location < "u" && /(^|\.)vercel\.app$/.test(location.hostname) || (typeof location < "u" && location.hostname === "localhost")
+      p = typeof location < "u" && /(^|\.)vercel\.app$/.test(location.hostname)
         ? "/api/image"
         : "https://gridora-ai.vercel.app/api/image",
       g = 0,
@@ -30207,7 +30207,7 @@ function lf(e, t) {
     }));
 }
 /* Gridora AI: the booth talks to our own function on our own key */
-var ZS = typeof location < "u" && (/(^|\.)vercel\.app$/.test(location.hostname) || location.hostname === "localhost")
+var ZS = typeof location < "u" && /(^|\.)vercel\.app$/.test(location.hostname)
     ? "/api/vision"
     : "https://gridora-ai.vercel.app/api/vision",
   cn =
@@ -30847,7 +30847,7 @@ var et = {
 function grAiBase(p) {
   try {
     var h = location.hostname || "";
-    if (/(^|\.)vercel\.app$/.test(h) || h === "localhost") return p;
+    if (/(^|\.)vercel\.app$/.test(h)) return p;
     return "https://gridora-ai.vercel.app" + p;
   } catch (e) {
     return p;
@@ -30986,7 +30986,7 @@ var sd = (window.GRIDORA_AI && window.GRIDORA_AI.endpoint) || (function () {
   /* Gridora AI: our own shopkeeper function, unless the page is a static mirror */
   try {
     var h = location.hostname || "";
-    if (/(^|\.)vercel\.app$/.test(h) || h === "localhost") return "/api/shopkeeper";
+    if (/(^|\.)vercel\.app$/.test(h)) return "/api/shopkeeper";
     if (h) return "https://gridora-ai.vercel.app/api/shopkeeper";
   } catch (e) {}
   return "";
