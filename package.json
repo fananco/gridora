@@ -1,0 +1,15 @@
+{
+  "name": "gridora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gridora — 3D virtual city of New Damietta with grounded AI shopkeepers and A* street agents.",
+  "scripts": {
+    "test": "node tests/ai.test.js",
+    "build:worker": "node tools/build-worker.js",
+    "serve:ai": "node tools/serve-ai.js",
+    "extract:menus": "node tools/extract-menus.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

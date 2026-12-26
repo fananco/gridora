@@ -5,5 +5,5 @@
    https://fananco.github.io/gridora/?ai=https://YOUR-ENDPOINT/api/shopkeeper        */
 window.GRIDORA_AI = {
   endpoint: "",
-  model: "gemini-2.0-flash",
+  model: "gemini-3.5-flash-lite",
 };

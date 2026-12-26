@@ -3,20 +3,16 @@
    The key stays server side; the browser only ever sees the finished picture.
    Repeat prompts come from a short cache so a demo cannot burn quota. */
 
+const { applyCors, createRateLimiter } = require("./_shared.js");
+
 const KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
 const MODEL = process.env.GRIDORA_IMAGE_MODEL || "gemini-3.1-flash-image";
 const CACHE = new Map();
 const TTL = 30 * 60 * 1000;
-
-function cors(res) {
-  res.setHeader("access-control-allow-origin", "*");
-  res.setHeader("access-control-allow-headers", "content-type");
-  res.setHeader("access-control-allow-methods", "POST, OPTIONS");
-  res.setHeader("cache-control", "no-store");
-}
+const overLimit = createRateLimiter({ perIp: 10, windowMs: 10 * 60 * 1000, dailyMax: 150 });
 
 module.exports = async function handler(req, res) {
-  cors(res);
+  applyCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
 
@@ -35,6 +31,17 @@ module.exports = async function handler(req, res) {
   const hit = CACHE.get(prompt);
   if (hit && Date.now() - hit.at < TTL) {
     return res.status(200).json({ image: hit.image, mime: hit.mime, cached: true });
+  }
+
+  const over = overLimit(req);
+  if (over) {
+    return res.status(429).json({
+      error: "limit",
+      message:
+        over === "day"
+          ? "خدمة توليد الصور مشغولة جدًا النهاردة. جرّبي تاني بكرة."
+          : "جرّبتي كتير في وقت قصير. استني شوية وجرّبي تاني.",
+    });
   }
 
   const url =

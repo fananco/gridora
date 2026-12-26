@@ -1,127 +1,92 @@
 /* Gridora - speech serverless function (Vercel style, Node 18+).
-   Turns one shop reply into a short spoken clip with Gemini's TTS voice, wrapped
-   as a WAV so every browser can play it. The key stays on the server.
+   Primary voice: Google Cloud Text-to-Speech (ar-XA-Chirp3-HD-Charon, MP3, rate 1.05).
+   Backup plan:   Returns { audio: null, fallback: "device", error } so the browser
+                  immediately uses the device's local Arabic TTS (speechSynthesis).
 
-   The page treats this as the first link in a chain: server voice -> the device's
-   own Arabic voice -> silence. Any failure here answers 200 with audio:null so the
-   page moves on instead of waiting. */
+   Env vars:
+     GOOGLE_TTS_API_KEY   Google Cloud TTS API key (fallback: GOOGLE_API_KEY / GEMINI_API_KEY)
+     GRIDORA_TTS_VOICE    optional, default ar-XA-Chirp3-HD-Charon
+     GRIDORA_TTS_RATE     optional, default 1.05 (0.25 .. 4.0)
+     GRIDORA_TTS_LANG     optional, default ar-XA                                          */
 
-const KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
-const MODEL = process.env.GRIDORA_TTS_MODEL || "gemini-2.5-flash-preview-tts";
-const VOICE = process.env.GRIDORA_TTS_VOICE || "Puck";
-/* optional delivery instruction placed in front of every line, so a voice choice
-   is two env vars and no code change */
-const STYLE = process.env.GRIDORA_TTS_STYLE || "";
+const { applyCors, createRateLimiter } = require("./_shared.js");
+
+const KEY = process.env.GOOGLE_TTS_API_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "";
+const DEFAULT_VOICE = process.env.GRIDORA_TTS_VOICE || "ar-XA-Chirp3-HD-Charon";
+const DEFAULT_LANG = process.env.GRIDORA_TTS_LANG || "ar-XA";
+const DEFAULT_RATE = (function () {
+  const n = Number(process.env.GRIDORA_TTS_RATE);
+  return isFinite(n) && n >= 0.25 && n <= 4.0 ? n : 1.05;
+})();
 
 const MAX_TEXT = 320;
-const PER_IP = 40;
-const WINDOW_MS = 10 * 60 * 1000;
-const DAILY_MAX = 600;
-
-const HITS = new Map();
-let day = { key: "", count: 0 };
+const overLimit = createRateLimiter({ perIp: 40, windowMs: 10 * 60 * 1000, dailyMax: 600 });
 const CACHE = new Map();
 const TTL = 30 * 60 * 1000;
 
-function cors(res) {
-  res.setHeader("access-control-allow-origin", "*");
-  res.setHeader("access-control-allow-headers", "content-type");
-  res.setHeader("access-control-allow-methods", "POST, OPTIONS");
-  res.setHeader("cache-control", "no-store");
-}
-
-function ipOf(req) {
-  const f = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  return f || String(req.headers["x-real-ip"] || "") || "unknown";
-}
-
-function overLimit(ip) {
-  const now = Date.now();
-  const today = new Date().toISOString().slice(0, 10);
-  if (day.key !== today) day = { key: today, count: 0 };
-  if (day.count >= DAILY_MAX) return true;
-  const arr = (HITS.get(ip) || []).filter(function (t) { return now - t < WINDOW_MS; });
-  if (arr.length >= PER_IP) { HITS.set(ip, arr); return true; }
-  arr.push(now);
-  HITS.set(ip, arr);
-  day.count++;
-  if (HITS.size > 500) HITS.clear();
-  return false;
-}
-
-/* raw 16-bit PCM at 24kHz -> a WAV the browser can play */
-function wavFromPcm(b64, rate) {
-  const pcm = Buffer.from(b64, "base64");
-  const h = Buffer.alloc(44);
-  h.write("RIFF", 0);
-  h.writeUInt32LE(36 + pcm.length, 4);
-  h.write("WAVE", 8);
-  h.write("fmt ", 12);
-  h.writeUInt32LE(16, 16);
-  h.writeUInt16LE(1, 20);
-  h.writeUInt16LE(1, 22);
-  h.writeUInt32LE(rate, 24);
-  h.writeUInt32LE(rate * 2, 28);
-  h.writeUInt16LE(2, 32);
-  h.writeUInt16LE(16, 34);
-  h.write("data", 36);
-  h.writeUInt32LE(pcm.length, 40);
-  return Buffer.concat([h, pcm]).toString("base64");
+function pickVoice(requested) {
+  const v = String(requested || "").trim();
+  if (/^ar-[A-Za-z0-9-]+$/.test(v)) return v;
+  return DEFAULT_VOICE;
 }
 
 module.exports = async function handler(req, res) {
-  cors(res);
+  applyCors(req, res);
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") return res.status(405).json({ audio: null, error: "POST only" });
+  if (req.method !== "POST") return res.status(405).json({ audio: null, fallback: "device", error: "POST only" });
 
   let body = req.body;
   try {
     if (typeof body === "string") body = JSON.parse(body || "{}");
   } catch (e) {
-    return res.status(200).json({ audio: null, error: "bad json" });
+    return res.status(200).json({ audio: null, fallback: "device", error: "bad json" });
   }
   const text = String((body && body.text) || "").replace(/\s+/g, " ").trim().slice(0, MAX_TEXT);
-  if (!text) return res.status(200).json({ audio: null, error: "empty" });
-  if (!KEY) return res.status(200).json({ audio: null, error: "no-key" });
+  if (!text) return res.status(200).json({ audio: null, fallback: "device", error: "empty" });
+  if (!KEY) return res.status(200).json({ audio: null, fallback: "device", error: "no-key" });
 
-  const hit = CACHE.get(text);
-  if (hit && Date.now() - hit.at < TTL) return res.status(200).json({ audio: hit.audio, mime: "audio/wav", cached: true });
+  const voice = pickVoice(body && body.voice);
+  const ck = voice + "|" + DEFAULT_RATE + "|" + text;
+  const hit = CACHE.get(ck);
+  if (hit && Date.now() - hit.at < TTL) {
+    return res.status(200).json({ audio: hit.audio, mime: "audio/mpeg", voice: voice, cached: true });
+  }
 
-  if (overLimit(ipOf(req))) return res.status(200).json({ audio: null, error: "limit" });
+  if (overLimit(req)) return res.status(200).json({ audio: null, fallback: "device", error: "limit" });
 
+  let status = 0;
   let json = null;
   try {
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(MODEL) + ":generateContent", {
+    const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": KEY },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: (STYLE ? STYLE + "\n\n" : "") + text }] }],
-        generationConfig: {
-          responseModalities: ["AUDIO"],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
-        },
+        input: { text: text },
+        voice: { languageCode: DEFAULT_LANG, name: voice },
+        audioConfig: { audioEncoding: "MP3", speakingRate: DEFAULT_RATE },
       }),
     });
+    status = r.status;
     json = await r.json();
   } catch (e) {
-    return res.status(200).json({ audio: null, error: "network" });
+    return res.status(200).json({ audio: null, fallback: "device", error: "network" });
   }
 
-  if (!json || json.error) return res.status(200).json({ audio: null, error: "model" });
-  const parts = (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts) || [];
-  const p = parts.filter(function (x) { return x && x.inlineData && x.inlineData.data; })[0];
-  if (!p) return res.status(200).json({ audio: null, error: "empty" });
-
-  const mime = String(p.inlineData.mimeType || "audio/L16;rate=24000");
-  const m = mime.match(/rate=(\d+)/);
-  const rate = m ? parseInt(m[1], 10) : 24000;
-  let audio;
-  try {
-    audio = wavFromPcm(p.inlineData.data, rate);
-  } catch (e) {
-    return res.status(200).json({ audio: null, error: "wrap" });
+  if (!json || json.error || status >= 400) {
+    const code = (json && json.error && json.error.code) || status;
+    const msg = String((json && json.error && json.error.message) || "");
+    const quota = code === 429 || /quota|RESOURCE_EXHAUSTED|rate/i.test(msg);
+    return res.status(200).json({
+      audio: null,
+      fallback: "device",
+      error: quota ? "quota" : "tts-" + (code || "err"),
+    });
   }
-  if (CACHE.size > 120) CACHE.clear();
-  CACHE.set(text, { at: Date.now(), audio: audio });
-  return res.status(200).json({ audio: audio, mime: "audio/wav" });
+
+  const audio = String(json.audioContent || "");
+  if (!audio) return res.status(200).json({ audio: null, fallback: "device", error: "empty" });
+
+  if (CACHE.size > 150) CACHE.clear();
+  CACHE.set(ck, { at: Date.now(), audio: audio });
+  return res.status(200).json({ audio: audio, mime: "audio/mpeg", voice: voice });
 };

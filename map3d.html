@@ -105,12 +105,29 @@ function _bsync(){
   var driving=!!db.getClientRects().length && !db.classList.contains('hidden');
   run.style.display=driving?'none':'';
 }
-setInterval(function(){_bsync();_bplace();},600);
+var _bsyncQueued=false;
+function _bschedule(){
+  if(_bsyncQueued)return;
+  _bsyncQueued=true;
+  var run=function(){_bsyncQueued=false;_bsync();_bplace();};
+  if(window.requestAnimationFrame)requestAnimationFrame(run);
+  else setTimeout(run,16);
+}
+if(typeof MutationObserver!=="undefined"&&document.body){
+  new MutationObserver(_bschedule).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style"]});
+}else{
+  setInterval(function(){_bsync();_bplace();},600);
+}
 _bsync();
 _bplace();
 document.getElementById("back-to-gridora").addEventListener("click",function(){
   try{
-    if(window.parent&&window.parent!==window){window.parent.postMessage("gr-close-3d","*");return}
+    if(window.parent&&window.parent!==window){
+      var target="*";
+      try{if(document.referrer)target=new URL(document.referrer).origin;}catch(e){}
+      window.parent.postMessage("gr-close-3d",target);
+      return;
+    }
   }catch(e){}
   var sameOrigin=false;
   try{sameOrigin=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
