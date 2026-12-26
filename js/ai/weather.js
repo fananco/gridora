@@ -126,27 +126,31 @@
     var s = document.createElement("style");
     s.id = "gr-weather-css";
     s.textContent =
-      "#gr-wx-badge{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10050;" +
+      "#gr-wx-badge{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483400;" +
       "display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;" +
-      "border:1px solid rgba(127,214,196,.4);background:rgba(10,16,28,.88);color:#eafaf6;" +
-      "font:800 13px/1 Cairo,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);" +
+      "border:1px solid rgba(127,214,196,.42);background:rgba(10,16,28,.9);color:#eafaf6;" +
+      "font:800 13px/1 Cairo,system-ui,sans-serif;cursor:pointer;" +
       "box-shadow:0 8px 20px -12px #000;touch-action:manipulation;white-space:nowrap}" +
       "#gr-wx-badge:hover{border-color:#7fd6c4}" +
       "#gr-wx-pop{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 44px);left:50%;transform:translateX(-50%);" +
-      "z-index:10051;width:min(340px,92vw);padding:12px;border-radius:16px;direction:rtl;" +
-      "border:1px solid rgba(127,214,196,.35);background:rgba(12,18,29,.96);color:#f3faf8;" +
-      "font-family:Cairo,system-ui,sans-serif;box-shadow:0 18px 40px -16px #000;backdrop-filter:blur(10px);display:none}" +
-      "#gr-wx-pop .wx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}" +
+      "z-index:2147483500;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 80px);overflow-y:auto;padding:12px;border-radius:16px;direction:rtl;" +
+      "border:1px solid rgba(127,214,196,.38);background:rgba(12,18,29,.97);color:#f3faf8;" +
+      "font-family:Cairo,system-ui,sans-serif;box-shadow:0 20px 44px -14px #000;display:none;box-sizing:border-box}" +
+      "#gr-wx-pop .wx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}" +
+      "#gr-wx-pop .wx-close{all:unset;cursor:pointer;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);color:#e7f9f5;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}" +
       "#gr-wx-pop .wx-meta{font-size:12px;color:#b8d6d0;display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}" +
       "#gr-wx-pop .wx-hours{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}" +
       "#gr-wx-pop .wx-h{flex:0 0 auto;min-width:54px;text-align:center;padding:6px 4px;border-radius:10px;" +
       "background:rgba(255,255,255,.06);font-size:11.5px;line-height:1.45}" +
       "#gr-wx-pop .wx-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}" +
-      "#gr-wx-pop .wx-modes button{min-height:32px;padding:0 6px;border-radius:9px;font-size:11.5px;" +
+      "#gr-wx-pop .wx-modes button{min-height:34px;padding:0 6px;border-radius:9px;font-size:11.5px;" +
       "font-weight:800;font-family:inherit;border:1px solid #30424c;background:#16222c;color:#d6eee9;cursor:pointer}" +
       "#gr-wx-pop .wx-modes button.on{background:#7fd6c4;color:#081613;border-color:#7fd6c4}" +
-      "#gr-wx-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10020}" +
-      "@media(max-width:520px){#gr-wx-badge{height:32px;font-size:12px;padding:0 10px}}";
+      "#gr-wx-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:10005}" +
+      "@media(max-width:640px){" +
+      "#gr-wx-badge{top:calc(env(safe-area-inset-top,0px) + 126px);right:10px;left:auto;transform:none;height:30px;font-size:11.5px;padding:0 10px}" +
+      "#gr-wx-pop{top:calc(env(safe-area-inset-top,0px) + 162px);left:10px;right:10px;width:auto;transform:none;max-height:calc(100dvh - 180px)}" +
+      "}";
     document.head.appendChild(s);
   }
 
@@ -428,8 +432,11 @@
     var dn = cur ? (cur.is_day ? "☀️ نهار الآن" : "🌙 ليل الآن") : "";
 
     pop.innerHTML =
-      '<div class="wx-head"><strong>طقس دمياط الجديدة</strong><span style="font-size:12px;opacity:.8">' +
-      info.icon + " " + tempTxt + "</span></div>" +
+      '<div class="wx-head"><strong>طقس دمياط الجديدة</strong>' +
+      '<span style="display:inline-flex;align-items:center;gap:8px">' +
+      '<span style="font-size:12px;opacity:.85">' + info.icon + " " + tempTxt + "</span>" +
+      '<button type="button" class="wx-close" data-wx-close aria-label="إغلاق">×</button>' +
+      "</span></div>" +
       '<div class="wx-meta">' +
       (dn ? "<span>" + dn + "</span>" : "") +
       (hum ? "<span>" + hum + "</span>" : "") +
@@ -439,6 +446,15 @@
       (hoursHtml ? '<div class="wx-hours">' + hoursHtml + "</div>" : "") +
       '<div style="font-size:11px;opacity:.75;margin-bottom:6px">جرّب واختبر أي حالة جو هنا:</div>' +
       '<div class="wx-modes">' + modesHtml + "</div>";
+
+    var closeBtn = pop.querySelector("[data-wx-close]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        state.open = false;
+        renderUI();
+      });
+    }
 
     pop.querySelectorAll("[data-wx-m]").forEach(function (btn) {
       btn.addEventListener("click", function (ev) {
@@ -454,11 +470,21 @@
     kickFx();
   }
 
-  function syncInShop() {
+  function isObstructed() {
     var exitBtn = document.getElementById("gr-shop-exit");
-    var inShop = !!(exitBtn && exitBtn.style.display !== "none");
-    if (inShop !== state.inShop) {
-      state.inShop = inShop;
+    if (exitBtn && exitBtn.style.display !== "none") return true;
+    if (document.querySelector(".gr-backdrop")) return true;
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      if ((btns[i].textContent || "").trim() === "ابدأ اللعب" && btns[i].offsetParent !== null) return true;
+    }
+    return false;
+  }
+
+  function syncInShop() {
+    var hide = isObstructed();
+    if (hide !== state.inShop) {
+      state.inShop = hide;
       renderUI();
     }
   }
@@ -504,6 +530,7 @@
     document.body.appendChild(badge);
     document.body.appendChild(pop);
 
+    syncInShop();
     renderUI();
     fetchWeather();
 
