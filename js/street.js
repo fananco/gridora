@@ -33763,6 +33763,7 @@ function gb(e, t, i, r, a, n) {
   e.restore();
   let P = e.createRadialGradient(t / 2, i * 0.45, Math.min(t, i) * 0.25, t / 2, i * 0.5, Math.max(t, i) * 0.8);
   (P.addColorStop(0, "rgba(0,0,0,0)"), P.addColorStop(1, "rgba(0,0,0,0.72)"), (e.fillStyle = P), e.fillRect(0, 0, t, i));
+  if (typeof window < "u" && window.__grDrawShopFloor) window.__grDrawShopFloor(e, t, i, r, a, f, y, g);
   if (i > 350 && r.addr) {
     e.save();
     e.fillStyle = "#141A24";
@@ -36192,6 +36193,7 @@ function Pf(e) {
     }
     if (l.mode !== "welcome") {
       if (l.mode === "interior") {
+        if (!l.offer && typeof window < "u" && window.__grClickShopFloor && window.__grClickShopFloor(D, re, l.shop)) return;
         W();
         return;
       }
