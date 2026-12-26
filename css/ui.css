@@ -256,40 +256,119 @@ body:has(.gr-backdrop) > :is(button[data-grm-open],button[data-ride],button[data
   }
 }
 
-/* Phones (<= 640px): stacked cleanly ABOVE the bottom dialogue box, lighter GPU blur */
+/* Mode-based layering: intro screen MUST be 100% pure with NO floating icons/weather. */
+body[data-gr-mode="intro"] #r #mp-launch,
+body[data-gr-mode="intro"] #r #mp-near,
+body[data-gr-mode="intro"] #mp-launch,
+body[data-gr-mode="intro"] #mp-near,
+body[data-gr-mode="intro"] #mp-call,
+body[data-gr-mode="intro"] #mp-callbar,
+body[data-gr-mode="intro"] #gr-wx-badge,
+body[data-gr-mode="intro"] #gr-wx-pop,
+body[data-gr-mode="intro"] #gr-wx-fx,
+body[data-gr-mode="intro"] #gr-shop-exit,
+body[data-gr-mode="intro"] [data-ai-hud],
+body[data-gr-mode="intro"] button[data-grm-open],
+body[data-gr-mode="intro"] button[data-ride],
+body[data-gr-mode="intro"] button[data-enter],
+body[data-gr-mode="intro"] #r .sh-sound,
+body[data-gr-mode="intro"] #r .sh-menu,
+body[data-gr-mode="intro"] #r .sh-ask{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #gr-wx-badge,
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #gr-wx-pop,
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #gr-wx-fx,
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #mp-launch,
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) button[data-grm-open],
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) button[data-ride],
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) button[data-enter],
+body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) [data-ai-hud]{
+  display:none!important;
+}
+
+/* Phones (<= 640px): clean spacing, smaller rail icons, no overlap between menu & chat */
 @media (max-width:640px){
   .gr-card,.gr-backdrop,#r.sh-desk .sh-menu,#r.sh-desk .sh-ask,#gr-wx-badge,#gr-wx-pop,#gr-shop-exit{
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
+  /* Compact left-rail buttons on phones so they never crowd the street */
+  #r button[data-gr-btn="icon"]{
+    width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+    border-radius:10px!important;
+  }
+  #r .gr-ico{width:17px!important;height:17px!important}
+  /* Agents card cleanly tucked bottom-right; push enter/ride button cleanly ABOVE it */
   [data-ai-hud="1"]{
     left:auto!important;
-    right:10px!important;
-    bottom:10px!important;
-    max-width:calc(100vw - 84px)!important;
-    font-size:10px!important;
-    padding:6px 8px!important;
+    right:8px!important;
+    bottom:8px!important;
+    max-width:calc(100vw - 66px)!important;
+    font-size:9.5px!important;
+    line-height:1.45!important;
+    padding:5px 8px!important;
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
   }
+  body[data-gr-mode="city"] button[data-ride]{
+    transform:translateY(-80px)!important;
+    height:42px!important;
+    font-size:13.5px!important;
+    padding:0 14px!important;
+  }
+  body[data-gr-mode="city"] button[data-enter]{
+    transform:translateY(-30px)!important;
+    height:44px!important;
+    font-size:14px!important;
+    padding:0 15px!important;
+  }
+  /* Shop interior header buttons on phones: sit cleanly BELOW the top audio/video status pills and shop banner */
+  body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #gr-shop-exit{
+    top:144px!important;
+    left:8px!important;
+    height:32px!important;
+    min-height:32px!important;
+    font-size:11.5px!important;
+    padding:0 10px!important;
+  }
+  body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #r .sh-sound{
+    top:144px!important;
+    right:8px!important;
+    left:auto!important;
+  }
+  body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #r .sh-sound button[data-mus]{
+    min-width:34px!important;
+    min-height:32px!important;
+    height:32px!important;
+  }
+  /* Shop on phones: when the menu sheet is OPEN, it takes full clean focus (no chat covering it!) */
   #r.sh-desk .sh-menu{
-    left:10px!important;
-    right:10px!important;
+    left:8px!important;
+    right:8px!important;
     width:auto!important;
-    top:58px!important;
-    bottom:auto!important;
-    max-height:calc(100dvh - 305px)!important;
-    z-index:35!important;
+    top:48px!important;
+    bottom:8px!important;
+    max-height:none!important;
+    z-index:45!important;
+    padding:12px!important;
+  }
+  #r.sh-desk:has(.sh-menu[style*="display: block"]) .sh-ask,
+  #r.sh-desk:has(.sh-menu[style*="display:block"]) .sh-ask{
+    display:none!important;
   }
   #r.sh-desk .sh-ask{
-    left:10px!important;
-    right:10px!important;
+    left:8px!important;
+    right:8px!important;
     width:auto!important;
     top:auto!important;
-    bottom:164px!important;
-    max-height:34dvh!important;
-    padding:8px!important;
-    z-index:34!important;
+    bottom:10px!important;
+    max-height:42dvh!important;
+    padding:9px!important;
+    z-index:36!important;
   }
   #r.sh-desk .sh-ask [data-out]{
     max-height:84px;

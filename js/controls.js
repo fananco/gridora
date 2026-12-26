@@ -279,7 +279,6 @@
     st.setProperty("border", "0", "important");
     st.setProperty("box-shadow", "none", "important");
     st.setProperty("overflow", "visible", "important");
-    st.setProperty("display", "flex", "important");
     st.setProperty("align-items", "center", "important");
     st.setProperty("justify-content", "center", "important");
     var sp = document.createElement("span");
@@ -290,11 +289,26 @@
   }
 
   function syncPills() {
+    var grMode = document.body.dataset.grMode || "";
+    var hideAll = !grMode || grMode === "intro" || grMode === "interior" || grMode === "welcome";
     var open = backdropOpen();
     var inside = document.body.hasAttribute("data-mp-inside");
     var els = document.querySelectorAll(PILLS);
+    if (hideAll) {
+      for (var h = 0; h < els.length; h++) {
+        els[h].style.setProperty("display", "none", "important");
+        els[h].style.setProperty("visibility", "hidden", "important");
+        els[h].setAttribute("data-gr-mode-hide", "1");
+      }
+      return;
+    }
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
+      if (el.getAttribute("data-gr-mode-hide")) {
+        el.style.setProperty("display", "flex", "important");
+        el.style.setProperty("visibility", "visible", "important");
+        el.removeAttribute("data-gr-mode-hide");
+      }
       if (open) {
         if (el.getAttribute("data-gr-vis")) {
           el.style.removeProperty("visibility");
@@ -306,33 +320,54 @@
       }
     }
     var f = document.querySelector("#mp-launch");
-    if (!f) return;
-    if (inside) {
-      f.style.setProperty("display", "none", "important");
-      f.setAttribute("data-gr-hide", "1");
-    } else if (f.getAttribute("data-gr-hide")) {
-      f.style.setProperty("display", "flex", "important");
-      f.removeAttribute("data-gr-hide");
-    }
     var m = document.querySelector("button[data-grm-open]");
-    makeRound(f, "friends");
-    if (m) makeRound(m, "map");
+    if (f) {
+      if (inside) {
+        f.style.setProperty("display", "none", "important");
+        f.setAttribute("data-gr-hide", "1");
+      } else if (f.getAttribute("data-gr-hide")) {
+        f.style.setProperty("display", "flex", "important");
+        f.removeAttribute("data-gr-hide");
+      }
+    }
+    var mob = window.innerWidth <= 640;
+    var sz = mob ? 38 : 44;
+    if (f) {
+      makeRound(f, "friends");
+      f.style.setProperty("width", sz + "px", "important");
+      f.style.setProperty("height", sz + "px", "important");
+      f.style.setProperty("min-width", sz + "px", "important");
+      f.style.setProperty("min-height", sz + "px", "important");
+      var fi = f.querySelector("[data-gr-ico]");
+      if (fi) { fi.style.width = (mob ? 32 : 34) + "px"; fi.style.height = (mob ? 32 : 34) + "px"; }
+    }
+    if (m) {
+      makeRound(m, "map");
+      m.style.setProperty("width", sz + "px", "important");
+      m.style.setProperty("height", sz + "px", "important");
+      m.style.setProperty("min-width", sz + "px", "important");
+      m.style.setProperty("min-height", sz + "px", "important");
+      var mi = m.querySelector("[data-gr-ico]");
+      if (mi) { mi.style.width = (mob ? 32 : 34) + "px"; mi.style.height = (mob ? 32 : 34) + "px"; }
+    }
     var av = document.querySelector('#r button[aria-label="حسابي"]');
-    var topPx = 104;
+    var topPx = mob ? 92 : 104;
     if (av) {
       var ar = av.getBoundingClientRect();
       if (ar.height > 20) topPx = Math.round(ar.top);
     }
-    f.style.setProperty("top", topPx + "px", "important");
-    f.style.setProperty("bottom", "auto", "important");
-    f.style.setProperty("right", "60px", "important");
-    f.style.setProperty("left", "auto", "important");
-    f.style.setProperty("transform", "none", "important");
+    if (f) {
+      f.style.setProperty("top", topPx + "px", "important");
+      f.style.setProperty("bottom", "auto", "important");
+      f.style.setProperty("right", (mob ? 52 : 60) + "px", "important");
+      f.style.setProperty("left", "auto", "important");
+      f.style.setProperty("transform", "none", "important");
+    }
     if (m) {
       var vv = window.visualViewport;
       var visH = vv && vv.height ? vv.height : window.innerHeight;
       var visTop = vv && vv.offsetTop ? vv.offsetTop : 0;
-      m.__grBase = visTop + visH - topPx - 44;
+      m.__grBase = visTop + visH - topPx - sz;
       m.style.setProperty("top", topPx + "px", "important");
       m.style.setProperty("bottom", "auto", "important");
       m.style.setProperty("right", "8px", "important");
@@ -340,7 +375,8 @@
       m.style.setProperty("transform", "none", "important");
     }
   }
-  setInterval(syncPills, 300);
+  syncPills();
+  setInterval(syncPills, 200);
 
   window.__grControls = {
     mode: function () { return MODE; },

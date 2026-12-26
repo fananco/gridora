@@ -127,9 +127,9 @@
     s.id = "gr-weather-css";
     s.textContent =
       "#gr-wx-badge{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147483400;" +
-      "display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;" +
+      "display:inline-flex;align-items:center;gap:6px;height:32px!important;min-height:32px!important;padding:0 12px!important;border-radius:16px!important;" +
       "border:1px solid rgba(127,214,196,.42);background:rgba(10,16,28,.9);color:#eafaf6;" +
-      "font:800 13px/1 Cairo,system-ui,sans-serif;cursor:pointer;" +
+      "font:800 12.5px/1 Cairo,system-ui,sans-serif;cursor:pointer;" +
       "box-shadow:0 8px 20px -12px #000;touch-action:manipulation;white-space:nowrap}" +
       "#gr-wx-badge:hover{border-color:#7fd6c4}" +
       "#gr-wx-pop{position:fixed;top:calc(max(12px,env(safe-area-inset-top)) + 44px);left:50%;transform:translateX(-50%);" +
@@ -467,16 +467,56 @@
     });
 
     pop.style.display = state.open ? "block" : "none";
+    placeBadge();
     kickFx();
   }
 
+  function placeBadge() {
+    if (!badge || !pop) return;
+    if (root.innerWidth <= 640) {
+      var anchorBottom = 152;
+      var refs = [document.querySelector("button[data-grm-open]"), document.querySelector("#mp-launch")];
+      for (var i = 0; i < refs.length; i++) {
+        var el = refs[i];
+        if (!el || getComputedStyle(el).display === "none") continue;
+        var rc = el.getBoundingClientRect();
+        if (rc.height > 0 && rc.bottom + 8 > anchorBottom) anchorBottom = Math.round(rc.bottom + 8);
+      }
+      badge.style.top = anchorBottom + "px";
+      badge.style.right = "10px";
+      badge.style.left = "auto";
+      badge.style.transform = "none";
+      var bRect = badge.getBoundingClientRect();
+      var popTop = bRect.height > 0 ? Math.round(bRect.bottom + 8) : anchorBottom + 42;
+      pop.style.top = popTop + "px";
+      pop.style.left = "10px";
+      pop.style.right = "10px";
+      pop.style.width = "auto";
+      pop.style.transform = "none";
+    } else {
+      badge.style.top = "";
+      badge.style.right = "";
+      badge.style.left = "";
+      badge.style.transform = "";
+      pop.style.top = "";
+      pop.style.left = "";
+      pop.style.right = "";
+      pop.style.width = "";
+      pop.style.transform = "";
+    }
+  }
+
   function isObstructed() {
+    var mode = document.body.dataset.grMode || "";
+    if (mode && mode !== "city") return true;
     var exitBtn = document.getElementById("gr-shop-exit");
     if (exitBtn && exitBtn.style.display !== "none") return true;
     if (document.querySelector(".gr-backdrop")) return true;
-    var btns = document.querySelectorAll("button");
-    for (var i = 0; i < btns.length; i++) {
-      if ((btns[i].textContent || "").trim() === "ابدأ اللعب" && btns[i].offsetParent !== null) return true;
+    if (!mode) {
+      var btns = document.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) {
+        if ((btns[i].textContent || "").trim() === "ابدأ اللعب" && btns[i].offsetParent !== null) return true;
+      }
     }
     return false;
   }
@@ -486,6 +526,8 @@
     if (hide !== state.inShop) {
       state.inShop = hide;
       renderUI();
+    } else if (!hide) {
+      placeBadge();
     }
   }
 
@@ -530,6 +572,7 @@
     document.body.appendChild(badge);
     document.body.appendChild(pop);
 
+    root.addEventListener("resize", placeBadge);
     syncInShop();
     renderUI();
     fetchWeather();
@@ -542,7 +585,7 @@
         var run = function () { queued = false; syncInShop(); };
         if (root.requestAnimationFrame) root.requestAnimationFrame(run);
         else root.setTimeout(run, 50);
-      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "data-gr-mode"] });
     }
     root.setInterval(fetchWeather, CACHE_TTL);
   }
