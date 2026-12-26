@@ -30668,15 +30668,22 @@ function ab(e, t, i, r) {
     (s.onloadedmetadata = () => {
       a === gi && (ad = s.duration || 0);
     }),
+    (s.onplaying = () => {
+      a === gi && ((td = !0), (Li = !1), (Ai = !0));
+    }),
     (s.onended = n),
     (s.onerror = n),
     (Ai = !0));
   let o = s.play();
   o &&
+    (o.then &&
+      o.then(() => {
+        a === gi && ((td = !0), (Li = !1));
+      }),
     o.catch &&
-    o.catch(() => {
-      a === gi && ((Li = !0), (Ai = !1));
-    });
+      o.catch(() => {
+        a === gi && ((Li = !0), (Ai = !1));
+      }));
 }
 var SFX = (function () {
   var ac = null, master = null, ambG = null, engG = null, motoG = null, e1 = null, m1 = null, noise = null, muted = false, lastHorn = 0;
@@ -30879,9 +30886,9 @@ function grSpeakable(t) {
     return grArabicNum(parseFloat(String(m).replace(",", "")));
   });
   var parts = s.match(/[^.!?\u061f]+[.!?\u061f]?/g) || [s], out = "";
-  for (var i = 0; i < parts.length && out.length < 160; i++) out += parts[i] + " ";
+  for (var i = 0; i < parts.length && out.length < 240; i++) out += parts[i] + " ";
   s = out.trim();
-  if (s.length > 200) s = s.slice(0, 200).replace(/\s+\S*$/, "") + "\u2026";
+  if (s.length > 290) s = s.slice(0, 290).replace(/\s+\S*$/, "") + "\u2026";
   return s;
 }
 var GR_SHOP_VOICES = {
@@ -30947,12 +30954,12 @@ function grSpeak(shopId, text, muted) {
           if (j && j.audio) {
             used = true;
             try { et.playData(j.mime || "audio/mpeg", j.audio); } catch (e) {}
-            /* if the browser refused to start audio, fall back to the device voice */
+            /* only fall back to device voice if the MP3 was actually blocked or never started */
             grSpeakFb = setTimeout(function () {
               grSpeakFb = null;
               if (!alive()) return;
-              if (!et.everPlayed() || et.blocked()) { used = false; device(); }
-            }, 1400);
+              if (et.blocked() && !et.speaking()) { used = false; device(); }
+            }, 2200);
             return;
           }
           used = false;
