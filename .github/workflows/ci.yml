@@ -26,6 +26,8 @@ jobs:
           node --check js/ai/shopkeeper.js
           node --check js/ai/weather.js
           node --check js/ai/gender-picker.js
+          node --check js/ai/shop-experience.js
+          node --check js/ai/tryon.js
           node --check js/street.js
       - name: Build Cloudflare worker
         run: npm run build:worker

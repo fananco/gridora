@@ -79,9 +79,11 @@
   function findAccountCard() {
     var cards = document.querySelectorAll(".gr-card");
     for (var i = 0; i < cards.length; i++) {
-      var txt = cards[i].textContent || "";
+      var c = cards[i];
+      if (!c.querySelector("[data-x]")) continue;
+      var txt = c.textContent || "";
       if (txt.indexOf("حسابي") >= 0 && (txt.indexOf("التحكم في المشي") >= 0 || txt.indexOf("اسم حسابك") >= 0)) {
-        return cards[i];
+        return c;
       }
     }
     return null;
@@ -96,12 +98,12 @@
     wrap.dir = "rtl";
     wrap.style.cssText =
       "margin:10px 0;padding:10px;border-radius:12px;border:1px solid #2b3b4a;" +
-      "background:rgba(20,28,38,.78);display:flex;flex-direction:column;gap:8px";
+      "background:rgba(20,28,38,.45);display:flex;flex-direction:column;gap:8px";
     wrap.innerHTML =
       '<div style="font-size:13px;font-weight:800;color:#eaf7f5">الشخصية</div>' +
-      '<div style="display:flex;gap:8px">' +
-      '<button type="button" data-g="male" style="flex:1;min-height:40px;border-radius:10px;border:1px solid #314252;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">👨 ذكر</button>' +
-      '<button type="button" data-g="female" style="flex:1;min-height:40px;border-radius:10px;border:1px solid #314252;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">👩 أنثى</button>' +
+      '<div style="display:flex;gap:8px;flex-wrap:nowrap">' +
+      '<button type="button" data-g="male" style="flex:1;min-width:0;min-height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;border-radius:10px;border:1px solid #314252;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer"><span>👨</span><span>ذكر</span></button>' +
+      '<button type="button" data-g="female" style="flex:1;min-width:0;min-height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;border-radius:10px;border:1px solid #314252;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer"><span>👩</span><span>أنثى</span></button>' +
       "</div>";
 
     wrap.querySelectorAll("button[data-g]").forEach(function (b) {
@@ -111,11 +113,12 @@
       });
     });
 
-    var anchor = card.querySelector("h2,h3,.gr-title");
-    if (anchor && anchor.parentNode && anchor.nextSibling) {
-      anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+    // Insert cleanly AFTER the modal's top header row (keeping the × close button in place!)
+    var header = card.firstElementChild;
+    if (header && header.nextSibling) {
+      card.insertBefore(wrap, header.nextSibling);
     } else {
-      card.insertBefore(wrap, card.firstChild);
+      card.appendChild(wrap);
     }
     applyCopy();
   }

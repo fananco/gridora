@@ -35153,7 +35153,7 @@ function Pf(e) {
   _grExitBtn.textContent = "\u2190 \u062E\u0631\u0648\u062C \u0644\u0644\u0634\u0627\u0631\u0639";
   _grExitBtn.setAttribute("aria-label", "\u062E\u0631\u0648\u062C \u0645\u0646 \u0627\u0644\u0645\u062D\u0644 \u0644\u0644\u0634\u0627\u0631\u0639");
   _grExitBtn.style.cssText =
-    "display:none;position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;z-index:2147483000;align-items:center;gap:5px;height:32px;min-height:32px;padding:0 11px;border-radius:16px;border:1.5px solid #7fd6c4;background:rgba(9,22,20,0.92);color:#dcfff6;font-family:Cairo,system-ui,sans-serif;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,0.8);touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+    "display:none;position:fixed;top:max(8px,env(safe-area-inset-top));left:174px;z-index:2147483000;align-items:center;gap:5px;height:32px;min-height:32px;padding:0 11px;border-radius:16px;border:1.5px solid #7fd6c4;background:rgba(9,22,20,0.92);color:#dcfff6;font-family:Cairo,system-ui,sans-serif;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px -10px rgba(0,0,0,0.8);touch-action:manipulation;-webkit-tap-highlight-color:transparent";
   _grExitBtn.addEventListener("click", function (ev) {
     ev.stopPropagation();
     Ze();
