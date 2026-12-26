@@ -326,10 +326,20 @@ body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) [data-ai-hud]{
     font-size:14px!important;
     padding:0 15px!important;
   }
-  /* Shop interior header buttons on phones: sit cleanly BELOW the top audio/video status pills and shop banner */
-  body:is([data-gr-mode="interior"],[data-gr-mode="welcome"]) #gr-shop-exit{
-    top:144px!important;
-    left:8px!important;
+  /* Shop interior header buttons on phones: keep left action rail clear and avoid top status pills */
+  body[data-gr-mode="interior"] #gr-shop-exit{
+    top:max(8px,env(safe-area-inset-top))!important;
+    right:8px!important;
+    left:auto!important;
+    height:32px!important;
+    min-height:32px!important;
+    font-size:11.5px!important;
+    padding:0 10px!important;
+  }
+  body[data-gr-mode="welcome"] #gr-shop-exit{
+    top:max(8px,env(safe-area-inset-top))!important;
+    left:148px!important;
+    right:auto!important;
     height:32px!important;
     min-height:32px!important;
     font-size:11.5px!important;
