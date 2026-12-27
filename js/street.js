@@ -34346,7 +34346,7 @@ function Pf(e) {
     l.visit = f(C.id);
     (l.entered.includes(C.id) || l.entered.push(C.id), __grSaveEntered(l.entered));
     try { sessionStorage.setItem("gr-venue-avatar", avatarForLoad()); } catch (_) {}
-    const url = new URL("venue.html?place=" + encodeURIComponent(C.id) + "&embed=1", document.baseURI).href;
+    const url = new URL("venue.html?place=" + encodeURIComponent(C.id) + "&embed=1&v=p10b", document.baseURI).href;
     const old = document.getElementById("gr-venue-overlay");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     const wrap = document.createElement("div");

@@ -4,7 +4,7 @@
 var __grVenueError=false;
 window.addEventListener('error',function(ev){ if(ev.error || ev.target?.tagName==='SCRIPT') __grVenueError=true; }, true);
 var __grReadAvatar=function(){try{return sessionStorage.getItem('gr-venue-avatar');}catch(_){return '';}};
-var __grBackToCity=function(){try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}}catch(_){} if(!window.closed) location.replace('/');};
+var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postMessage({gridoraCloseVenue:1},'*');return;}catch(_){}}try{if(window.opener&&!window.opener.closed){window.opener.focus();window.close();}}catch(_){} if(!window.closed) location.replace('/');};
 </script><script>(function(){
   function start(doc,name,avatar){
     let o=doc.getElementById('gr-load');
@@ -1241,10 +1241,12 @@ var __grBackToCity=function(){try{if(window.opener&&!window.opener.closed){windo
   if (window.__gridoraBack) return; window.__gridoraBack = 1;
   var G = "/";
   function back(){
+    if (window.parent !== window) { try { window.parent.postMessage({ gridoraCloseVenue: 1 }, "*"); return; } catch(e){} }
     try { if (window.opener && !window.opener.closed) { window.close(); } } catch(e){}
     setTimeout(function(){ if (!window.closed) { location.href = G; } }, 160);
   }
   function mount(){
+    if (window.parent !== window) return;
     if (document.getElementById("gridora-back")) return;
     var b = document.createElement("button");
     b.id = "gridora-back"; b.type = "button"; b.dir = "rtl";
