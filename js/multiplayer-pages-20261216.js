@@ -216,7 +216,7 @@ function remember(id){try{if(id)sessionStorage.setItem(cache,id);else sessionSto
 function network(text){if(networkState===text)return;networkState=text;net.textContent=text;net.hidden=!text;}
 function removeTags(){for(const tag of nameTags.values())tag.remove();nameTags.clear();}
 function clearPeer(){peers.clear();peer=null;removeTags();nearby.hidden=true;arrow.hidden=true;callBtn.hidden=true;}
-function stopSocket(){if(callState!=='idle')endCall(true);clearTimeout(connTimer);clearTimeout(deadline);clearInterval(keep);const old=ws;ws=null;old?.close();clearPeer();}
+function stopSocket(){if(callState!=='idle')closePC(true);clearTimeout(connTimer);clearTimeout(deadline);clearInterval(keep);const old=ws;ws=null;old?.close();clearPeer();}
 function ended(text='الجولة انتهت. تقدري تبعتي دعوة جديدة.'){stopSocket();room=null;remember(null);network(text);}
 const seenConv=new Map();
 let unread=0;
@@ -252,8 +252,13 @@ setInterval(()=>{if(ws?.readyState===1&&!document.hidden)try{ws.send(JSON.string
 async function autoJoin(){
  if(room||!me||joinFlight||game.state().intro||document.hidden)return;
  const list=lastDashboard?.friends||[];if(!list.length)return;
- const f=[...list].sort((a,b)=>Number(b.online)-Number(a.online))[0];
- const job=(async()=>{try{const t=await api('/friends/'+f.id+'/together',{request_id:reqId()});if(t?.room_id&&!room)join(t.room_id)}catch{}})();
+ const ordered=[...list].sort((a,b)=>Number(b.online)-Number(a.online));
+ const job=(async()=>{
+  for(const f of ordered){
+   if(room)return;
+   try{const t=await api('/friends/'+f.id+'/together',{request_id:reqId()});if(t?.room_id&&!room){join(t.room_id);return}}catch{}
+  }
+ })();
  joinFlight=job;try{await job}finally{if(joinFlight===job)joinFlight=null}
 }
 async function joinWhenReady(){
@@ -298,7 +303,7 @@ async function connect(){
    pickPeer();drawDashboard();
   }else if(d.type==='left'&&peers.has(d.id)){
    peers.delete(d.id);onlineSeen.set(d.id,'offline');pickPeer();drawDashboard();void updateDashboard().catch(()=>{});
-   if(!peer&&callState!=='idle'){endCall(true);flash('صاحبك خرج فالمكالمة قفلت.',6000)}
+   if(!peer&&callState!=='idle'){closePC(true);flash('صاحبك خرج فالمكالمة قفلت.',6000)}
   }
   else if(d.type==='message'&&selected==='chat'&&panel.open&&conv===d.conversation)merge([d.message]);
   else if(d.type==='call')void onCallMsg(d);
@@ -324,6 +329,8 @@ function tick(t){
   const tag=nameTags.get(remote.id);
   if(p.place||!livePeer(remote)){if(tag){tag.remove();nameTags.delete(remote.id)}continue;}
   const jump=Math.hypot(remote.to.x-remote.x,remote.to.z-remote.z);const smooth=jump>380?1:1-Math.exp(-7*dt);remote.x+=(remote.to.x-remote.x)*smooth;remote.z+=(remote.to.z-remote.z)*smooth;
+  remote.phase=(remote.phase||0)+(jump>2?dt*13:0);
+  if(remote===peer)phase=remote.phase;
   const pt=game.project(remote.x,remote.z);
   if(pt.x<28||pt.x>innerWidth-28||pt.y<86||pt.y>innerHeight-20){if(tag)tag.hidden=true;continue;}
   const el=tag||create('span',remote.name,{className:'mp-peer-label'});
@@ -357,7 +364,7 @@ function pickPeer(){
  peer=best;return best;
 }
 globalThis.__gridoraRawPeers=()=>[...peers.values()].map(q=>({id:q.id,name:q.name,x:q.x,z:q.z,place:q.place,age:Math.round(performance.now()-q.at),hasTo:!!q.to}));
-globalThis.__gridoraStreetPeers=()=>{const out=[];for(const q of peers.values()){if(!livePeer(q))continue;out.push({id:q.id,name:q.name,x:q.x,z:q.z,heading:(q.to&&q.to.heading)||0,mode:(q.to&&q.to.mode)||'walk',face:(q.to&&q.to.face)||1,phase:0,moving:!!(q.to&&Math.hypot(q.to.x-q.x,q.to.z-q.z)>3)})}return out};
+globalThis.__gridoraStreetPeers=()=>{const out=[];for(const q of peers.values()){if(!livePeer(q))continue;out.push({id:q.id,name:q.name,x:q.x,z:q.z,heading:(q.to&&q.to.heading)||0,mode:(q.to&&q.to.mode)||'walk',face:(q.to&&q.to.face)||1,phase:q.phase||0,moving:!!(q.to&&Math.hypot(q.to.x-q.x,q.to.z-q.z)>3)})}return out};
 globalThis.__gridoraStreetPeer=()=>{const q=peer?.to;if(!q||peer.place||!Number.isFinite(peer.x)||performance.now()-peer.at>20000)return null;return {...q,x:peer.x,z:peer.z,phase,moving:Math.hypot(q.x-peer.x,q.z-peer.z)>3};};
 open.addEventListener('click',()=>{status('');readAll();home().catch(e=>status(e.message));});
 nearby.addEventListener('click',async()=>{if(!peer||!room)return;const name=peer.name;nearby.disabled=true;try{const c=await api(`/rooms/${room}/conversation`,{request_id:reqId()});status('');await chat(c.id,name)}catch(e){network(e.message)}finally{nearby.disabled=false}});
