@@ -30969,38 +30969,68 @@ function grAiBase(p) {
     return p;
   }
 }
-function grArabicNum(n) {
-  n = Math.round(Number(n) || 0);
-  if (n <= 0) return "\u0635\u0641\u0631";
-  var ones = ["", "\u0648\u0627\u062d\u062f", "\u0627\u062a\u0646\u064a\u0646", "\u062a\u0644\u0627\u062a\u0629", "\u0623\u0631\u0628\u0639\u0629", "\u062e\u0645\u0633\u0629", "\u0633\u062a\u0629", "\u0633\u0628\u0639\u0629", "\u062a\u0645\u0627\u0646\u064a\u0629", "\u062a\u0633\u0639\u0629"];
-  var teens = ["\u0639\u0634\u0631\u0629", "\u062d\u062f\u0627\u0634\u0631", "\u0627\u062a\u0646\u0627\u0634\u0631", "\u062a\u0644\u0627\u062a\u0627\u0634\u0631", "\u0623\u0631\u0628\u0639\u062a\u0627\u0634\u0631", "\u062e\u0645\u0633\u062a\u0627\u0634\u0631", "\u0633\u062a\u0627\u0634\u0631", "\u0633\u0628\u0639\u062a\u0627\u0634\u0631", "\u062a\u0645\u0646\u062a\u0627\u0634\u0631", "\u062a\u0633\u0639\u062a\u0627\u0634\u0631"];
-  var tens = ["", "", "\u0639\u0634\u0631\u064a\u0646", "\u062a\u0644\u0627\u062a\u064a\u0646", "\u0623\u0631\u0628\u0639\u064a\u0646", "\u062e\u0645\u0633\u064a\u0646", "\u0633\u062a\u064a\u0646", "\u0633\u0628\u0639\u064a\u0646", "\u062a\u0645\u0627\u0646\u064a\u0646", "\u062a\u0633\u0639\u064a\u0646"];
-  var hunds = ["", "\u0645\u064a\u0629", "\u0645\u064a\u062a\u064a\u0646", "\u062a\u0644\u062a\u0645\u064a\u0629", "\u0623\u0631\u0628\u0639\u0645\u064a\u0629", "\u062e\u0645\u0633\u0645\u064a\u0629", "\u0633\u062a\u0645\u064a\u0629", "\u0633\u0628\u0639\u0645\u064a\u0629", "\u062a\u0645\u0646\u0645\u064a\u0629", "\u062a\u0633\u0639\u0645\u064a\u0629"];
+function grNormalizeDigits(s) {
+  return String(s || "")
+    .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+}
+function grArabicNum(val) {
+  var raw = grNormalizeDigits(val).replace(/,/g, "").trim();
+  var num = Number(raw);
+  if (!isFinite(num)) return String(val || "");
+  var neg = num < 0;
+  if (neg) num = -num;
+  var ones = ["", "وَاحِد", "اتْنِين", "تَلَاتَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "تَمَانْيَة", "تِسْعَة"];
+  var teens = ["عَشَرَة", "حِدَاشَر", "اتْنَاشَر", "تَلَاتَّاشَر", "أَرْبَعْتَاشَر", "خَمَسْتَاشَر", "سِتَّاشَر", "سَبَعْتَاشَر", "تَمَنْتَاشَر", "تِسَعْتَاشَر"];
+  var tens = ["", "", "عِشْرِين", "تَلَاتِين", "أَرْبَعِين", "خَمْسِين", "سِتِّين", "سَبْعِين", "تَمَانِين", "تِسْعِين"];
+  var hunds = ["", "مِيَّة", "مِيتِين", "تُلتُمِيَّة", "رُبعمِيَّة", "خُمسمِيَّة", "سُتمِيَّة", "سُبعمِيَّة", "تُمنمِيَّة", "تُسعمِيَّة"];
+  var thSmall = ["", "", "", "تَلَات تَالاف", "أَرْبَع تَالاف", "خَمَس تَالاف", "سِتّ تَالاف", "سَبَع تَالاف", "تَمَن تَالاف", "تِسَع تَالاف", "عَشَر تَالاف"];
   function u100(x) {
     if (x < 10) return ones[x];
     if (x < 20) return teens[x - 10];
     var t = Math.floor(x / 10), o = x % 10;
-    return o ? ones[o] + " \u0648" + tens[t] : tens[t];
+    return o ? ones[o] + " و" + tens[t] : tens[t];
   }
   function u1000(x) {
     var h = Math.floor(x / 100), r = x % 100, out = hunds[h];
     if (!r) return out;
-    return out ? out + " \u0648" + u100(r) : u100(r);
+    return out ? out + " و" + u100(r) : u100(r);
   }
-  if (n < 1000) return u1000(n);
-  var th = Math.floor(n / 1000), r2 = n % 1000;
-  var tw = th === 1 ? "\u0623\u0644\u0641" : th === 2 ? "\u0623\u0644\u0641\u064a\u0646" : u1000(th) + " \u0622\u0644\u0627\u0641";
-  return r2 ? tw + " \u0648" + u1000(r2) : tw;
+  function intWords(n) {
+    if (n <= 0) return "صِفْر";
+    if (n < 1000) return u1000(n);
+    var th = Math.floor(n / 1000), r2 = n % 1000;
+    var tw;
+    if (th === 1) tw = "أَلْف";
+    else if (th === 2) tw = "أَلْفِين";
+    else if (th <= 10) tw = thSmall[th];
+    else tw = u1000(th) + " أَلْف";
+    return r2 ? tw + " و" + u1000(r2) : tw;
+  }
+  var parts = raw.split(".");
+  var intPart = parseInt(parts[0], 10) || 0;
+  var fracStr = (parts[1] || "").replace(/0+$/, "");
+  var out = "";
+  if (fracStr === "5") out = intPart > 0 ? intWords(intPart) + " ونُصّ" : "نُصّ";
+  else if (fracStr === "25") out = intPart > 0 ? intWords(intPart) + " ورُبْع" : "رُبْع";
+  else if (fracStr === "75") out = intPart > 0 ? intWords(intPart) + " وتَلَات تِرْبَاع" : "تَلَات تِرْبَاع";
+  else if (fracStr) out = intWords(intPart) + " فَاصْلَة " + fracStr.split("").map(function (c) { return intWords(Number(c)); }).join(" ");
+  else out = intWords(intPart);
+  return neg ? "سَالِب " + out : out;
 }
 function grSpeakable(t) {
   var s = String(t || "")
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
-    .replace(/[*_#`>~|]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/[*_#`>~|]/g, " ");
+  s = grNormalizeDigits(s).replace(/\s+/g, " ").trim();
+  // Normalize currency & percent attached to numbers in a single pass (including diacritics in lookahead)
+  s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:ج\.?\s*م\.?|جنيهات|جنيه|جِنِيه|ج\.(?!\w)|ج(?![\u0621-\u065F\u0670])|EGP|L\.?E\.?)(?![\u0621-\u065F\u0670])/gi, "$1 جِنِيه");
+  s = s.replace(/(\d+(?:[.,]\d+)?)\s*%/g, "$1 في المِيَّة");
+  s = s.replace(/بـ\s*(\d)/g, "بِ $1");
   s = s.replace(/\d+(?:[.,]\d+)?/g, function (m) {
-    return grArabicNum(parseFloat(String(m).replace(",", "")));
+    return grArabicNum(String(m).replace(/,/g, ""));
   });
+  s = s.replace(/بِ\s+(?=[\u0621-\u064A])/g, "بـ ");
   var parts = s.match(/[^.!?\u061f]+[.!?\u061f]?/g) || [s], out = "";
   for (var i = 0; i < parts.length && out.length < 240; i++) out += parts[i] + " ";
   s = out.trim();
