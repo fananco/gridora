@@ -6,6 +6,7 @@ const assert = require("assert");
 
 const aStar = require("../js/ai/astar.js").aStar;
 const xo = require("../js/ai/xo-engine.js");
+const gamesAi = require("../js/ai/games-ai.js");
 const core = require("../js/ai/menu-core.js");
 const shops = require("../data/shop-menus.json");
 
@@ -307,6 +308,46 @@ test("menu question lists real categories", () => {
   const text = core.phraseLocal(res, "عندكم ايه");
   assert.strictEqual(res.intent, "menu");
   assert.ok(text.indexOf(res.categories[0].cat) >= 0, "category missing: " + text);
+});
+
+/* ---------------- Connect 4 local alpha-beta AI ---------------- */
+
+console.log("\nConnect 4 (Negamax + alpha-beta)");
+test("connect4 takes an immediate winning column", () => {
+  const c4 = gamesAi.connect4;
+  const b = c4.createBoard();
+  // Row 5 has R at cols 0,1,2 -> col 3 wins immediately
+  b[5 * 7 + 0] = "R";
+  b[5 * 7 + 1] = "R";
+  b[5 * 7 + 2] = "R";
+  const r = c4.bestMove(b, "R", { level: "hard" });
+  assert.strictEqual(r.col, 3, "expected winning col 3, got " + r.col);
+});
+
+test("connect4 blocks an opponent immediate win", () => {
+  const c4 = gamesAi.connect4;
+  const b = c4.createBoard();
+  b[5 * 7 + 1] = "R";
+  b[5 * 7 + 2] = "R";
+  b[5 * 7 + 3] = "R";
+  const r = c4.bestMove(b, "Y", { level: "hard" });
+  assert.ok(r.col === 0 || r.col === 4, "expected block at col 0 or 4, got " + r.col);
+});
+
+test("connect4 alpha-beta prunes fewer nodes than plain search", () => {
+  const c4 = gamesAi.connect4;
+  const b = c4.createBoard();
+  b[5 * 7 + 3] = "R";
+  b[4 * 7 + 3] = "Y";
+  const pruned = c4.bestMove(b, "R", { depth: 4, prune: true, random: 0 });
+  const plain = c4.bestMove(b, "R", { depth: 4, prune: false, random: 0 });
+  assert.ok(pruned.nodes < plain.nodes, pruned.nodes + " vs " + plain.nodes);
+});
+
+test("games aiStatus reports offline local engines", () => {
+  const st = gamesAi.aiStatus();
+  assert.strictEqual(st.offlineReady, true);
+  assert.ok(st.engines.includes("connect4-alphabeta"));
 });
 
 /* ---------------- summary ---------------- */

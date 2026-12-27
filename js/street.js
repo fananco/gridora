@@ -28434,7 +28434,7 @@ function findBest(cfg){const rootMoves=legal();if(!rootMoves.length)return 0;if(
   if(stopped)break;best=bm;prev=bm;if(bs>MATE-100)break}
  return best}
 const GL=['','\u265F','\u265E','\u265D','\u265C','\u265B','\u265A'];
-const LV={1:{depth:1,ms:300,noise:250},2:{depth:2,ms:500,noise:90},3:{depth:3,ms:1200,noise:25},4:{depth:4,ms:2000,noise:0},5:{depth:8,ms:3500,noise:0}};
+const LV={1:{depth:1,ms:300,noise:250},2:{depth:2,ms:500,noise:90},3:{depth:3,ms:1000,noise:25},4:{depth:4,ms:1500,noise:0},5:{depth:8,ms:1800,noise:0}};
 let human=1,flipped=false,thinking=false,over=false,sel=-1,hist=[],sans=[],lastMove=-1,legalCache=[],posKeys=[];
 const $=id=>document.getElementById(id);
 function snap(){return {b:Array.from(B),s:side,c:castle,e:ep,h:half,k:[kp[0],kp[1]]}}
@@ -29176,7 +29176,7 @@ function tf(e, t) {
   function M(w, L, q, B) {
     let Y = p(L, B);
     Y.style.padding = "0";
-    let Q = Math.max(360, c().h - 60),
+    let Q = Math.max(320, c().h - 58),
       G = document.createElement("iframe");
     ((G.style.cssText = "width:100%;height:" + Q + "px;border:0;flex-shrink:0;display:block;background:#0c1119"), G.setAttribute("allow", "autoplay"));
     let ee = () => {
@@ -29282,18 +29282,18 @@ function tf(e, t) {
     for (let Y of U) {
       let Q = wt(
         "button",
-        bi + "width:100%;display:flex;align-items:center;gap:12px;margin:6px 0;text-align:right;background:#161c26;font-size:15px;padding:12px 14px",
+        bi + "width:100%;display:flex;align-items:center;gap:12px;margin:7px 0;text-align:right;background:#161c26;font-size:14.5px;line-height:1.45;min-height:58px;padding:11px 14px",
       );
       ((Q.innerHTML =
-        '<span style="font-size:24px;min-width:38px;text-align:center">' +
+        '<span style="font-size:24px;min-width:38px;text-align:center;line-height:1">' +
         Y.icon +
-        '</span><span style="flex:1"><span style="display:block">' +
+        '</span><span style="flex:1;display:flex;flex-direction:column;gap:2px;line-height:1.4"><span style="display:block">' +
         Y.name +
-        '</span><span style="display:block;font-size:11px;opacity:.65;font-weight:600">' +
+        '</span><span style="display:block;font-size:11.5px;opacity:.7;font-weight:600;line-height:1.35">' +
         Y.desc +
         '</span></span><span style="color:' +
         i +
-        ';font-size:13px">\u0627\u0644\u0639\u0628\u064A \u25B8</span>'),
+        ';font-size:13px;white-space:nowrap">\u0627\u0644\u0639\u0628 \u25B8</span>'),
         (Q.type = "button"),
         Q.addEventListener("click", () =>
           Y.run(() => {
@@ -29302,6 +29302,7 @@ function tf(e, t) {
         ),
         B.appendChild(Q));
     }
+    w.scrollTop = 0;
     (w.querySelector("[data-close]").addEventListener("click", L.onClose),
       w.querySelector("[data-out]").addEventListener("click", L.onExit),
       w.querySelector("[data-wallet]").addEventListener("click", u));
@@ -29321,6 +29322,9 @@ function tf(e, t) {
     },
     winNow(w) {
       return S(r ? r.lastChild : wt("div"), w || "\u0627\u062E\u062A\u0628\u0627\u0631", () => {});
+    },
+    winInto(el, w, replay) {
+      return S(el, w || "لعبة", replay || (() => {}));
     },
     isOpen: () => !!r,
     _chessSolve() {},
@@ -34301,19 +34305,76 @@ function Pf(e) {
     (l.ride && Vd(), Q(), (l.target = null), (l.player.walk = 0), (l.pending = null), et.stop());
     l.visit = f(C.id);
     (l.entered.includes(C.id) || l.entered.push(C.id), __grSaveEntered(l.entered));
-    try { sessionStorage.setItem('gr-venue-avatar',avatarForLoad()); } catch(_) {}
-    const url = new URL('venue.html?place=' + encodeURIComponent(C.id), document.baseURI).href;
-    let w = null;
-    try { w = window.open('', '_blank'); } catch(_) {}
-    if(!w){ location.assign(url); return; }
-    try {
-      const doc=w.document;
-      doc.documentElement.lang='ar';
-      const meta=doc.createElement('meta');meta.name='viewport';meta.content='width=device-width, initial-scale=1';doc.head.append(meta);
-      window.GridoraLoading.start(doc,C.name,avatarForLoad());
-      w.location.replace(url);
-    } catch(_) { try { w.location.href=url; } catch(_) { location.assign(url); } }
-    (K('فتحت '+C.name+' في تاب جديد · ارجعي من زر الرجوع جوه'), (l.shop=null), (l.venue=null), (l.mode='city'));
+    try { sessionStorage.setItem("gr-venue-avatar", avatarForLoad()); } catch (_) {}
+    const url = new URL("venue.html?place=" + encodeURIComponent(C.id) + "&embed=1", document.baseURI).href;
+    const old = document.getElementById("gr-venue-overlay");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    const wrap = document.createElement("div");
+    wrap.id = "gr-venue-overlay";
+    wrap.style.cssText =
+      "position:fixed;inset:0;width:100vw;height:100dvh;z-index:2147483590;background:#090f19;" +
+      "display:flex;flex-direction:column;direction:rtl;overflow:hidden";
+    const bar = document.createElement("div");
+    bar.style.cssText =
+      "display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));" +
+      "background:#101826;border-bottom:1px solid #263547;flex:0 0 auto;min-height:48px;box-sizing:border-box";
+    const back = document.createElement("button");
+    back.type = "button";
+    back.textContent = "→ ارجع للشارع";
+    back.style.cssText =
+      "border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;border-radius:18px;" +
+      "padding:6px 13px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap";
+    const ttl = document.createElement("div");
+    ttl.textContent = C.name;
+    ttl.style.cssText = "font-weight:900;font-size:14px;color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+    const tag = document.createElement("span");
+    tag.textContent = C.id === "cinema" ? "جوه جريدورا" : "محلي • بدون نت";
+    tag.style.cssText =
+      "font-size:10.5px;font-weight:800;color:#bff6ea;background:rgba(127,214,196,.12);" +
+      "border:1px solid rgba(127,214,196,.4);border-radius:999px;padding:3px 9px;white-space:nowrap";
+    bar.append(back, ttl, tag);
+    const fr = document.createElement("iframe");
+    fr.src = url;
+    fr.setAttribute("allow", "autoplay; fullscreen");
+    fr.setAttribute("title", C.name);
+    fr.style.cssText = "flex:1;width:100%;height:100%;border:0;display:block;background:#090f19";
+    wrap.append(bar, fr);
+    document.body.appendChild(wrap);
+    l.freeze = !0;
+    l.shop = null;
+    l.venue = null;
+    l.mode = "city";
+    const hookTimers = [];
+    const patchBack = () => {
+      try {
+        const w = fr.contentWindow;
+        if (w) w.__grBackToCity = closeVenue;
+        const d = fr.contentDocument || (w && w.document);
+        if (d) {
+          const b = d.getElementById("gridora-back");
+          if (b) b.style.display = "none";
+        }
+      } catch (_) {}
+    };
+    const onMsg = (ev) => {
+      if (ev.source !== fr.contentWindow) return;
+      if (ev.data && (ev.data.gridoraCloseVenue || ev.data.gridoraCloseGame)) closeVenue();
+    };
+    const onKey = (ev) => { if (ev.key === "Escape") closeVenue(); };
+    function closeVenue() {
+      hookTimers.forEach((id) => clearTimeout(id));
+      window.removeEventListener("message", onMsg);
+      window.removeEventListener("keydown", onKey);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      l.freeze = !1;
+    }
+    fr.addEventListener("load", () => {
+      patchBack();
+      [250, 700, 1500, 3000, 6000].forEach((ms) => hookTimers.push(setTimeout(patchBack, ms)));
+    });
+    window.addEventListener("message", onMsg);
+    window.addEventListener("keydown", onKey);
+    back.addEventListener("click", closeVenue);
   }
   function y(C) {
     l.ride && Vd();
@@ -35358,16 +35419,16 @@ function Pf(e) {
         dd(z.x, z.y, we.x, we.y) < 96 && (l.near = te);
       }
       for (let te of Ei) {
-        if (!te.site) continue;
+        if (!te.venue) continue;
         let we2 = g(te);
         if (dd(z.x, z.y, we2.x, we2.y) > 340) continue;
-        let sl = String(te.site).replace(/^https?:\/\//, "").split(".")[0].replace(/[^A-Za-z0-9-]/g, "");
+        let sl = String(te.id || "").replace(/[^A-Za-z0-9_-]/g, "");
         if (!sl) continue;
         let cc = window.__venueCache || (window.__venueCache = {});
         if (cc[sl] && (cc[sl].p || cc[sl].text || Date.now() - (cc[sl].t || 0) < 3e4)) continue;
         let st2 = { p: null, text: "", t: Date.now() };
         cc[sl] = st2;
-        st2.p = fetch("/venues/" + sl, { cache: "force-cache" })
+        st2.p = fetch("venues/" + sl + ".html", { cache: "force-cache" })
           .then((r) => (r.ok ? r.text() : ""))
           .then((t) => {
             st2.text = t || "";
