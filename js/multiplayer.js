@@ -87,9 +87,11 @@ const seenReq=new Set();let seenReqSeeded=false;
 const peers=new Map();
 let peerAnnounced=false,peerName='';
 const reqId=()=>crypto.randomUUID();
+let mpUnavailable=false;
 async function api(path,body,method=body===undefined?'GET':'POST'){
+ if(mpUnavailable)throw Object.assign(new Error('اللعب مع الأصدقاء شغّال على النسخة المنشورة: https://fananco.github.io/gridora/'),{status:501});
  for(let i=0;;i++){
-  try{const r=await fetch(base+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000),...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});if(r.status===204)return null;let d;try{d=await r.json()}catch{d={}}if(!r.ok)throw Object.assign(new Error(d.message||'اللعب مع الأصدقاء مش متاح دلوقتي.'),{status:r.status});return d;}
+  try{const r=await fetch(base+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000),...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});if(r.status===204)return null;if([404,405,501].includes(r.status)&&path==='/session'){mpUnavailable=true;throw Object.assign(new Error('اللعب مع الأصدقاء شغّال على النسخة المنشورة: https://fananco.github.io/gridora/'),{status:r.status});}let d;try{d=await r.json()}catch{d={}}if(!r.ok)throw Object.assign(new Error(d.message||'اللعب مع الأصدقاء مش متاح دلوقتي.'),{status:r.status});return d;}
   catch(e){if(method==='GET'&&i<2&&(!e.status||e.status>=500)){await new Promise(r=>setTimeout(r,300*2**i+Math.random()*220));continue}if(!e.status)throw new Error('الاتصال اتأخر. حاولي تاني.');throw e;}
  }
 }
@@ -160,7 +162,7 @@ const cache='gridora.street.room.v1';let deadline,keep,locationSent,leavingNotic
 function remember(id){try{if(id)sessionStorage.setItem(cache,id);else sessionStorage.removeItem(cache)}catch{}}
 function network(text){if(networkState===text)return;networkState=text;net.textContent=text;net.hidden=!text;}
 function clearPeer(){if(peerAnnounced){flash((peerName||'صاحبك')+' خرج من المدينة',6000);peerAnnounced=false;}peer=null;label.hidden=true;nearby.hidden=true;arrow.hidden=true;}
-function stopSocket(){if(callState!=='idle')endCall(true);clearTimeout(connTimer);clearTimeout(deadline);clearInterval(keep);const old=ws;ws=null;old?.close();clearPeer();}
+function stopSocket(){if(callState!=='idle')closePC(true);clearTimeout(connTimer);clearTimeout(deadline);clearInterval(keep);const old=ws;ws=null;old?.close();clearPeer();}
 function ended(text='الجولة انتهت. تقدري تبعتي دعوة جديدة.'){stopSocket();room=null;remember(null);network(text);}
 const seenConv=new Map();
 let unread=0;
@@ -207,6 +209,7 @@ async function autoJoin(){
  }catch(e){}
 }
 async function joinWhenReady(){
+ if(mpUnavailable)return;
  try{const st=game.state();if(st.intro||st.place)return;if(!me){try{await ensureSession()}catch(e){return}}void autoJoin()}catch(e){}
 }
 setInterval(()=>{void joinWhenReady()},12000);
@@ -229,7 +232,7 @@ async function connect(){
    if(p){const cur={id:p.id,name:p.name,scene:p.scene,place:p.place,to:p.position||null,at:performance.now()};if(p.position){cur.x=p.position.x;cur.z=p.position.z;}peers.set(p.id,cur);pickPeer();if(p.scene==='3d')network(p.name+' مش في الشارع دلوقتي.');else if(p.place)network(p.name+' جوه '+(shops.get(p.place)||'المحل'));else network(p.name+' في الشارع.');}
   }else if(d.type==='position'&&peers.has(d.id)){const q=peers.get(d.id);q.to=d.position;q.at=performance.now();if(!Number.isFinite(q.x)){q.x=d.position.x;q.z=d.position.z;}if(q===peer){peer.to=d.position;peer.at=q.at;}pickPeer();}
   else if(d.type==='presence'&&peers.has(d.id)){const q=peers.get(d.id);q.place=d.place;q.to=null;q.x=undefined;q.at=performance.now();if(q===peer)peer=q;leavingNotice=performance.now()+4500;network(d.place?q.name+' جوه '+(shops.get(d.place)||'المحل'):q.name+' رجعت للشارع.');}
-  else if(d.type==='left'&&peers.has(d.id)){const was=peers.get(d.id);peers.delete(d.id);pickPeer();if(!peer&&callState!=='idle'){endCall(true);flash('صاحبك خرج فالمكالمة قفلت.',6000)}network((was&&was.name?was.name:'صاحبك')+' مش متصل دلوقتي.');}
+  else if(d.type==='left'&&peers.has(d.id)){const was=peers.get(d.id);peers.delete(d.id);pickPeer();if(!peer&&callState!=='idle'){closePC(true);flash('صاحبك خرج فالمكالمة قفلت.',6000)}network((was&&was.name?was.name:'صاحبك')+' مش متصل دلوقتي.');}
   else if(d.type==='message'&&selected==='chat'&&panel.open&&conv===d.conversation)merge([d.message]);
   else if(d.type==='call')void onCallMsg(d);
  };
@@ -252,7 +255,7 @@ function tick(t){
   if(!peerAnnounced){peerAnnounced=true;peerName=peer.name||'صاحبك';flash(peerName+' موجود في المدينة دلوقتي — السهم بيوديك عليه',7000);}
   if(!Number.isFinite(peer.x)){peer.x=q.x;peer.z=q.z;}
   const dist=Math.hypot(q.x-peer.x,q.z-peer.z);const a=dist>380?1:1-Math.exp(-7*dt);peer.x+=(q.x-peer.x)*a;peer.z+=(q.z-peer.z)*a;
-  phase+=dist>2?dt*13:0;const pt=game.project(peer.x,peer.z);label.hidden=!!p.place||pt.x<24||pt.x>innerWidth-24||pt.y<86||pt.y>innerHeight-20;
+  peer.phase=(peer.phase||0)+(dist>2?dt*13:0);phase=peer.phase;const pt=game.project(peer.x,peer.z);label.hidden=!!p.place||pt.x<24||pt.x>innerWidth-24||pt.y<86||pt.y>innerHeight-20;
   if(!label.hidden){label.textContent=peer.name;label.style.left=`${pt.x}px`;label.style.top=`${pt.y}px`;}
   if(t>leavingNotice&&networkState&&networkState!==flashText&&networkState.includes('الشارع'))network('');
   const away=Math.hypot(p.x-peer.x,p.z-peer.z);
@@ -286,7 +289,7 @@ function pickPeer(){
  return best;
 }
 globalThis.__gridoraRawPeers=()=>[...peers.values()].map(q=>({id:q.id,name:q.name,x:q.x,z:q.z,place:q.place,age:Math.round(performance.now()-q.at),hasTo:!!q.to}));
-globalThis.__gridoraStreetPeers=()=>{const out=[];for(const q of peers.values()){if(!livePeer(q))continue;out.push({id:q.id,name:q.name,x:q.x,z:q.z,heading:(q.to&&q.to.heading)||0,mode:(q.to&&q.to.mode)||'walk',face:(q.to&&q.to.face)||1,phase:0,moving:!!(q.to&&Math.hypot(q.to.x-q.x,q.to.z-q.z)>3)})}return out};
+globalThis.__gridoraStreetPeers=()=>{const out=[];for(const q of peers.values()){if(!livePeer(q))continue;out.push({id:q.id,name:q.name,x:q.x,z:q.z,heading:(q.to&&q.to.heading)||0,mode:(q.to&&q.to.mode)||'walk',face:(q.to&&q.to.face)||1,phase:q.phase||0,moving:!!(q.to&&Math.hypot(q.to.x-q.x,q.to.z-q.z)>3)})}return out};
 globalThis.__gridoraStreetPeer=()=>{const q=peer?.to;if(!q||peer.place||!Number.isFinite(peer.x)||performance.now()-peer.at>20000)return null;return {...q,x:peer.x,z:peer.z,phase,moving:Math.hypot(q.x-peer.x,q.z-peer.z)>3};};
 open.addEventListener('click',()=>{status('');readAll();home().catch(e=>status(e.message));});
 nearby.addEventListener('click',async()=>{if(!peer||!room)return;const name=peer.name;nearby.disabled=true;try{const c=await api(`/rooms/${room}/conversation`,{request_id:reqId()});status('');await chat(c.id,name)}catch(e){network(e.message)}finally{nearby.disabled=false}});
