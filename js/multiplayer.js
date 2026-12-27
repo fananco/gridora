@@ -89,9 +89,9 @@ let peerAnnounced=false,peerName='';
 const reqId=()=>crypto.randomUUID();
 let mpUnavailable=false;
 async function api(path,body,method=body===undefined?'GET':'POST'){
- if(mpUnavailable)throw Object.assign(new Error('اللعب مع الأصدقاء شغّال على النسخة المنشورة: https://fananco.github.io/gridora/'),{status:501});
+ if(mpUnavailable)throw Object.assign(new Error('اللعب مع الأصدقاء شغّال على النسخة المنشورة: \u2066https://fananco.github.io/gridora/\u2069'),{status:501});
  for(let i=0;;i++){
-  try{const r=await fetch(base+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000),...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});if(r.status===204)return null;if([404,405,501].includes(r.status)&&path==='/session'){mpUnavailable=true;throw Object.assign(new Error('اللعب مع الأصدقاء شغّال على النسخة المنشورة: https://fananco.github.io/gridora/'),{status:r.status});}let d;try{d=await r.json()}catch{d={}}if(!r.ok)throw Object.assign(new Error(d.message||'اللعب مع الأصدقاء مش متاح دلوقتي.'),{status:r.status});return d;}
+  try{const r=await fetch(base+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000),...(body===undefined?{}:{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})});if(r.status===204)return null;if([404,405,501].includes(r.status)&&path==='/session'){mpUnavailable=true;throw Object.assign(new Error('اللعب مع الأصدقاء شغّال على النسخة المنشورة: \u2066https://fananco.github.io/gridora/\u2069'),{status:r.status});}let d;try{d=await r.json()}catch{d={}}if(!r.ok)throw Object.assign(new Error(d.message||'اللعب مع الأصدقاء مش متاح دلوقتي.'),{status:r.status});return d;}
   catch(e){if(method==='GET'&&i<2&&(!e.status||e.status>=500)){await new Promise(r=>setTimeout(r,300*2**i+Math.random()*220));continue}if(!e.status)throw new Error('الاتصال اتأخر. حاولي تاني.');throw e;}
  }
 }
