@@ -179,10 +179,10 @@ function os(e, t, i, r, a, n, s, o = {}) {
     },
   });
 }
-function __grMePal() {
+function __grMePal(av) {
   var b = { skin: "#e0a982", hair: "#5b3a22", hairStyle: "long", top: "#ffcf3f", accent: "#ffd166", pants: "#c0392b", shoes: "#f4f4f8", build: 0.94, height: 1, glasses: !1 };
   try {
-    var u = ua, t = Yn;
+    var u = av ? __grNormAvatar(av) : ua, t = Yn;
     (t.top[u.top] && (b.top = t.top[u.top]),
       t.pants[u.pants] && (b.pants = t.pants[u.pants]),
       t.hairColor[u.hairColor] && (b.hair = t.hairColor[u.hairColor]),
@@ -193,7 +193,8 @@ function __grMePal() {
   return b;
 }
 function Fo(e, t, i, r, a, n, s = {}) {
-  let o = ((n === "me" || n === "mep") ? __grMePal() : ma[n]) || ma.books,
+  let isMeOrRemote = n === "me" || n === "mep" || (typeof n === "string" && n.startsWith("mp:")),
+    o = (isMeOrRemote ? __grMePal(typeof n === "string" && n.startsWith("mp:") ? (s.avatar || _n) : s.avatar) : ma[n]) || ma.books,
     c = s.yaw ?? Math.sin(a * 0.7) * 0.22,
     d = s.talk || 0,
     u = r * 112 * o.height,
@@ -27004,30 +27005,76 @@ setInterval(function () {
     p && isFinite(p.x) && localStorage.setItem("gr-pos-v1", JSON.stringify({ x: p.x, y: p.y }));
   } catch {}
 }, 2000);
+function __grClamp(v, max, fb) {
+  let n = Number(v);
+  return Number.isInteger(n) && n >= 0 && n <= max ? n : fb;
+}
+function __grNormAvatar(e) {
+  let s = e && typeof e === "object" ? e : {};
+  return {
+    body: __grClamp(s.body, Yn.body.length - 1, _n.body),
+    top: __grClamp(s.top, Yn.top.length - 1, _n.top),
+    pants: __grClamp(s.pants, Yn.pants.length - 1, _n.pants),
+    hairStyle: __grClamp(s.hairStyle, Yn.hairStyle.length - 1, _n.hairStyle),
+    hairColor: __grClamp(s.hairColor, Yn.hairColor.length - 1, _n.hairColor),
+    eyes: __grClamp(s.eyes, Yn.eyes.length - 1, _n.eyes),
+    eyeColor: __grClamp(s.eyeColor, Yn.eyeColor.length - 1, _n.eyeColor),
+  };
+}
+function __grAvKey(e) {
+  let a = __grNormAvatar(e);
+  return a.body + "|" + a.top + "|" + a.pants + "|" + a.hairStyle + "|" + a.hairColor + "|" + a.eyes + "|" + a.eyeColor;
+}
+function __grDisposeRig(r) {
+  if (!r || !r.root) return;
+  try {
+    Dr && Dr.remove(r.root);
+    r.root.traverse((o) => {
+      if (o.isMesh) {
+        try { o.geometry && o.geometry.dispose(); } catch {}
+        try { o.material && (Array.isArray(o.material) ? o.material.forEach((m) => m.dispose()) : o.material.dispose()); } catch {}
+      }
+    });
+  } catch {}
+}
+window.__grPruneRemoteRigs = function (activeIds) {
+  let keep = new Set((activeIds || []).map((id) => "mp:" + id));
+  for (let k of Object.keys(Wr)) {
+    if (k.startsWith("mp:") && !keep.has(k)) {
+      __grDisposeRig(Wr[k]);
+      delete Wr[k];
+      delete pendingAv[k];
+    }
+  }
+};
 function Kc() {
   return { ...ua };
 }
 function jc(e) {
-  ua = { ..._n, ...e };
+  ua = __grNormAvatar({ ..._n, ...e });
   try {
     localStorage.setItem(Fp, JSON.stringify(ua));
   } catch {}
   for (let t of ["me", "mep"]) {
     let i = Yn.body[ua.body].model,
       r = Wr[t];
-    r && r.model !== i ? (Dr.remove(r.root), delete Wr[t]) : r && Kp(r);
+    r && r.model !== i ? (__grDisposeRig(r), delete Wr[t]) : r && Kp(r, ua);
   }
+  try {
+    window.dispatchEvent(new CustomEvent("gridora:avatar", { detail: { ...ua } }));
+  } catch {}
 }
 window.__grSetAvatar = jc;
 window.__grGetAvatar = Kc;
-function Kp(e) {
+function Kp(e, av) {
   let t = zp[e.model] || zp.casual,
-    i = ua,
+    i = av ? __grNormAvatar(av) : ua,
     r = Yn,
     a = (l, h) =>
       e.root.traverse((p) => {
         p.isMesh && p.material && p.material.name === l && (h ? p.material.color.set(h) : p.material.color.copy(p.material.userData.orig));
       });
+  e.avKey = __grAvKey(i);
   (a(t.top, r.top[i.top]), a(t.pants, r.pants[i.pants]));
   for (let l of t.hair) a(l, r.hairColor[i.hairColor]);
   (a(t.eye, r.eyeColor[i.eyeColor]),
@@ -27097,10 +27144,13 @@ function Kp(e) {
         u(0.55, l * 0.45, 1.2, -0.2, 1, 0.6, 1));
   (n.add(d), (e.hairG = d));
 }
-var mo = {};
-function VS(e) {
+var mo = {}, pendingAv = {};
+function VS(e, av) {
+  let isRemote = typeof e === "string" && e.startsWith("mp:");
+  let avN = isRemote ? __grNormAvatar(av || _n) : null;
+  if (isRemote) pendingAv[e] = avN;
   if (Wr[e] || mo[e] || !Fc) return;
-  let t = { ...(Lp[e] || Lp.books) };
+  let t = isRemote ? { model: Yn.body[avN.body].model, remote: !0 } : { ...(Lp[e] || Lp.books) };
   (t.me && (t.model = Yn.body[ua.body].model),
     (mo[e] = !0),
     new Vp().parse(
@@ -27136,8 +27186,17 @@ function VS(e) {
             run: o("Run") ? s.clipAction(o("Run")) : null,
             loco: "idle",
           }),
-          t.me && Kp(Wr[e]),
+          t.me && Kp(Wr[e], ua),
+          t.remote && Kp(Wr[e], pendingAv[e] || avN),
           delete mo[e]);
+        if (t.remote && pendingAv[e]) {
+          let latest = pendingAv[e];
+          if (Yn.body[latest.body].model !== t.model) {
+            __grDisposeRig(Wr[e]);
+            delete Wr[e];
+            VS(e, latest);
+          }
+        }
       },
       void 0,
       () => {
@@ -27155,9 +27214,22 @@ function sn(e, t, i, r, a, n, s = {}) {
     Fo(e, t, i, r, a, n, s);
     return;
   }
+  let isRemote = typeof n === "string" && n.startsWith("mp:");
+  let rAv = isRemote ? __grNormAvatar(s.avatar || _n) : null;
   let o = Wr[n];
+  if (isRemote && o && s.avatar) {
+    let wantModel = Yn.body[rAv.body].model,
+      wantKey = __grAvKey(rAv);
+    if (o.model !== wantModel) {
+      __grDisposeRig(o);
+      delete Wr[n];
+      o = null;
+    } else if (o.avKey !== wantKey) {
+      Kp(o, rAv);
+    }
+  }
   if (!o) {
-    (VS(n), Fo(e, t, i, r, a, n, s));
+    (VS(n, rAv), Fo(e, t, i, r, a, n, s));
     return;
   }
   let c = o.lastT === a ? 0 : Math.min(0.1, Math.max(0, a - (o.lastT || a - 0.016)));
@@ -33078,8 +33150,9 @@ function hb(e,t) {
   );
 }
 var _t = { on: !1, rot: 0, face: 1, ph: 0 };
-function ub(e, t, i, r) {
-  let a = _t.face,
+function ub(e, t, i, r, bk) {
+  let B = bk || _t,
+    a = B.face,
     n = 18,
     s = 40;
   (e.save(), e.translate(t, i), e.scale(a, 1), (e.fillStyle = "rgba(0,0,0,0.28)"), e.beginPath(), e.ellipse(0, 1, 38, 6, 0, 0, 7), e.fill());
@@ -33092,7 +33165,7 @@ function ub(e, t, i, r) {
       (e.strokeStyle = "rgba(200,210,225,0.55)"),
       (e.lineWidth = 1));
     for (let f = 0; f < 6; f++) {
-      let y = _t.rot + (f * Math.PI) / 3;
+      let y = B.rot + (f * Math.PI) / 3;
       (e.beginPath(), e.moveTo(m, -n), e.lineTo(m + Math.cos(y) * (n - 1), -n + Math.sin(y) * (n - 1)), e.stroke());
     }
   };
@@ -33121,7 +33194,7 @@ function ub(e, t, i, r) {
     e.moveTo(u.x, u.y),
     e.lineTo(u.x + 5, u.y - 5),
     e.stroke());
-  let l = _t.ph,
+  let l = B.ph,
     h = 14,
     p = 15,
     g = { x: d.x + 1, y: d.y - 2 };
@@ -33163,19 +33236,20 @@ function qph(t) {
   return p;
 }
 function pb(e, t, i) {
-  if (_t.on && t.kind === "me") {
-    (ub(e, t.x, t.y + 3, !0),
+  let bk = t.bike || (_t.on && t.kind === "me" ? _t : null);
+  if (bk) {
+    (ub(e, t.x, t.y + 3, !0, bk),
       e.save(),
       e.beginPath(),
       e.rect(t.x - 66, t.y - 230, 132, 196),
       e.clip(),
       /* Gridora AI: pedestrians draw at 0.4, so the rider has to be 0.4 too */
-      sn(e, t.x - _t.face * 8, t.y + 3 + 16, 0.4, i, "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0 }),
+      sn(e, t.x - bk.face * 8, t.y + 3 + 16, 0.4, i, t.kind || "me", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0, avatar: t.avatar }),
       e.restore(),
       e.save(),
       e.translate(t.x, t.y + 3),
-      e.scale(_t.face, 1));
-    let r = _t.ph,
+      e.scale(bk.face, 1));
+    let r = bk.ph,
       a = 15,
       n = { x: -2, y: -a + 1 },
       s = { x: -7, y: -a - 17 },
@@ -33213,7 +33287,8 @@ function pb(e, t, i) {
     e.ellipse(t.x, t.y + 4, 24, 8, 0, 0, Math.PI * 2),
     e.fill(),
     e.restore());
-  sn(e, t.x, t.y + 3, 0.4, i, t.kind || "books", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0, phase: t.kind === "me" ? void 0 : qph(t) });
+  let isPlayerOrRemote = t.kind === "me" || (typeof t.kind === "string" && t.kind.startsWith("mp:"));
+  sn(e, t.x, t.y + 3, 0.4, i, t.kind || "books", { yaw: -(t.ang || 0), full: !0, talk: 0, walk: t.walk || 0, phase: isPlayerOrRemote ? void 0 : qph(t), avatar: t.avatar });
 }
 var fb = [
   { x: 260, y: 772, dir: 1, sp: 42, palette: { body: "#3d5a7a", skin: "#e8b98d", hair: "#241a14" } },
@@ -35506,7 +35581,7 @@ function Pf(e) {
     }
     (e.restore(), e.restore());
   }
-  function pseat(e, v, t) {
+  function pseat(e, v, t, whoKind, av) {
     if (!v) return;
     let k = v.kind === "moto",
       /* Gridora AI: the rider is the same character as a pedestrian, so he draws
@@ -35559,7 +35634,7 @@ function Pf(e) {
     (e.beginPath(),
       e.rect(-220, -520, 440, cut + 520),
       e.clip(),
-      pb(e, { x: 0, y: feet, kind: "me", walk: 0, ang: d > 0 ? -Math.PI / 2 : Math.PI / 2 }, t),
+      pb(e, { x: 0, y: feet, kind: whoKind || "me", walk: 0, ang: d > 0 ? -Math.PI / 2 : Math.PI / 2, avatar: av }, t),
       e.restore());
   }
   function ct() {
@@ -35602,19 +35677,32 @@ function Pf(e) {
     for (let oe of l.parked) veh(i, oe, l.t);
     for (let oe of l.cars) veh(i, oe, l.t);
     const remoteList = globalThis.__gridoraStreetPeers ? globalThis.__gridoraStreetPeers() : (globalThis.__gridoraStreetPeer?.() ? [globalThis.__gridoraStreetPeer()] : []);
-    for(const remote of remoteList){
-      if(remote.mode==='moto'||remote.mode==='car'){
-        const v={kind:remote.mode,x:remote.x,y:remote.z,dir:remote.face,col:'#75b7c2',ridden:true};
-        const saved=_t.on;try{_t.on=false;veh(i,v,l.t);pseat(i,v,l.t);}finally{_t.on=saved;}
-      }else{
-        const saved={..._t};try{
-          _t.on=remote.mode==='cycle';_t.face=remote.face;_t.rot=remote.phase;_t.ph=remote.phase;
-          pb(i,{kind:'me',x:remote.x,y:remote.z,ang:remote.heading,walk:remote.moving?1:0},l.t);
-        }finally{Object.assign(_t,saved);}
+    window.__grPruneRemoteRigs && window.__grPruneRemoteRigs(remoteList.map((rm) => rm.id));
+    const remoteWalkers = [];
+    for (const remote of remoteList) {
+      const rKind = "mp:" + remote.id;
+      if (remote.mode === "moto" || remote.mode === "car") {
+        const v = { kind: remote.mode, x: remote.x, y: remote.z, dir: remote.face, col: remote.color || "#75b7c2", ridden: true };
+        veh(i, v, l.t);
+        pseat(i, v, l.t, rKind, remote.avatar);
+      } else {
+        remoteWalkers.push([
+          {
+            kind: rKind,
+            x: remote.x,
+            y: remote.z,
+            ang: remote.heading,
+            walk: remote.moving ? 1 : 0,
+            avatar: remote.avatar,
+            bike: remote.mode === "cycle" ? { face: remote.face, rot: remote.phase, ph: remote.phase } : null,
+          },
+          l.t,
+        ]);
       }
     }
     if (
       ([...l.peds.map((oe) => [oe, l.t])]
+        .concat(remoteWalkers)
         .concat(l.ride ? [] : [[l.player, l.t]])
         .sort((oe, Ve) => oe[0].y - Ve[0].y)
         .forEach((oe) => pb(i, oe[0], oe[1])),
