@@ -31026,6 +31026,7 @@ function grSpeakable(t) {
   // Normalize currency & percent attached to numbers in a single pass (including diacritics in lookahead)
   s = s.replace(/(\d+(?:[.,]\d+)?)\s*(?:ج\.?\s*م\.?|جنيهات|جنيه|جِنِيه|ج\.(?!\w)|ج(?![\u0621-\u065F\u0670])|EGP|L\.?E\.?)(?![\u0621-\u065F\u0670])/gi, "$1 جِنِيه");
   s = s.replace(/(\d+(?:[.,]\d+)?)\s*%/g, "$1 في المِيَّة");
+  s = s.replace(/(\d+)\s*×\s*(?=[\u0621-\u064A])/g, "$1 ");
   s = s.replace(/بـ\s*(\d)/g, "بِ $1");
   s = s.replace(/\d+(?:[.,]\d+)?/g, function (m) {
     return grArabicNum(String(m).replace(/,/g, ""));

@@ -370,6 +370,17 @@ test("missing category browse says unavailable instead of dumping menu", () => {
   assert.ok(text.includes("مش موجود") && text.includes("الطواجن"), text);
 });
 
+test("overlapping item name does not trigger fake multi-item sum", () => {
+  const shop = shops.find((s) => s.id === "babalhara");
+  const q = "عايز اتنين شاورما اسكندر";
+  const res = core.resolve(shop, q);
+  assert.ok(res.calc && res.calc.type === "qty", "expected qty calc, got: " + JSON.stringify(res.calc));
+  assert.strictEqual(res.calc.qty, 2);
+  assert.strictEqual(res.calc.item, "شاورما اسكندر");
+  assert.strictEqual(res.calc.total, 112);
+  assert.ok(core.guard("اتنين شاورما اسكندر عاملين 112 جنيه (الواحدة بـ 56 ج).", res.allowedNumbers).ok);
+});
+
 /* ---------------- Connect 4 local alpha-beta AI ---------------- */
 
 console.log("\nConnect 4 (Negamax + alpha-beta)");

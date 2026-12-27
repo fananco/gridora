@@ -416,6 +416,10 @@
     var qN = norm(question || "");
     var exact = avail.filter(function (x) { return qN.indexOf(norm(x.name)) >= 0; });
     if (exact.length === 1) return exact[0];
+    if (exact.length > 1) {
+      exact.sort(function (a, b) { return norm(b.name).length - norm(a.name).length; });
+      return exact[0];
+    }
     return null;
   }
 
@@ -428,7 +432,16 @@
       if (!mn || qN.indexOf(mn) < 0) return;
       if (!byName[mn] || m.name.length > byName[mn].name.length) byName[mn] = m;
     });
-    return Object.keys(byName).map(function (k) { return byName[k]; });
+    var keys = Object.keys(byName).sort(function (a, b) { return b.length - a.length; });
+    var qLeft = qN;
+    var picked = [];
+    keys.forEach(function (mn) {
+      var pos = qLeft.indexOf(mn);
+      if (pos < 0) return;
+      picked.push(byName[mn]);
+      qLeft = qLeft.slice(0, pos) + new Array(mn.length + 1).join(" ") + qLeft.slice(pos + mn.length);
+    });
+    return picked;
   }
 
   function isOfftopicOrAttack(qNorm) {
