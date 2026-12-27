@@ -26860,8 +26860,8 @@ Promise.resolve(window.__GRPARTS.glb)
     Fc = e.GLB_B64;
   })
   .catch(() => {});
-var go = 420,
-  Ao = 560,
+var go = 512,
+  Ao = 682,
   CS = 2.1,
   Rt = 0.001,
   Lp = {
@@ -26899,34 +26899,74 @@ function US() {
       ha.setSize(go, Ao, !1),
       (ha.outputColorSpace = Ht),
       (ha.toneMapping = oo),
-      (ha.toneMappingExposure = 1.3),
+      (ha.toneMappingExposure = 1.06),
       (Dr = new Eu()),
       (ur = new pi(28, go / Ao, 0.1, 50)),
       ur.position.set(0, 1.55, 5.1),
       ur.lookAt(0, 1.06, 0),
-      Dr.add(new yp(15922943, 5464174, 1.5)));
-    let e = new Xn(16773856, 2.4);
-    (e.position.set(2.5, 4.5, 3.5), Dr.add(e));
-    let t = new Xn(13624575, 1);
-    (t.position.set(-3, 2, 3), Dr.add(t));
-    let i = new Xn(10470655, 1.2);
-    i.position.set(-2, 3.5, -3);
+      Dr.add(new yp(15135487, 3879766, 0.92)));
+    let e = new Xn(16773597, 1.55);
+    (e.position.set(2.4, 4.2, 3.6), Dr.add(e));
+    let t = new Xn(12376063, 0.62);
+    (t.position.set(-3.2, 2, 2.8), Dr.add(t));
+    let i = new Xn(13942015, 0.72);
+    i.position.set(-2.1, 2.6, -3.3);
     Dr.add(i);
-    let rl = new Xn(9400811, 2.1);
-    return (rl.position.set(1.6, 2.8, -3.8), Dr.add(rl), (nn = new Qn(new Uint8Array([90, 170, 255, 255]), 4, 1, Wn)), (nn.needsUpdate = !0), !0);
+    let rl = new Xn(8378052, 1.25);
+    (rl.position.set(1.5, 3.2, -3.8),
+      Dr.add(rl),
+      (nn = new Qn(new Uint8Array([84, 118, 152, 190, 226, 255]), 6, 1, Wn)),
+      (nn.minFilter = ai),
+      (nn.magFilter = ai),
+      (nn.needsUpdate = !0));
+    return !0;
   } catch {
     return ((yo = !0), !1);
   }
 }
 function PS(e) {
+  let outlines = [];
   e.traverse((t) => {
     if (t.isMesh && t.material) {
       let i = t.material;
-      ((t.material = new Hn({ color: i.color ? i.color.clone() : new it(16777215), map: i.map || null, gradientMap: nn })),
+      let col = i.color ? i.color.clone() : new it(16777215);
+      try {
+        let hsl = { h: 0, s: 0, l: 0 };
+        col.getHSL(hsl);
+        if (hsl.s > 0.04) col.setHSL(hsl.h, Math.min(1, hsl.s * 1.1), Math.min(0.9, hsl.l * 0.96));
+      } catch {}
+      ((t.material = new Hn({ color: col, map: i.map || null, gradientMap: nn })),
         (t.material.name = i.name || ""),
         (t.material.userData.orig = t.material.color.clone()));
+      if (t.isSkinnedMesh && !/eye/i.test(i.name || "")) {
+        outlines.push(t);
+      }
     }
   });
+  for (let t of outlines) {
+    try {
+      let om = new Hn({ color: 1577766, emissive: 1577766, emissiveIntensity: 1, side: 1 });
+      om.customProgramCacheKey = () => "gr-outline-v1";
+      om.onBeforeCompile = (sh) => {
+        sh.vertexShader = sh.vertexShader.replace(
+          "#include <project_vertex>",
+          "#include <project_vertex>\nvec3 _cn = normalize(normalMatrix * objectNormal);\nvec2 _cp = (projectionMatrix * vec4(_cn, 0.0)).xy;\nfloat _cl = length(_cp);\nif (_cl > 0.0001) gl_Position.xy += (_cp / _cl) * 0.0068 * gl_Position.w;",
+        );
+      };
+      let hull = new t.constructor(t.geometry, om);
+      hull.name = "_outline";
+      hull.position.copy(t.position);
+      hull.quaternion.copy(t.quaternion);
+      hull.scale.copy(t.scale);
+      hull.bindMode = t.bindMode;
+      hull.bindMatrix.copy(t.bindMatrix);
+      hull.bindMatrixInverse.copy(t.bindMatrixInverse);
+      hull.skeleton = t.skeleton;
+      hull.frustumCulled = !1;
+      hull.renderOrder = -1;
+      t.parent && t.parent.add(hull);
+    } catch {}
+  }
 }
 function OS(e) {
   let t = e.getObjectByName("Head");
