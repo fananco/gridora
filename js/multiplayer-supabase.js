@@ -91,6 +91,41 @@ let phase = 0;
 let flashTimer = null;
 let friendNoticeTimer = null;
 let heartbeatAt = 0;
+let avatarSyncTimer = null;
+let lastAvatarKey = '';
+
+const AV_DEFAULTS = { body: 1, top: 6, pants: 5, hairStyle: 0, hairColor: 6, eyes: 0, eyeColor: 0 };
+const AV_MAX = { body: 1, top: 7, pants: 6, hairStyle: 4, hairColor: 6, eyes: 4, eyeColor: 5 };
+function normAvatar(av) {
+  if (!av || typeof av !== 'object') return null;
+  const out = {};
+  for (const k of Object.keys(AV_DEFAULTS)) {
+    const n = Number(av[k]);
+    out[k] = Number.isInteger(n) && n >= 0 && n <= AV_MAX[k] ? n : AV_DEFAULTS[k];
+  }
+  return out;
+}
+function getMyAvatar() {
+  try {
+    const live = window.__grGetAvatar ? window.__grGetAvatar() : null;
+    if (live) return normAvatar(live) || { ...AV_DEFAULTS };
+    const saved = JSON.parse(localStorage.getItem('gr-avatar-v1') || 'null');
+    return normAvatar(saved) || { ...AV_DEFAULTS };
+  } catch {
+    return { ...AV_DEFAULTS };
+  }
+}
+function avatarKey(av) {
+  const a = normAvatar(av);
+  return a ? `${a.body}|${a.top}|${a.pants}|${a.hairStyle}|${a.hairColor}|${a.eyes}|${a.eyeColor}` : '';
+}
+function peerColor(id) {
+  const palette = ['#75b7c2', '#e07a5f', '#81b29a', '#f2cc8f', '#8e9aaf', '#c08497'];
+  let h = 0;
+  const s = String(id || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return palette[h % palette.length];
+}
 
 const peers = new Map();       // player_id -> peer state
 const rooms = new Map();       // room_id -> { ch, friendId, friendName, subscribed }
@@ -586,6 +621,8 @@ function removeTags() {
 
 function recordPosition(q, pos) {
   if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.z)) return;
+  const prev = q.to;
+  if (!prev || Math.hypot(pos.x - prev.x, pos.z - prev.z) > 1.5) q.lastMoveAt = performance.now();
   q.to = pos;
   q.at = performance.now();
   if (!Number.isFinite(q.x)) {
@@ -624,15 +661,17 @@ function teardownAllRooms() {
 function pushCurrentState(roomId) {
   if (!me) return;
   const p = game.state();
+  const av = getMyAvatar();
   const entry = rooms.get(roomId);
   if (!entry || !entry.subscribed) return;
   try {
-    entry.ch.track({ id: me.id, name: me.display_name, scene: 'street', place: p.place || null });
+    entry.ch.track({ id: me.id, name: me.display_name, scene: 'street', place: p.place || null, avatar: av });
   } catch {}
   if (!p.place) {
     sendBroadcast(roomId, 'position', {
       id: me.id,
       name: me.display_name,
+      avatar: av,
       seq: ++seq,
       x: p.x,
       z: p.z,
@@ -641,6 +680,26 @@ function pushCurrentState(roomId) {
       face: p.face,
     });
   }
+}
+
+function broadcastMyAvatar(forceSave = false) {
+  if (!me) return;
+  const av = getMyAvatar();
+  const key = avatarKey(av);
+  if (!forceSave && key === lastAvatarKey) return;
+  lastAvatarKey = key;
+  const p = game.state();
+  for (const [roomId, entry] of rooms) {
+    if (!entry.subscribed) continue;
+    try {
+      entry.ch.track({ id: me.id, name: me.display_name, scene: 'street', place: p.place || null, avatar: av });
+    } catch {}
+    sendBroadcast(roomId, 'avatar', { id: me.id, name: me.display_name, avatar: av });
+  }
+  clearTimeout(avatarSyncTimer);
+  avatarSyncTimer = setTimeout(() => {
+    void rpc('gridora_update_profile', { p_token: sessionToken, p_scene: 'street', p_place: p.place || '', p_avatar: av }).catch(() => {});
+  }, 220);
 }
 
 async function syncRooms(friends) {
@@ -663,11 +722,15 @@ async function syncRooms(friends) {
   }
 
   for (const f of sorted) {
-    if (!f.room_id || rooms.has(f.room_id)) {
+    const dbAv = normAvatar(f.avatar);
+    if (rooms.has(f.room_id)) {
       const cur = rooms.get(f.room_id);
       if (cur) cur.friendName = f.display_name;
+      const pObj = peers.get(f.player_id);
+      if (pObj && dbAv && !pObj.avatar) pObj.avatar = dbAv;
       continue;
     }
+    if (!f.room_id) continue;
     const roomId = f.room_id;
     const friendId = f.player_id;
     const ch = sb.channel('gridora:room:' + roomId, {
@@ -676,10 +739,13 @@ async function syncRooms(friends) {
     const entry = { ch, friendId, friendName: f.display_name, subscribed: false };
     rooms.set(roomId, entry);
 
-    const ensurePeerObj = (name) => {
-      const cur = peers.get(friendId) || { id: friendId, name: name || entry.friendName, scene: 'street', place: null, roomId };
+    const ensurePeerObj = (name, av) => {
+      const cur = peers.get(friendId) || { id: friendId, name: name || entry.friendName, scene: 'street', place: null, roomId, avatar: dbAv };
       cur.name = name || entry.friendName || cur.name;
       cur.roomId = roomId;
+      const cleanAv = normAvatar(av);
+      if (cleanAv) cur.avatar = cleanAv;
+      else if (!cur.avatar && dbAv) cur.avatar = dbAv;
       peers.set(friendId, cur);
       return cur;
     };
@@ -688,7 +754,7 @@ async function syncRooms(friends) {
       const state = ch.presenceState();
       const pres = state[friendId]?.[0];
       if (pres) {
-        const cur = ensurePeerObj(pres.name);
+        const cur = ensurePeerObj(pres.name, pres.avatar);
         const nextPlace = pres.place || null;
         if (cur.place !== nextPlace) { cur.to = null; cur.x = undefined; }
         cur.scene = pres.scene || 'street';
@@ -706,6 +772,7 @@ async function syncRooms(friends) {
         sendBroadcast(roomId, 'position', {
           id: me.id,
           name: me.display_name,
+          avatar: getMyAvatar(),
           seq: ++seq,
           x: p.x,
           z: p.z,
@@ -732,7 +799,7 @@ async function syncRooms(friends) {
 
     ch.on('broadcast', { event: 'position' }, ({ payload }) => {
       if (!payload || payload.id !== friendId) return;
-      const cur = ensurePeerObj(payload.name);
+      const cur = ensurePeerObj(payload.name, payload.avatar);
       const wasLive = livePeer(cur);
       cur.scene = 'street';
       cur.place = null;
@@ -747,9 +814,14 @@ async function syncRooms(friends) {
       if (!wasLive) drawDashboard();
     });
 
+    ch.on('broadcast', { event: 'avatar' }, ({ payload }) => {
+      if (!payload || payload.id !== friendId) return;
+      ensurePeerObj(payload.name, payload.avatar);
+    });
+
     ch.on('broadcast', { event: 'presence' }, ({ payload }) => {
       if (!payload || payload.id !== friendId) return;
-      const cur = ensurePeerObj(payload.name);
+      const cur = ensurePeerObj(payload.name, payload.avatar);
       cur.place = payload.place || null;
       cur.scene = payload.scene || 'street';
       cur.to = null;
@@ -938,7 +1010,26 @@ async function home() {
   stopChatPoll();
   shell('الأصدقاء');
   if (!panel.open) panel.showModal();
-  await ensureSession();
+  try {
+    await ensureSession();
+  } catch (e) {
+    if (g !== generation || !panel.open) return;
+    status(e.message);
+    if (String(e.message || '').includes('انتهت')) {
+      const resetBox = box('استعادة');
+      resetBox.append(create('p', 'الجلسة القديمة مش موجودة على السيرفر. لو تحب تعمل كود جديد اضغط تحت.', { className: 'mp-note' }));
+      row(resetBox, action('ابدأ حساب جديد', async () => {
+        try { localStorage.removeItem(TKEY); } catch {}
+        sessionToken = '';
+        me = null;
+        ready = null;
+        lastDashboard = null;
+        status('');
+        await home();
+      }, true));
+    }
+    return;
+  }
   if (g !== generation || !panel.open) return;
   friendsBox = create('div', '', { className: 'mp-friend-list' });
   box('أصحابي').append(friendsBox);
@@ -960,7 +1051,7 @@ async function home() {
     }
   }));
   form(a, 'اسمك في اللعبة', 32, 'حفظ الاسم', async (v) => {
-    const res = await rpc('gridora_update_profile', { p_token: sessionToken, p_name: v, p_scene: 'street', p_place: game.state().place || '' });
+    const res = await rpc('gridora_update_profile', { p_token: sessionToken, p_name: v, p_scene: 'street', p_place: game.state().place || '', p_avatar: getMyAvatar() });
     me.display_name = res.display_name || v;
     for (const roomId of rooms.keys()) pushCurrentState(roomId);
     status('الاسم اتحفظ.');
@@ -1105,8 +1196,10 @@ async function heartbeat(force = false) {
   if (!force && now - heartbeatAt < 20000) return;
   heartbeatAt = now;
   const p = game.state();
+  const av = getMyAvatar();
+  lastAvatarKey = avatarKey(av);
   try {
-    await rpc('gridora_update_profile', { p_token: sessionToken, p_scene: 'street', p_place: p.place || '' });
+    await rpc('gridora_update_profile', { p_token: sessionToken, p_scene: 'street', p_place: p.place || '', p_avatar: av });
   } catch {}
 }
 
@@ -1141,8 +1234,8 @@ function tick(t) {
       if (lastPlaceSent !== undefined || p.place) {
         for (const [roomId, entry] of rooms) {
           if (!entry.subscribed) continue;
-          try { entry.ch.track({ id: me.id, name: me.display_name, scene: 'street', place: p.place || null }); } catch {}
-          sendBroadcast(roomId, 'presence', { id: me.id, name: me.display_name, scene: 'street', place: p.place || null });
+          try { entry.ch.track({ id: me.id, name: me.display_name, scene: 'street', place: p.place || null, avatar: getMyAvatar() }); } catch {}
+          sendBroadcast(roomId, 'presence', { id: me.id, name: me.display_name, avatar: getMyAvatar(), scene: 'street', place: p.place || null });
         }
         void heartbeat(true);
       }
@@ -1158,7 +1251,7 @@ function tick(t) {
       if (changed || t - lastSend >= 10000) {
         lastSend = t;
         sentPos = p;
-        const payload = { id: me.id, name: me.display_name, seq: ++seq, x: p.x, z: p.z, heading: p.heading, mode: p.mode, face: p.face };
+        const payload = { id: me.id, name: me.display_name, avatar: getMyAvatar(), seq: ++seq, x: p.x, z: p.z, heading: p.heading, mode: p.mode, face: p.face };
         for (const roomId of rooms.keys()) sendBroadcast(roomId, 'position', payload);
       }
     }
@@ -1245,9 +1338,12 @@ globalThis.__gridoraRawPeers = () => [...peers.values()].map((q) => ({
   id: q.id, name: q.name, x: q.x, z: q.z, place: q.place, age: Math.round(performance.now() - (q.at || 0)), hasTo: !!q.to,
 }));
 globalThis.__gridoraStreetPeers = () => {
+  const now = performance.now();
   const out = [];
   for (const q of peers.values()) {
     if (!livePeer(q)) continue;
+    const dist = q.to ? Math.hypot(q.to.x - q.x, q.to.z - q.z) : 0;
+    const moving = dist > 2 || now - (q.lastMoveAt || 0) < 480;
     out.push({
       id: q.id,
       name: q.name,
@@ -1257,7 +1353,9 @@ globalThis.__gridoraStreetPeers = () => {
       mode: (q.to && q.to.mode) || 'walk',
       face: (q.to && q.to.face) || 1,
       phase: q.phase || 0,
-      moving: !!(q.to && Math.hypot(q.to.x - q.x, q.to.z - q.z) > 3),
+      moving,
+      avatar: q.avatar || null,
+      color: peerColor(q.id),
     });
   }
   return out;
@@ -1288,6 +1386,8 @@ panel.addEventListener('close', () => {
   stopChatPoll();
   open.focus({ preventScroll: true });
 });
+window.addEventListener('gridora:avatar', () => { broadcastMyAvatar(false); });
+window.addEventListener('gridora:gender', () => { broadcastMyAvatar(false); });
 window.addEventListener('pagehide', () => { teardownAllRooms(); });
 window.addEventListener('pageshow', (e) => { if (e.persisted && lastDashboard?.friends) void syncRooms(lastDashboard.friends); });
 
