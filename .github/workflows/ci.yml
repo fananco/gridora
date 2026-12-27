@@ -29,6 +29,8 @@ jobs:
           node --check js/ai/shop-experience.js
           node --check js/multiplayer-supabase.js
           node --check js/app-boot.js
+          node --check js/ai/games-ai.js
+          node --check js/arcade-classic.js
           node --check js/street.js
       - name: Build Cloudflare worker
         run: npm run build:worker
