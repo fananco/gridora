@@ -310,6 +310,66 @@ test("menu question lists real categories", () => {
   assert.ok(text.indexOf(res.categories[0].cat) >= 0, "category missing: " + text);
 });
 
+test("quantity price question calculates exact total and guard allows it (2x108=216)", () => {
+  const shop = shops.find((s) => s.id === "lacazza");
+  ["اتنين آيس موكا بكام؟", "2 آيس موكا بكام", "٢ آيس موكا بكام"].forEach((q) => {
+    const res = core.resolve(shop, q);
+    assert.ok(res.calc && res.calc.type === "qty" && res.calc.qty === 2 && res.calc.total === 216, q + " -> " + JSON.stringify(res.calc));
+    assert.ok(core.guard("الاتنين آيس موكا عاملين 216 جنيه (الواحدة 108).", res.allowedNumbers).ok, "guard blocked 216");
+    assert.ok(core.guard("الاتنين بـ ٢١٦ جنيه.", res.allowedNumbers).ok, "guard blocked Arabic-Indic 216");
+    assert.strictEqual(core.guard("الاتنين بـ 999 جنيه.", res.allowedNumbers).ok, false, "guard must still block 999");
+    assert.strictEqual(core.guard("الاتنين بـ ٩٩٩ جنيه.", res.allowedNumbers).ok, false, "guard must block Arabic-Indic 999");
+    const text = core.phraseLocal(res, q);
+    assert.ok(text.includes("216") && text.includes("108"), q + " -> " + text);
+  });
+  const res5 = core.resolve(shop, "٥ آيس موكا بكام");
+  assert.ok(res5.calc && res5.calc.qty === 5 && res5.calc.total === 540, JSON.stringify(res5.calc));
+});
+
+test("multi-item sum is calculated and allowed by guard", () => {
+  const shop = shops.find((s) => s.id === "lacazza");
+  const q = "آيس موكا وآيس كراميل ميكاتو بكام سوا؟";
+  const res = core.resolve(shop, q);
+  assert.ok(res.calc && res.calc.type === "sum" && res.calc.total === 216, JSON.stringify(res.calc));
+  assert.ok(core.guard("مجموعهم 216 جنيه.", res.allowedNumbers).ok, "guard blocked pair sum 216");
+  assert.ok(core.phraseLocal(res, q).includes("216"));
+});
+
+test("budget query returns combo strictly within budget", () => {
+  const shop = shops.find((s) => s.id === "lacazza");
+  const q = "معايا 200 جنيه أجيب إيه؟";
+  const res = core.resolve(shop, q);
+  assert.strictEqual(res.budget, 200);
+  assert.ok(res.budgetCombo && res.budgetCombo.total <= 200, JSON.stringify(res.budgetCombo));
+  assert.ok(core.phraseLocal(res, q).includes(String(res.budgetCombo.total)));
+});
+
+test("old price and savings appear in factCard and offline reply", () => {
+  const shop = shops.find((s) => s.id === "lacazza");
+  const q = "بكام آيس موكا قبل وبعد الخصم؟";
+  const res = core.resolve(shop, q);
+  const text = core.phraseLocal(res, q);
+  assert.ok(text.includes("135") && text.includes("108") && text.includes("27"), text);
+  assert.ok(core.factCard(res, core.indexShop(shop)).includes("135"));
+});
+
+test("identity question does not fall into comparison branch", () => {
+  const shop = shops.find((s) => s.id === "lacazza");
+  const q = "انت مين؟ انت بوت ولا ذكاء اصطناعي؟";
+  const res = core.resolve(shop, q);
+  const text = core.phraseLocal(res, q);
+  assert.ok(text.includes("مساعد جريدورا"), text);
+  assert.ok(!text.includes("100") && !text.includes("116"), "should not compare random drinks: " + text);
+});
+
+test("missing category browse says unavailable instead of dumping menu", () => {
+  const shop = shops.find((s) => s.id === "babalhara");
+  const q = "عندك ايه في الطواجن";
+  const res = core.resolve(shop, q);
+  const text = core.phraseLocal(res, q);
+  assert.ok(text.includes("مش موجود") && text.includes("الطواجن"), text);
+});
+
 /* ---------------- Connect 4 local alpha-beta AI ---------------- */
 
 console.log("\nConnect 4 (Negamax + alpha-beta)");

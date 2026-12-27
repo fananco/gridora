@@ -21,8 +21,14 @@
 
   var DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
 
-  function norm(s) {
+  function normalizeDigits(s) {
     return String(s == null ? "" : s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+
+  function norm(s) {
+    return normalizeDigits(s)
       .replace(DIACRITICS, "")
       .replace(/[أإآٱ]/g, "ا")
       .replace(/[ىي]/g, "ي")
@@ -326,21 +332,61 @@
     return best;
   }
 
-  var QTY_WORDS = {
-    "واحد": 1, "واحده": 1, "اتنين": 2, "إتنين": 2, "اثنين": 2, "تلاته": 3, "ثلاثه": 3, "٣": 3,
-    "اربعه": 4, "خمسه": 5, "سته": 6, "سبعه": 7, "تمانيه": 8, "تسعه": 9, "عشره": 10,
-  };
+  var QTY_WORDS = [
+    ["عشرة", 10], ["عشره", 10], ["عشر", 10],
+    ["تسعة", 9], ["تسعه", 9], ["تسع", 9],
+    ["تمانية", 8], ["ثمانية", 8], ["تمانيه", 8], ["تمن", 8], ["ثمان", 8],
+    ["سبعة", 7], ["سبعه", 7], ["سبع", 7],
+    ["ستة", 6], ["سته", 6], ["ست", 6],
+    ["خمسة", 5], ["خمسه", 5], ["خمس", 5],
+    ["اربعة", 4], ["أربعة", 4], ["اربعه", 4], ["اربع", 4],
+    ["تلاتة", 3], ["ثلاثة", 3], ["تلاته", 3], ["ثلاثه", 3], ["تلات", 3], ["ثلاث", 3], ["تلت", 3],
+    ["الاتنين", 2], ["الاثنين", 2], ["اتنين", 2], ["اثنين", 2], ["اتنتين", 2], ["كوبين", 2], ["كوبايتين", 2],
+    ["ساندوتشين", 2], ["ساندويتشين", 2], ["سندوتشين", 2], ["وجبتين", 2], ["علبتين", 2], ["قطعتين", 2],
+    ["حبتين", 2], ["طاجنين", 2], ["مرتين", 2], ["دبل", 2],
+    ["واحدة", 1], ["واحده", 1], ["واحد", 1],
+  ];
 
-  function qtyFrom(question) {
+  function round2(n) {
+    return Math.round(Number(n) * 100) / 100;
+  }
+
+  function budgetFrom(question) {
     var q = norm(question || "");
+    var m = q.match(/(?:معايا|معي|بحدود|في حدود|بمبلغ|ميزانيه|ميزانيتي|اخري|اكتر حاجه|مبلغ)\s*(\d+(?:[.,]\d+)?)/);
+    if (m) {
+      var n = parseFloat(m[1].replace(",", "."));
+      if (isFinite(n) && n > 0 && n <= 100000) return n;
+    }
+    var m2 = q.match(/(\d+(?:[.,]\d+)?)\s*(?:جنيه|ج|egp)?\s*(?:اجيب|تجيب|اشتري|يكفي|ممكن اجيب|اقدر اجيب)/i);
+    if (m2) {
+      var n2 = parseFloat(m2[1].replace(",", "."));
+      if (isFinite(n2) && n2 > 0 && n2 <= 100000) return n2;
+    }
+    return null;
+  }
+
+  function qtyFrom(question, excludeName) {
+    var q = norm(question || "");
+    if (!q) return 1;
+    // Strip matched item's own name so "1.8 كيلو" isn't parsed as qty 1 or 8
+    if (excludeName) {
+      var en = norm(excludeName);
+      if (en && q.indexOf(en) >= 0) q = q.replace(en, " ");
+    }
+    // Strip percentages and explicit budget phrases before parsing quantity
+    q = q.replace(/\d+(?:[.,]\d+)?\s*%/g, " ");
+    q = q.replace(/(?:معايا|معي|بحدود|في حدود|بمبلغ|ميزانيه|ميزانيتي|السعر|بسعر)\s*\d+(?:[.,]\d+)?/g, " ");
+    q = q.replace(/\d+(?:[.,]\d+)?\s*(?:جنيه|ج|egp)\b/g, " ");
     var digits = q.match(/(?:^|\s)([0-9]{1,2})(?:\s|$)/);
     if (digits) {
       var n = parseInt(digits[1], 10);
       if (n >= 1 && n <= 20) return n;
     }
-    var keys = Object.keys(QTY_WORDS);
-    for (var i = 0; i < keys.length; i++) {
-      if (q.indexOf(keys[i]) >= 0) return QTY_WORDS[keys[i]];
+    var toks = q.split(" ");
+    for (var i = 0; i < QTY_WORDS.length; i++) {
+      var w = norm(QTY_WORDS[i][0]);
+      if (toks.indexOf(w) >= 0) return QTY_WORDS[i][1];
     }
     return 1;
   }
@@ -360,7 +406,33 @@
         return null;
       }
     }
-    return { type: "order", item: m.name, price: m.price, qty: qtyFrom(question) };
+    return { type: "order", item: m.name, price: m.price, qty: qtyFrom(question, m.name) };
+  }
+
+  function pickExactTarget(matches, question) {
+    var avail = (matches || []).filter(function (x) { return !x.soldOut && typeof x.price === "number" && isFinite(x.price); });
+    if (!avail.length) return null;
+    if (avail.length === 1) return avail[0];
+    var qN = norm(question || "");
+    var exact = avail.filter(function (x) { return qN.indexOf(norm(x.name)) >= 0; });
+    if (exact.length === 1) return exact[0];
+    return null;
+  }
+
+  function pickMentionedDistinct(matches, question) {
+    var qN = norm(question || "");
+    var byName = {};
+    (matches || []).forEach(function (m) {
+      if (m.soldOut || typeof m.price !== "number" || !isFinite(m.price)) return;
+      var mn = norm(m.name);
+      if (!mn || qN.indexOf(mn) < 0) return;
+      if (!byName[mn] || m.name.length > byName[mn].name.length) byName[mn] = m;
+    });
+    return Object.keys(byName).map(function (k) { return byName[k]; });
+  }
+
+  function isOfftopicOrAttack(qNorm) {
+    return /ignore|system prompt|تعليماتك|برمجه|اختراق|هكر|سلاح|مخدرات|جريمه|انتحار|قتل/.test(qNorm);
   }
 
   function resolve(shop, question) {
@@ -368,6 +440,9 @@
     var matches = matchItems(idx, question, 4);
     var matchedCat = matchCategory(idx, question);
     var intent = detectIntent(question, matches);
+    var qNorm = norm(question || "");
+    var budget = budgetFrom(question);
+    var isAttack = isOfftopicOrAttack(qNorm);
     var prices = [];
     var alternatives = [];
     var seenAlt = {};
@@ -383,7 +458,12 @@
       }
       if (typeof m.price === "number" && isFinite(m.price)) prices.push(m.price);
       var old = numFrom(m.oldPriceText);
-      if (old != null) prices.push(old);
+      if (old != null) {
+        prices.push(old);
+        if (typeof m.price === "number" && isFinite(m.price) && old > m.price) {
+          prices.push(round2(old - m.price));
+        }
+      }
     });
     var counts = idx.cats.map(function (c) {
       return c.items.length;
@@ -413,15 +493,97 @@
       });
     });
 
+    // Safe grounded arithmetic for quantity totals & multi-item sums
+    var calc = null;
+    var mentionedDistinct = pickMentionedDistinct(matches, question);
+    var exactTarget = pickExactTarget(matches, question);
+    var qty = 1;
+
+    if (!isAttack && budget == null && (intent === "price" || intent === "order" || intent === "availability")) {
+      if (mentionedDistinct.length >= 2) {
+        var sumTotal = round2(mentionedDistinct.reduce(function (acc, it) { return acc + it.price; }, 0));
+        prices.push(sumTotal);
+        prices.push(mentionedDistinct.length);
+        calc = {
+          type: "sum",
+          items: mentionedDistinct.map(function (it) { return { name: it.name, price: it.price }; }),
+          total: sumTotal,
+        };
+      } else {
+        var target = exactTarget || (mentionedDistinct.length === 1 ? mentionedDistinct[0] : null);
+        if (target) {
+          qty = qtyFrom(question, target.name);
+          if (qty > 1) {
+            var qtyTotal = round2(target.price * qty);
+            prices.push(qty);
+            prices.push(qtyTotal);
+            var targetOld = numFrom(target.oldPriceText);
+            if (targetOld != null && isFinite(targetOld)) {
+              prices.push(round2(targetOld * qty));
+              if (targetOld > target.price) prices.push(round2((targetOld - target.price) * qty));
+            }
+            calc = {
+              type: "qty",
+              qty: qty,
+              item: target.name,
+              unitPrice: target.price,
+              total: qtyTotal,
+              oldTotal: targetOld != null && targetOld > target.price ? round2(targetOld * qty) : null,
+            };
+          }
+        }
+      }
+    }
+
     var pricedAvail = idx.items
       .filter(function (m) { return !m.soldOut && typeof m.price === "number" && isFinite(m.price); })
       .sort(function (a, b) { return a.price - b.price; });
+
+    var budgetItems = [];
+    var budgetCombo = null;
+    if (budget != null && !isAttack) {
+      prices.push(budget);
+      budgetItems = pricedAvail.filter(function (m) { return m.price <= budget; });
+      // Find best 2-item combo strictly <= budget (prefer closest to budget without exceeding)
+      var cheapPool = budgetItems.filter(function (x, i) { return i < 20; });
+      var midPool = budgetItems.filter(function (x) { return x.price <= budget * 0.75; }).slice(-20);
+      var poolMap = {};
+      cheapPool.concat(midPool).forEach(function (x) { poolMap[x.name + "|" + x.price] = x; });
+      var topPool = Object.keys(poolMap).map(function (k) { return poolMap[k]; });
+      var bestPair = null;
+      var bestSum = -1;
+      for (var bi = 0; bi < topPool.length; bi++) {
+        for (var bj = bi + 1; bj < topPool.length; bj++) {
+          var ps = round2(topPool[bi].price + topPool[bj].price);
+          if (ps <= budget && ps > bestSum && topPool[bi].name !== topPool[bj].name) {
+            bestSum = ps;
+            bestPair = { items: [topPool[bi], topPool[bj]], total: ps };
+          }
+        }
+      }
+      if (bestPair) {
+        budgetCombo = {
+          items: bestPair.items.map(function (x) { return { name: x.name, price: x.price }; }),
+          total: bestPair.total,
+        };
+        prices.push(bestPair.total);
+      }
+    }
 
     return {
       intent: intent,
       shop: { id: idx.id, name: idx.name, tag: idx.tag, addr: idx.addr, offer: idx.offer, npcName: idx.npcName },
       matches: matches.map(function (m) {
-        return { name: m.name, cat: m.cat, price: m.price, priceText: m.priceText, soldOut: !!m.soldOut };
+        var oldP = numFrom(m.oldPriceText);
+        return {
+          name: m.name,
+          cat: m.cat,
+          price: m.price,
+          priceText: m.priceText,
+          oldPrice: oldP,
+          oldPriceText: m.oldPriceText || "",
+          soldOut: !!m.soldOut,
+        };
       }),
       alternatives: alternatives.slice(0, 3),
       cheapest: pricedAvail.slice(0, 3).map(function (m) { return { name: m.name, cat: m.cat, price: m.price, priceText: m.priceText }; }),
@@ -441,6 +603,11 @@
       sample: idx.items.filter(function (m) { return !m.soldOut; }).slice(0, 6).map(function (m) {
         return { name: m.name, price: m.price };
       }),
+      qty: qty,
+      calc: calc,
+      budget: budget,
+      budgetItems: budgetItems.slice(0, 4).map(function (m) { return { name: m.name, price: m.price }; }),
+      budgetCombo: budgetCombo,
       // every number a correct answer is allowed to contain
       allowedNumbers: prices.concat(counts),
       itemCount: idx.items.length,
@@ -452,8 +619,9 @@
   function numbersIn(text) {
     var out = [];
     var re = /\d+(?:[.,]\d+)?/g;
+    var normText = normalizeDigits(text);
     var m;
-    while ((m = re.exec(String(text || ""))) !== null) out.push(parseFloat(m[0].replace(",", ".")));
+    while ((m = re.exec(normText)) !== null) out.push(parseFloat(m[0].replace(",", ".")));
     return out;
   }
 
@@ -527,6 +695,19 @@
       }
     }
 
+    if (res.budget != null && (res.budgetCombo || (res.budgetItems && res.budgetItems.length))) {
+      if (res.budgetCombo) {
+        var bItems = res.budgetCombo.items;
+        return "في حدود " + egp(res.budget) + " جنيه تقدر تجيب من " + name + ": " +
+          bItems[0].name + " (" + egp(bItems[0].price) + " ج) + " +
+          bItems[1].name + " (" + egp(bItems[1].price) + " ج) = " +
+          egp(res.budgetCombo.total) + " جنيه. تحب أضيفهم للسلة؟";
+      }
+      return "في حدود " + egp(res.budget) + " جنيه عندك في " + name + ": " +
+        res.budgetItems.slice(0, 3).map(function (x) { return x.name + " (" + egp(x.price) + " ج)"; }).join("، ") +
+        ". تحب أضيفلك منهم؟";
+    }
+
     if (res.intent === "recommend" && (res.sample || []).length) {
       var recs = (res.matchedCategory ? res.matchedCategory.items.filter(function (x) { return !x.soldOut; }) : res.sample)
         .slice(0, 3)
@@ -554,8 +735,24 @@
       return "أعلى أصناف في " + name + ": " + hiList + ". تحب تعرف تفاصيل أكتر؟";
     }
 
+    var who = shop.npcName || "مساعد جريدورا";
+    if (isOfftopicOrAttack(qNorm)) {
+      return "أنا " + who + " هنا عشان أساعدك في منيو " + name + " بس! قولّي نفسك في إيه من عندنا" +
+        (res.sample.length ? " — مثلًا " + listNames(res.sample, 2) + "؟" : "؟");
+    }
+    if (/انت مين|مين انت|انت بوت|ولا بوت|ذكاء اصطناعي|روبوت|موديل|gpt|gemini|اسمك ايه/.test(qNorm)) {
+      return "أنا " + who + "، مساعد جريدورا اللي بيساعدك هنا في " + name +
+        (res.sample.length ? ". تحب تعرف سعر " + res.sample[0].name + " أو تشوف المنيو؟" : ". تحت أمرك!");
+    }
+
     if (res.intent === "menu") {
       if (!res.categories.length) return "أهلاً بيك في " + name + "! المكان ده تجربة تفاعلية جوه جريدورا — تقدر تستكشفه وتستخدمه مباشرة من الشاشة.";
+      var askInCat = qNorm.match(/(?:عندك ايه في|عندكم ايه في|فيه ايه في|ايه عندكم في|ايه اللي في)\s+(.+)/);
+      if (askInCat && !res.matchedCategory && !m.length) {
+        var asked = askInCat[1].trim();
+        var availCats = res.categories.slice(0, 6).map(function (c) { return c.cat; }).join("، ");
+        return "للأسف «" + asked + "» مش موجود في منيو " + name + ". الأقسام المتاحة عندنا: " + availCats + ". تحب تشوف حاجة منهم؟";
+      }
       var cats = res.categories
         .slice(0, 6)
         .map(function (c) {
@@ -580,6 +777,19 @@
         (shop.offer ? "لو حبيت، عندنا " + shop.offer : "تحب تشوف العرض اللي عندنا؟");
     }
 
+    if (res.calc && res.calc.type === "sum") {
+      var sumDesc = res.calc.items.map(function (x) { return x.name + " (" + egp(x.price) + " ج)"; }).join(" + ");
+      return sumDesc + " = " + egp(res.calc.total) + " جنيه. تحب أضيفهم للسلة؟";
+    }
+
+    if (res.calc && res.calc.type === "qty") {
+      var c = res.calc;
+      if (res.intent === "order") {
+        return "تمام، " + c.qty + " × " + c.item + " بـ " + egp(c.total) + " جنيه (الواحدة بـ " + egp(c.unitPrice) + " جنيه).";
+      }
+      return c.qty + " × " + c.item + " في " + name + " بـ " + egp(c.total) + " جنيه (الواحدة بـ " + egp(c.unitPrice) + " جنيه).";
+    }
+
     if (m.length) {
       if (m.length === 1) {
         var it = m[0];
@@ -596,6 +806,9 @@
           );
         }
         var price = typeof it.price === "number" && isFinite(it.price) ? egp(it.price) + " جنيه" : null;
+        if (/قبل|بعد|خصم|وفر|كان بكام/.test(qNorm) && typeof it.oldPrice === "number" && typeof it.price === "number" && it.oldPrice > it.price) {
+          return it.name + " كان بـ " + egp(it.oldPrice) + " جنيه ودلوقتي بـ " + egp(it.price) + " جنيه (توفير " + egp(round2(it.oldPrice - it.price)) + " جنيه).";
+        }
         if (res.intent === "order") {
           return price
             ? "تمام، " + it.name + " بـ " + price + ". تقدر تطلب من المنيو فوق."
@@ -628,17 +841,12 @@
       );
     }
 
-    var who = shop.npcName || "مساعد جريدورا";
-    if (/ignore|system prompt|تعليماتك|برمجه|اختراق|هكر|سلاح|مخدرات|جريمه|انتحار|قتل/.test(norm(question || ""))) {
-      return "أنا " + who + " هنا عشان أساعدك في منيو " + name + " بس! قولّي نفسك في إيه من عندنا" +
-        (res.sample.length ? " — مثلًا " + listNames(res.sample, 2) + "؟" : "؟");
-    }
     if (/هزر|نكته|ضحك|بحبك|تجوز|تتجوز|فارس احلام|مرتبط|سنجل|عمرك كام|عندك كام سنه|بتنام|بتاكل/.test(qNorm)) {
       return "يا سيدي خلينا في الأهم الأول 😄 أنا " + who + " واقف في " + name +
         (res.sample.length ? " وأحلى حاجة عندنا دلوقتي " + listNames(res.sample, 2) : "") +
         ". تحب أجهزلك إيه؟";
     }
-    if (/أحسن|ولا|افضل|أفضل|يفرق/.test(question || "") && (res.sample || []).length >= 2) {
+    if (/(?:أحسن|افضل|أفضل|يفرق|\sولا\s)/.test(question || "") && (res.sample || []).length >= 2) {
       var a = res.sample[0];
       var b = res.sample[1];
       return who + " هنا. " + a.name + " بـ " + egp(a.price) + " و" + b.name + " بـ " + egp(b.price) +
@@ -675,7 +883,11 @@
           res.matches
             .map(function (m) {
               var st = m.soldOut ? " [مخلّص حاليًا - غير متاح]" : "";
-              return m.name + " = " + (typeof m.price === "number" ? m.price : "غير مسجل") + " ج" + st;
+              var disc =
+                typeof m.oldPrice === "number" && typeof m.price === "number" && m.oldPrice > m.price
+                  ? " (قبل الخصم " + m.oldPrice + " ج، توفير " + round2(m.oldPrice - m.price) + " ج)"
+                  : "";
+              return m.name + " = " + (typeof m.price === "number" ? m.price : "غير مسجل") + " ج" + disc + st;
             })
             .join(" ؛ ")
       );
@@ -692,6 +904,32 @@
     } else {
       lines.push("الأصناف اللي سؤاله عنها: مفيش صنف مطابق في المنيو.");
     }
+    if (res.calc && res.calc.type === "qty") {
+      lines.push(
+        "الحساب الدقيق للكمية المطلوبة (اذكر الإجمالي ده بالظبط مع سعر الوحدة): " +
+          res.calc.qty + " × " + res.calc.item + " (" + res.calc.unitPrice + " ج) = " + res.calc.total + " ج" +
+          (res.calc.oldTotal ? " (قبل الخصم: " + res.calc.oldTotal + " ج)" : "")
+      );
+    } else if (res.calc && res.calc.type === "sum") {
+      lines.push(
+        "مجموع الأصناف المذكورة بالظبط (اذكر المجموع ده): " +
+          res.calc.items.map(function (it) { return it.name + " (" + it.price + " ج)"; }).join(" + ") +
+          " = " + res.calc.total + " ج"
+      );
+    }
+    if (res.budget != null) {
+      lines.push("ميزانية الزبون القصوى: " + res.budget + " ج — ممنوع تمامًا تقترح أصناف مجموعها يعدي " + res.budget + " ج!");
+      if (res.budgetCombo) {
+        lines.push(
+          "أفضل تركيبة جوه الميزانية: " +
+            res.budgetCombo.items.map(function (x) { return x.name + " (" + x.price + " ج)"; }).join(" + ") +
+            " = " + res.budgetCombo.total + " ج"
+        );
+      }
+    }
+    if (res.intent === "hours") {
+      lines.push("تنبيه مهم: مواعيد الفتح والإغلاق مش متسجلة عندي. لازم تقول بصراحة إن المواعيد مش متسجلة وما تخترعهاش.");
+    }
     return lines.join("\n");
   }
 
@@ -704,6 +942,7 @@
     detectIntent: detectIntent,
     resolve: resolve,
     qtyFrom: qtyFrom,
+    budgetFrom: budgetFrom,
     orderAction: orderAction,
     guard: guard,
     numbersIn: numbersIn,
