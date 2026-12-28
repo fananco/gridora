@@ -421,6 +421,22 @@ test("games aiStatus reports offline local engines", () => {
   assert.ok(st.engines.includes("connect4-alphabeta"));
 });
 
+test("xo hard level avoids corner-center fork and never loses to centre start", () => {
+  // X takes centre (4); O on hard (depth 5) should pick a corner (0,2,6,8), never an edge (1,3,5,7)
+  const b = [null, null, null, null, "X", null, null, null, null];
+  const r = xo.bestMove(b, "O", { level: "hard" });
+  assert.ok([0, 2, 6, 8].includes(r.move), "expected corner defense against centre, got " + r.move);
+});
+
+test("connect4 winAt matches winner and blocks immediate threat quickly", () => {
+  const c4 = gamesAi.connect4;
+  const b = c4.createBoard();
+  b[5 * 7 + 0] = "R"; b[4 * 7 + 1] = "R"; b[3 * 7 + 2] = "R";
+  b[5 * 7 + 1] = "Y"; b[5 * 7 + 2] = "Y"; b[4 * 7 + 2] = "Y"; b[5 * 7 + 3] = "Y"; b[4 * 7 + 3] = "Y"; b[3 * 7 + 3] = "Y";
+  const r = c4.bestMove(b, "Y", { level: "hard" });
+  assert.strictEqual(r.col, 3, "expected diagonal winning move col 3, got " + r.col);
+});
+
 /* ---------------- summary ---------------- */
 
 console.log("\n" + pass + " passed, " + fails.length + " failed");

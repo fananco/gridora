@@ -144,7 +144,11 @@ const store = {
 };
 
 /* ============ audio ============ */
-const AU = { ctx: null, master: null, muted: false };
+const AU = { ctx: null, master: null, droneGain: null, muted: false };
+function setDroneLevel(v){
+  if (!AU.ctx || !AU.droneGain) return;
+  try { AU.droneGain.gain.cancelScheduledValues(AU.ctx.currentTime); AU.droneGain.gain.linearRampToValueAtTime(v, AU.ctx.currentTime + 0.18); } catch(e){}
+}
 function audioInit(){
   if (AU.ctx){ if (AU.ctx.state === 'suspended') AU.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -152,13 +156,14 @@ function audioInit(){
   AU.master = AU.ctx.createGain(); AU.master.gain.value = AU.muted ? 0 : 0.5;
   AU.master.connect(AU.ctx.destination);
   const c = AU.ctx, g = c.createGain(); g.gain.value = 0.0; g.connect(AU.master);
+  AU.droneGain = g;
   const o1 = c.createOscillator(); o1.type = 'sine'; o1.frequency.value = 58;
   const o2 = c.createOscillator(); o2.type = 'sine'; o2.frequency.value = 87;
   const o3 = c.createOscillator(); o3.type = 'triangle'; o3.frequency.value = 116;
   const g3 = c.createGain(); g3.gain.value = 0.14;
   o1.connect(g); o2.connect(g); o3.connect(g3); g3.connect(g);
   o1.start(); o2.start(); o3.start();
-  g.gain.linearRampToValueAtTime(0.075, c.currentTime + 3);
+  g.gain.linearRampToValueAtTime(state === 'play' ? 0.075 : 0.012, c.currentTime + 1.8);
   const lfo = c.createOscillator(); lfo.frequency.value = 0.1;
   const lg = c.createGain(); lg.gain.value = 0.028;
   lfo.connect(lg); lg.connect(g.gain); lfo.start();
@@ -255,7 +260,12 @@ window.addEventListener('keydown', e => {
   const k = e.key;
   if (k === 'ArrowLeft' || k === 'a' || k === 'A') pushAction('left');
   else if (k === 'ArrowRight' || k === 'd' || k === 'D') pushAction('right');
-  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') pushAction('up');
+  else if (k === 'ArrowUp' || k === 'w' || k === 'W' || k === ' ') {
+    if (state === 'menu' || state === 'over') { startGame(); e.preventDefault(); return; }
+    pushAction('up');
+  }
+  else if (k === 'Enter' && (state === 'menu' || state === 'over')) { startGame(); e.preventDefault(); return; }
+  else if (k === 'm' || k === 'M') { document.getElementById('bSound').click(); e.preventDefault(); return; }
   else if (k === 'ArrowDown' || k === 's' || k === 'S') pushAction('down');
   else if (k === 'p' || k === 'P' || k === 'Escape') togglePause();
   else return;
@@ -288,7 +298,7 @@ const TRACK_W = 4.3, LANES = [-2.05, 0, 2.05], WALL_H = 3.9;
 const STEP = 1 / 120;
 const G = {
   s: 0, speed: 21, lane: 1, laneX: 0, y: 0, vy: 0, grounded: true, airT: 0, sinceGround: 9,
-  slideT: 0, slideLock: 0, coins: 0, best: store.get('tr:best', 0), roll: 0, rollT: 0,
+  slideT: 0, slideLock: 0, pendingSlide: false, wonSent: false, coins: 0, best: store.get('tr:best', 0), roll: 0, rollT: 0,
   shake: 0, crashT: 0, flash: 0, level: 1, camLag: 0, runPhase: 0, dustT: 0
 };
 const V = { s: 0, laneX: 0, y: 0, slide: 0, roll: 0, camX: 0, camZ: 0, camH: 0, camY: 0, pitch: 0.15, speed: 21, phase: 0 };
@@ -325,8 +335,7 @@ function extend(until){
     if (endS > until) return;
     const e = segPos(last, endS);
     const prevTurn = last.turn || 0;
-    /* straight causeway: no bends, so the corridor is always readable to the vanishing point */
-    let turn = 0;
+    let turn = (!prevTurn && endS > 120 && Math.random() < 0.22) ? (Math.random() < 0.5 ? -1 : 1) : 0;
     if (turn){
       segs.push({ s0: endS, len: TURN_R * Math.PI / 2, x0: e.x, z0: e.z, h: e.h, turn: turn, R: TURN_R, dir: turn });
       junctions.push({ s: endS, dir: turn, done: false });
@@ -679,28 +688,29 @@ function spawnAhead(){
     }
     if (blocked) continue;
     const r = Math.random(), lane = Math.floor(Math.random() * 3);
+    const gap = Math.max(24, 18 + G.speed * 0.45);
     if (r < 0.32){
       const n = 5 + Math.floor(Math.random() * 4), arc = Math.random() < 0.4;
       for (let i = 0; i < n; i++){
         const y = arc ? 0.9 + Math.sin((i / (n - 1)) * Math.PI) * 1.1 : 0.9;
         ents.push({ type: 'coin', s: spawnS + i * 1.85, x: LANES[lane], y: y, got: false });
       }
-      spawnS += n * 1.85 + 13 + Math.random() * 10;
+      spawnS += n * 1.85 + 11 + Math.random() * 9;
     } else if (r < 0.55){
       ents.push({ type: 'hurdle', s: spawnS, x: LANES[lane], w: 1.6, h: 1.02 });
       for (let i = 0; i < 3; i++) ents.push({ type: 'coin', s: spawnS - 3.2 + i * 1.9, x: LANES[lane], y: 0.9 + Math.sin((i + 0.5) / 3 * Math.PI) * 1.0, got: false });
-      spawnS += 28 + Math.random() * 14;
+      spawnS += gap + Math.random() * 12;
     } else if (r < 0.73){
       ents.push({ type: 'beam', s: spawnS, x: LANES[lane], w: 1.95 });
-      spawnS += 28 + Math.random() * 14;
+      spawnS += gap + Math.random() * 12;
     } else if (r < 0.9){
       ents.push({ type: 'pillar', s: spawnS, x: LANES[lane], w: 1.5 });
       const other = [0, 1, 2].filter(i => i !== lane)[0];
       for (let i = 0; i < 3; i++) ents.push({ type: 'coin', s: spawnS - 2 + i * 1.85, x: LANES[other], y: 0.9, got: false });
-      spawnS += 28 + Math.random() * 14;
+      spawnS += gap + Math.random() * 12;
     } else {
       ents.push({ type: 'pit', s: spawnS, x: LANES[lane], w: 1.95, len: 4.4 });
-      spawnS += 30 + Math.random() * 14;
+      spawnS += gap + 4 + Math.random() * 12;
     }
   }
   if (ents.length > 240) ents = ents.filter(e => e.s > G.s - 26 && !e.got);
@@ -1048,11 +1058,11 @@ function drawPrompt(){
   const d = j.s - VIEW.s; if (d > 30) return;
   const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.011);
   const right = j.dir > 0;
-  const hudEl = document.getElementById('hud');
+  const hudEl = document.querySelector('.hud');
   let hudB = hudEl ? hudEl.getBoundingClientRect().bottom : H * 0.11;
   if (!isFinite(hudB) || hudB > H * 0.26) hudB = H * 0.09;
   const by = Math.max(H * 0.135, Math.min(H * 0.2, hudB + Math.max(34, H * 0.04)));
-  const bx = CX + (right ? -1 : 1) * Math.min(104, W * 0.26);
+  const bx = CX + (right ? 1 : -1) * Math.min(104, W * 0.26);
   ctx.save();
   ctx.globalAlpha = Math.max(0.3, Math.min(1, (30 - d) / 8) * pulse);
   ctx.fillStyle = 'rgba(255,210,74,.12)';
@@ -1096,7 +1106,7 @@ function drawOverlay(){
   const vg = ctx.createRadialGradient(CX, CY, Math.min(W, H) * 0.26, CX, CY, Math.max(W, H) * 0.8);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(6,2,16,.62)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  if (G.flash > 0){ ctx.fillStyle = 'rgba(255,200,110,' + (G.flash * 0.4) + ')'; ctx.fillRect(0, 0, W, H); G.flash -= 0.05; }
+  if (G.flash > 0){ ctx.fillStyle = 'rgba(255,200,110,' + (G.flash * 0.4) + ')'; ctx.fillRect(0, 0, W, H); }
 }
 
 /* ============ actions ============ */
@@ -1112,7 +1122,12 @@ function doJump(){
   return true;
 }
 function doSlide(){
-  if (G.y > 0.03 || G.slideT > 0) return false;
+  if (G.y > 0.03){
+    if (G.vy > -34) G.vy = -34;
+    G.pendingSlide = true;
+    return true;
+  }
+  if (G.slideT > 0) return false;
   G.slideT = 0.58; sfx.slide(); dustBurst(8);
   return true;
 }
@@ -1127,7 +1142,7 @@ function doSide(dir){
 }
 function consumeInput(){
   const now = performance.now();
-  for (let i = input.queue.length - 1; i >= 0; i--){
+  for (let i = 0; i < input.queue.length; ){
     const q = input.queue[i];
     if (now - q.t > 180){ input.queue.splice(i, 1); continue; }
     let used = false;
@@ -1136,6 +1151,7 @@ function consumeInput(){
     else if (q.a === 'up') used = doJump();
     else if (q.a === 'down') used = doSlide();
     if (used) input.queue.splice(i, 1);
+    else i++;
   }
 }
 function collide(){
@@ -1172,9 +1188,13 @@ function crash(){
 }
 function scoreNow(){ return Math.floor(G.s) + G.coins * 10; }
 function gameOver(){
-  state = 'over'; sfx.over();
+  state = 'over'; sfx.over(); setDroneLevel(0.01);
   const sc = scoreNow(), isNew = sc > G.best;
   if (isNew){ G.best = sc; store.set('tr:best', sc); }
+  if (!G.wonSent && (G.s >= 250 || sc >= 1000)) {
+    G.wonSent = true;
+    try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'temple-run', score: sc, dist: Math.floor(G.s) }, '*'); } catch (e) {}
+  }
   document.getElementById('oDist').textContent = Math.floor(G.s);
   document.getElementById('oCoins').textContent = G.coins;
   document.getElementById('oScore').textContent = sc;
@@ -1183,9 +1203,9 @@ function gameOver(){
   show('sOver');
 }
 function startGame(){
-  audioInit(); sfx.start();
+  audioInit(); sfx.start(); setDroneLevel(0.075);
   G.s = 0; G.speed = 21; G.lane = 1; G.laneX = 0; G.y = 0; G.vy = 0; G.grounded = true;
-  G.sinceGround = 9; G.slideT = 0; G.coins = 0; G.roll = 0; G.rollT = 0; G.shake = 0;
+  G.sinceGround = 9; G.slideT = 0; G.pendingSlide = false; G.wonSent = false; G.coins = 0; G.roll = 0; G.rollT = 0; G.shake = 0;
   G.crashT = 0; G.flash = 0; G.camLag = 0; G.runPhase = 0; G.dustT = 0;
   parts = []; ents = []; rings = []; input.queue.length = 0;
   buildPath(); spawnAhead();
@@ -1197,15 +1217,15 @@ function startGame(){
   setTimeout(() => hint.classList.add('hide'), 2800);
 }
 function togglePause(){
-  if (state === 'play'){ state = 'pause'; show('sPause'); }
-  else if (state === 'pause'){ state = 'play'; hideAll(); }
+  if (state === 'play'){ state = 'pause'; setDroneLevel(0.008); show('sPause'); }
+  else if (state === 'pause'){ state = 'play'; setDroneLevel(0.075); hideAll(); }
 }
 function show(id){ ['sStart', 'sPause', 'sOver'].forEach(k => document.getElementById(k).classList.toggle('hide', k !== id)); }
 function hideAll(){ ['sStart', 'sPause', 'sOver'].forEach(k => document.getElementById(k).classList.add('hide')); }
 document.getElementById('bStart').addEventListener('click', startGame);
 document.getElementById('bAgain').addEventListener('click', startGame);
 document.getElementById('bRestart1').addEventListener('click', startGame);
-document.getElementById('bResume').addEventListener('click', () => { state = 'play'; hideAll(); });
+document.getElementById('bResume').addEventListener('click', () => { state = 'play'; setDroneLevel(0.075); hideAll(); });
 document.getElementById('bPause').addEventListener('click', () => { audioInit(); togglePause(); });
 document.getElementById('bSound').addEventListener('click', e => {
   audioInit(); AU.muted = !AU.muted;
@@ -1220,19 +1240,35 @@ function simulate(dt){
     if (state === 'play') G.speed = 21 + 33 * (1 - Math.exp(-G.s / 780));
     const spd = state === 'menu' ? 15 : G.speed;
     G.s += spd * dt;
+    if (state === 'menu' && G.s > 260) {
+      G.s = 0; ents = []; rings = []; buildPath(); spawnAhead();
+    }
     extend(G.s + 620);
+    while (segs.length > 3 && segs[0].s0 + segs[0].len < G.s - 35) segs.shift();
+    while (junctions.length && junctions[0].s < G.s - 35) junctions.shift();
     G.laneX += (LANES[G.lane] - G.laneX) * (1 - Math.exp(-11 * dt));
     if (!G.grounded){
       G.vy -= 30 * dt; G.y += G.vy * dt;
-      if (G.y <= 0){ G.y = 0; G.vy = 0; G.grounded = true; G.sinceGround = 0; if (state === 'play'){ sfx.land(); dustBurst(7); } }
+      if (G.y <= 0){
+        G.y = 0; G.vy = 0; G.grounded = true; G.sinceGround = 0;
+        if (state === 'play'){
+          if (G.pendingSlide) { G.pendingSlide = false; G.slideT = 0.58; sfx.slide(); dustBurst(8); }
+          else { sfx.land(); dustBurst(7); }
+        }
+      }
     }
     G.sinceGround += dt;
     if (G.slideT > 0) G.slideT = Math.max(0, G.slideT - dt);
+    if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 3.0);
     G.runPhase += dt * (2.4 + G.speed * 0.115);
     G.dustT -= dt;
     if (G.dustT <= 0 && G.grounded){ G.dustT = 0.12; dustBurst(1); }
     spawnAhead();
     if (state === 'play'){
+      if (!G.wonSent && (G.s >= 250 || scoreNow() >= 1000)) {
+        G.wonSent = true;
+        try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'temple-run', score: scoreNow(), dist: Math.floor(G.s) }, '*'); } catch (e) {}
+      }
       consumeInput(); collide();
       const j = nextJunction();
       if (j && !j.done && G.s > j.s - 0.5) crash();
@@ -1298,7 +1334,7 @@ function frame(ts){
 buildPath(); spawnAhead(); computeView(STEP); Object.assign(VP, V);
 document.getElementById('hBest').textContent = G.best;
 window.__tr = { G: G, V: V, VIEW: VIEW, LANES: LANES, ents: () => ents, pw: () => playerWorld(), pr: (x, y, z) => project(x, y, z), dims: () => ({ W: W, H: H, FOC: FOC, CX: CX, CY: CY, pitch: VIEW.pitch }), get state(){ return state; }, start: startGame,
-  press: pushAction, doJump: doJump, doSlide: doSlide, doSide: doSide, crash: crash, ents: () => ents,
+  press: pushAction, doJump: doJump, doSlide: doSlide, doSide: doSide, crash: crash,
   junctions: () => junctions, nextJ: nextJunction, scoreNow: scoreNow,
   q: () => input.queue.map(a => a.a), ptrInfo: () => (ptr ? { x: Math.round(ptr.x), sx: Math.round(ptr.sx), t: Math.round(ptr.t) } : null) };
 requestAnimationFrame(frame);
@@ -1309,6 +1345,11 @@ requestAnimationFrame(frame);
 (function(){
   if (window.__gridoraBack) return; window.__gridoraBack = 1;
   function mount(){
+    if (window.parent !== window) {
+      var hud = document.querySelector('.hud');
+      if (hud) hud.style.top = 'calc(env(safe-area-inset-top,0px) + 8px)';
+      return;
+    }
     if (document.getElementById("gridora-back")) return;
     var b = document.createElement("a");
     b.id = "gridora-back"; b.href = "../?place=arcade"; b.dir = "rtl";

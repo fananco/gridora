@@ -270,15 +270,15 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   A.sprite = sprite;
 
   /* ---------- input ---------- */
-  var IN = { left: false, right: false, up: false, down: false, a: false, b: false, c: false, start: false, menu: false };
+  var IN = { left: false, right: false, up: false, down: false, a: false, b: false, c: false, start: false, menu: false, mute: false };
   var EDGE = {};
   var input = A.input = {
     s: IN,
-    set: function (k, v) { if (k in IN) { if (v && !IN[k]) EDGE[k] = true; IN[k] = v; } },
+    set: function (k, v) { if (k === 'mute') { if (v) toggleMute(); return; } if (k in IN) { if (v && !IN[k]) EDGE[k] = true; IN[k] = v; } },
     down: function (k) { return !!IN[k]; },
     hit: function (k) { return !!EDGE[k]; },
-    endFrame: function () { EDGE = {}; },
-    clear: function () { for (var k in IN) IN[k] = false; EDGE = {}; }
+    endFrame: function () { EDGE = {}; ptr.tap = false; },
+    clear: function () { for (var k in IN) IN[k] = false; EDGE = {}; ptr.down = false; ptr.tap = false; }
   };
   var KEYMAP = {
     ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
@@ -315,6 +315,10 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var mb = document.createElement('button');
     mb.className = 'mbtn'; mb.dataset.k = 'menu'; mb.textContent = 'II';
     padEl.appendChild(mb);
+    var sb = document.createElement('button');
+    sb.className = 'mbtn' + (muted ? ' on' : ''); sb.dataset.k = 'mute'; sb.textContent = muted ? 'OFF' : 'SFX';
+    sb.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); audioUnlock(); toggleMute(); sb.classList.toggle('on', muted); sb.textContent = muted ? 'OFF' : 'SFX'; });
+    padEl.appendChild(sb);
     var cl = document.createElement('div'); cl.className = 'cluster btns';
     keys.filter(function (k) { return k === 'a' || k === 'b' || k === 'c'; }).forEach(function (k) {
       var b = document.createElement('button');
@@ -339,8 +343,8 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var k = keyAt(e.clientX, e.clientY);
     var prev = pointers.get(e.pointerId);
     if (prev === k) return;
-    if (prev) input.set(prev, false);
-    if (k) { input.set(k, true); if (navigator.vibrate) { try { navigator.vibrate(6); } catch (err) { } } }
+    if (prev) { input.set(prev, false); btnEls.forEach(function (b) { if (b.dataset.k === prev) b.classList.remove('on'); }); }
+    if (k && k !== 'mute') { input.set(k, true); btnEls.forEach(function (b) { if (b.dataset.k === k) b.classList.add('on'); }); if (navigator.vibrate) { try { navigator.vibrate(6); } catch (err) { } } }
     pointers.set(e.pointerId, k);
   }
   padEl.addEventListener('pointerdown', function (e) {
@@ -351,7 +355,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   padEl.addEventListener('pointermove', function (e) { if (pointers.has(e.pointerId)) { e.preventDefault(); padPress(e); } });
   function padUp(e) {
     var prev = pointers.get(e.pointerId);
-    if (prev) input.set(prev, false);
+    if (prev) { input.set(prev, false); btnEls.forEach(function (b) { if (b.dataset.k === prev) b.classList.remove('on'); }); }
     pointers.delete(e.pointerId);
   }
   padEl.addEventListener('pointerup', padUp);
@@ -359,13 +363,13 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   padEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* canvas pointer (drag control) */
-  var ptr = A.pointer = { x: 0, y: 0, down: false, active: false };
+  var ptr = A.pointer = { x: 0, y: 0, down: false, active: false, tap: false };
   function toLogical(e) {
     var r = canvas.getBoundingClientRect();
     ptr.x = (e.clientX - r.left) / r.width * W;
     ptr.y = (e.clientY - r.top) / r.height * H;
   }
-  canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); audioUnlock(); toLogical(e); ptr.down = true; ptr.active = true; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } });
+  canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); audioUnlock(); toLogical(e); ptr.down = true; ptr.tap = true; ptr.active = true; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } });
   canvas.addEventListener('pointermove', function (e) { toLogical(e); if (ptr.down) ptr.active = true; });
   canvas.addEventListener('pointerup', function (e) { toLogical(e); ptr.down = false; });
   canvas.addEventListener('pointercancel', function () { ptr.down = false; });
@@ -659,11 +663,16 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     A.fx.reset();
   }
 
+  function bell() {
+    A.sfx.blip(1180, 0.22);
+    setTimeout(function () { A.sfx.blip(1180, 0.22); }, 180);
+  }
   function startGame() {
     G.score = 0; G.stage = 1;
     resetFight();
     G.mode = 'play';
     G.msg = 'ROUND 1'; G.msgT = 80;
+    bell();
   }
 
   function addScore(n) {
@@ -678,9 +687,10 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   };
 
   function tryAttack(f, kind) {
-    if (f.state !== 'idle' && f.state !== 'walk') return false;
+    if (f.hitT > 0 || (f.state !== 'idle' && f.state !== 'walk')) return false;
     var a = ATK[kind];
     if (f.stam < a.cost) return false;
+    f.guard = false;
     f.stam -= a.cost;
     f.state = kind === 'jab' ? 'jab' : 'hook';
     f.stT = 0; f.atk = { kind: kind, hit: false };
@@ -690,26 +700,38 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
 
   function applyHit(att, def, kind) {
     var a = ATK[kind];
-    var blocked = def.guard && def.state === 'idle';
-    var dmg = a.dmg;
+    var blocked = def.guard && (def.state === 'idle' || def.state === 'walk');
+    var counter = !blocked && (def.state === 'jab' || def.state === 'hook') && def.atk && def.stT < ATK[def.atk.kind].wind + ATK[def.atk.kind].act;
+    var dmg = a.dmg * (counter ? 1.35 : 1);
     if (!att.isYou) dmg = dmg * (0.5 + G.stage * 0.06);
     dmg = Math.round(dmg);
-    if (blocked) dmg = Math.max(1, Math.round(dmg * 0.25));
-    def.hp = Math.max(0, def.hp - dmg);
-    def.flash = 5;
-    def.recoil = blocked ? 1 : 4;
     var hx = (att.x + def.x) / 2, hy = FLOOR - 34;
     if (blocked) {
+      dmg = Math.max(1, Math.round(dmg * 0.25));
+      def.stam = Math.max(0, def.stam - 12);
+      if (def.stam <= 0) {
+        def.guard = false; def.hitT = 0.28; def.state = 'hit'; def.stT = 0;
+        G.msg = 'GUARD BREAK!'; G.msgT = 45;
+      }
+      def.hp = Math.max(0, def.hp - dmg);
+      def.flash = 5;
+      def.recoil = 1;
       A.sfx.block();
       A.fx.burst(hx, hy, 5, '#fcfcfc', 50);
     } else {
+      def.hp = Math.max(0, def.hp - dmg);
+      def.flash = 5;
+      def.recoil = counter ? 6 : 4;
+      def.hitT = kind === 'hook' ? 0.28 : 0.18;
+      def.state = 'hit'; def.stT = 0; def.atk = null; def.guard = false;
       A.sfx.punch();
-      A.fx.burst(hx, hy, 10, '#f87858', 90);
-      A.fx.shake(4, 7);
-      if (att.isYou) addScore(15);
+      A.fx.burst(hx, hy, counter ? 15 : 10, counter ? '#f8b800' : '#f87858', counter ? 120 : 90);
+      A.fx.shake(counter ? 5 : 4, counter ? 9 : 7);
+      if (att.isYou) addScore(counter ? 35 : 15);
+      if (counter) { G.msg = 'COUNTER!'; G.msgT = 36; }
     }
     if (def.hp <= 0) {
-      def.ko = 1; def.state = 'ko'; def.stT = 0;
+      def.ko = 1; def.state = 'ko'; def.stT = 0; def.atk = null;
       A.sfx.ko();
       A.fx.flash('#fff', 6);
       A.fx.shake(6, 16);
@@ -719,11 +741,14 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   /* ---------- update ---------- */
   function updateFighter(f, dt, foe) {
     f.bob += dt * 6;
-    if (f.hitT > 0) f.hitT -= dt;
+    if (f.hitT > 0) {
+      f.hitT = Math.max(0, f.hitT - dt);
+      if (f.hitT <= 0 && f.state === 'hit') f.state = 'idle';
+    }
     if (f.flash > 0) f.flash--;
     if (f.recoil > 0) f.recoil = Math.max(0, f.recoil - dt * 20);
     if (f.state === 'ko') { f.stT += dt; return; }
-    if (f.stam < 100) f.stam = Math.min(100, f.stam + (f.guard ? 20 : 11) * dt);
+    if (f.stam < 100) f.stam = Math.min(100, f.stam + (f.guard ? 5 : 12) * dt);
 
     if (f.state === 'jab' || f.state === 'hook') {
       var a = ATK[f.atk.kind];
@@ -746,8 +771,8 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
 
   function playerInput(dt) {
     var y = G.you, c = G.cpu;
-    if (y.state === 'ko' || G.roundOver > 0) return;
-    y.guard = A.input.down('c') && (y.state === 'idle' || y.state === 'walk');
+    if (y.state === 'ko' || y.hitT > 0 || G.roundOver > 0) { y.guard = false; return; }
+    y.guard = A.input.down('c') && y.stam > 4 && (y.state === 'idle' || y.state === 'walk');
     var sp = 66;
     var moving = false;
     if (!y.guard && (y.state === 'idle' || y.state === 'walk')) {
@@ -755,14 +780,14 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
       if (A.input.down('right')) { y.x += sp * dt; moving = true; }
     }
     if (moving) y.state = 'walk'; else if (y.state === 'walk') y.state = 'idle';
-    y.x = Math.max(24, Math.min(152, y.x));
+    y.x = Math.max(28, Math.min(228, y.x));
     if (A.input.hit('a')) tryAttack(y, 'jab');
     if (A.input.hit('b')) tryAttack(y, 'hook');
   }
 
   function aiUpdate(dt) {
     var c = G.cpu, y = G.you;
-    if (c.state === 'ko' || G.roundOver > 0) return;
+    if (c.state === 'ko' || c.hitT > 0 || G.roundOver > 0) { c.guard = false; return; }
     c.aiT -= dt;
     var diff = Math.min(3, G.stage - 1);
     var dist = Math.abs(y.x - c.x);
@@ -783,18 +808,18 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
         if (dist > 36) { c.x += (y.x > c.x ? 1 : -1) * sp * dt; c.state = 'walk'; }
         else c.state = 'idle';
       } else if (c.aiAct === 'block') {
-        c.guard = true; c.state = 'idle';
+        c.guard = c.stam > 8; c.state = 'idle';
       } else if (c.aiAct === 'jab' || c.aiAct === 'hook') {
         if (dist < ATK[c.aiAct].range) { tryAttack(c, c.aiAct); c.aiAct = 'approach'; }
         else { c.x += (y.x > c.x ? 1 : -1) * sp * dt; c.state = 'walk'; }
       } else c.state = 'idle';
     }
-    c.x = Math.max(104, Math.min(232, c.x));
+    c.x = Math.max(28, Math.min(228, c.x));
     /* never overlap */
     if (Math.abs(y.x - c.x) < 36) {
       var mid = (y.x + c.x) / 2;
       y.x = Math.min(y.x, mid - 18); c.x = Math.max(c.x, mid + 18);
-      y.x = Math.max(24, y.x); c.x = Math.min(232, c.x);
+      y.x = Math.max(28, y.x); c.x = Math.min(228, c.x);
     }
   }
 
@@ -803,11 +828,19 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     if (G.msgT > 0) G.msgT--;
     if (G.mode === 'title') {
       G.titleT++;
-      if ((A.input.hit('a') || A.input.hit('start')) && G.titleT > 12) startGame();
+      if ((A.input.hit('a') || A.input.hit('start') || A.pointer.tap) && G.titleT > 12) startGame();
       return;
     }
     if (G.mode === 'pause') {
-      if (A.input.hit('up') || A.input.hit('down')) { G.pauseSel = 1 - G.pauseSel; A.sfx.blip(500, 0.04); }
+      if (A.input.hit('up') || A.input.hit('down') || A.input.hit('left') || A.input.hit('right')) { G.pauseSel = 1 - G.pauseSel; A.sfx.blip(500, 0.04); }
+      if (A.pointer.tap) {
+        if (A.pointer.y > 138 && A.pointer.y < 164) G.pauseSel = 1;
+        else G.pauseSel = 0;
+        if (G.pauseSel === 0) G.mode = 'play';
+        else { G.mode = 'title'; G.titleT = 0; A.store.set('boxing.best', G.best); }
+        A.sfx.blip(700, 0.05);
+        return;
+      }
       if (A.input.hit('a') || A.input.hit('start')) {
         if (G.pauseSel === 0) G.mode = 'play';
         else { G.mode = 'title'; G.titleT = 0; A.store.set('boxing.best', G.best); }
@@ -818,16 +851,21 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     }
     if (G.mode === 'over') {
       G.roundOver += dt;
-      if (G.roundOver > 1 && (A.input.hit('a') || A.input.hit('start'))) { G.mode = 'title'; G.titleT = 0; }
+      if (G.you) updateFighter(G.you, dt, G.cpu);
+      if (G.cpu) updateFighter(G.cpu, dt, G.you);
+      if (G.roundOver > 1 && (A.input.hit('a') || A.input.hit('start') || A.pointer.tap)) { G.mode = 'title'; G.titleT = 0; }
       return;
     }
     if (G.mode === 'clear') {
       G.roundOver += dt;
+      if (G.you) updateFighter(G.you, dt, G.cpu);
+      if (G.cpu) updateFighter(G.cpu, dt, G.you);
       if (G.roundOver > 2.4) {
         G.stage++;
         resetFight();
         G.mode = 'play';
         G.msg = 'ROUND ' + G.stage; G.msgT = 80;
+        bell();
       }
       return;
     }
@@ -862,6 +900,8 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     if (winner === 'you') {
       addScore(120 + 80 * G.stage);
       A.sfx.clear();
+      bell();
+      try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'boxing', score: G.score, level: G.stage }, '*'); } catch (e) {}
       G.mode = 'clear';
     } else {
       A.sfx.fail();
@@ -882,20 +922,31 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var x = Math.round(f.x), y = Math.round(FLOOR + bobY);
     var lean = f.recoil ? -dir * Math.round(f.recoil) : 0;
     var hurt = f.flash > 0;
-    var skin = hurt ? '#fcfcfc' : '#f0a878';
-    var skinD = hurt ? '#fcfcfc' : '#c07040';
-    var trunk = f.isYou ? '#d82800' : '#0058f8';
-    var trunkD = f.isYou ? '#881400' : '#0000bc';
-    var glove = f.isYou ? '#d82800' : '#0058f8';
-    var gloveD = f.isYou ? '#881400' : '#0000bc';
+    var CPU_PALS = [
+      { trunk: '#0058f8', trunkD: '#0000bc', trim: '#3cbcfc', skin: '#f0a878', skinD: '#c07040', hair: '#2a1a10' },
+      { trunk: '#6844fc', trunkD: '#2a1a6a', trim: '#d8a8ff', skin: '#c88858', skinD: '#8a5030', hair: '#111018' },
+      { trunk: '#008858', trunkD: '#00442c', trim: '#58d854', skin: '#f8c898', skinD: '#b87850', hair: '#b87818' },
+      { trunk: '#f8b800', trunkD: '#986000', trim: '#fcfcfc', skin: '#a86c42', skinD: '#6c3e20', hair: '#111018' }
+    ];
+    var cp = CPU_PALS[(G.stage - 1) % CPU_PALS.length];
+    var skin = hurt ? '#fcfcfc' : (f.isYou ? '#f0a878' : cp.skin);
+    var skinD = hurt ? '#fcfcfc' : (f.isYou ? '#c07040' : cp.skinD);
+    var trunk = f.isYou ? '#d82800' : cp.trunk;
+    var trunkD = f.isYou ? '#881400' : cp.trunkD;
+    var glove = f.isYou ? '#d82800' : cp.trunk;
+    var gloveD = f.isYou ? '#881400' : cp.trunkD;
 
     if (f.state === 'ko') {
-      var k = Math.min(1, f.stT * 1.6);
-      y = FLOOR + Math.round(k * 4);
+      var k = Math.min(1, f.stT * 2.2);
+      ctx.save();
+      ctx.translate(x, FLOOR - 6);
+      ctx.rotate(-dir * k * 1.45);
+      ctx.translate(-x, -(FLOOR - 6));
+      ctx.globalAlpha = 0.35; rect(x - 14, FLOOR - 2, 28, 4, '#000'); ctx.globalAlpha = 1;
     }
-    var headY = y - 62 + (f.state === 'ko' ? 26 : 0);
+    var headY = y - 62;
     /* shadow */
-    ctx.globalAlpha = 0.35; rect(x - 14, FLOOR - 2, 28, 4, '#000'); ctx.globalAlpha = 1;
+    if (f.state !== 'ko') { ctx.globalAlpha = 0.35; rect(x - 14, FLOOR - 2, 28, 4, '#000'); ctx.globalAlpha = 1; }
 
     /* legs */
     var legW = 8;
@@ -905,7 +956,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     rect(x - 10, y - 1, 11, 2, '#bcbcbc'); rect(x + 1, y - 1, 11, 2, '#bcbcbc');
     /* trunks */
     limb(x - 12, y - 32, 24, 14, trunk, trunkD);
-    rect(x - 12, y - 32, 24, 3, f.isYou ? '#f87858' : '#3cbcfc');
+    rect(x - 12, y - 32, 24, 3, f.isYou ? '#f87858' : cp.trim);
     /* torso */
     limb(x - 12 + lean, y - 54, 24, 24, skin, skinD);
     rect(x - 12 + lean, y - 50, 3, 14, skinD);
@@ -913,8 +964,8 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var hx = x - 9 + lean + dir * 2;
     limb(hx, headY, 18, 18, skin, skinD);
     /* hair / beard */
-    rect(hx, headY, 18, 5, '#4a2a1a');
-    rect(hx + 2, headY + 5, 14, 2, '#4a2a1a');
+    rect(hx, headY, 18, 5, f.isYou ? '#4a2a1a' : cp.hair);
+    rect(hx + 2, headY + 5, 14, 2, f.isYou ? '#4a2a1a' : cp.hair);
     rect(hx + (dir > 0 ? 2 : 12), headY + 8, 4, 3, '#2a1a10');
     rect(hx + (dir > 0 ? 4 : 12), headY + 8, 2, 2, '#1a0f26');
     /* mouth guard */
@@ -925,8 +976,9 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var ext = 0, lift = 0, kind = '';
     if (f.state === 'jab' || f.state === 'hook') {
       var a = ATK[f.atk.kind];
-      var p = f.stT / (a.wind + a.act);
-      ext = f.stT < a.wind ? (f.stT / a.wind) * 0.25 : 0.25 + Math.min(1, (f.stT - a.wind) / a.act) * 0.75;
+      if (f.stT < a.wind) ext = (f.stT / a.wind) * 0.25;
+      else if (f.stT < a.wind + a.act) ext = 0.25 + ((f.stT - a.wind) / a.act) * 0.75;
+      else ext = Math.max(0, 1 - (f.stT - a.wind - a.act) / a.rec);
       kind = f.atk.kind;
       lift = kind === 'hook' ? 1 : 0;
     }
@@ -941,7 +993,8 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     }
     /* back arm */
     limb(x - dir * 4 - 3, y - 50, 6, 16, skin, skinD);
-    rect(x - dir * 4 - 5, y - 36, 10, 9, glove, gloveD);
+    rect(x - dir * 4 - 6, y - 37, 12, 11, gloveD);
+    rect(x - dir * 4 - 5, y - 36, 10, 9, glove);
     /* front arm */
     var ax0 = shX, ay0 = shY;
     var steps = 4;
@@ -953,6 +1006,13 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     rect(Math.round(gx) - 5, Math.round(gy) - 5, 11, 11, gloveD);
     rect(Math.round(gx) - 4, Math.round(gy) - 4, 9, 9, glove);
     rect(Math.round(gx) - 3, Math.round(gy) - 3, 4, 3, '#ffffff55');
+    if (f.state === 'ko') {
+      ctx.restore();
+      for (var st = 0; st < 3; st++) {
+        var ang = f.stT * 5 + st * 2.09;
+        A.drawStar(Math.round(x - dir * 44 + Math.cos(ang) * 10), Math.round(FLOOR - 22 + Math.sin(ang) * 4), 3, '#f8b800');
+      }
+    }
   }
 
   function drawCrowd() {
@@ -996,7 +1056,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
 
   function drawBars() {
     /* names */
-    text('AFNAN', 8, 4, '#fcfcfc', 1, { shadow: '#000' });
+    text('YOU', 8, 4, '#fcfcfc', 1, { shadow: '#000' });
     text('CPU', 248, 4, '#fcfcfc', 1, { align: 'right', shadow: '#000' });
     /* health bars */
     var bw = 100, by = 13, bh = 11;

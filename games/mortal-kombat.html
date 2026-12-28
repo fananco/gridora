@@ -75,7 +75,7 @@ html,body{height:100%;overflow:hidden;background:#07050b;font-family:system-ui,-
 @media (min-width:620px){
   html,body{display:flex;align-items:center;justify-content:center;
     background:radial-gradient(90% 70% at 50% 40%,#1b0e20 0%,#0b0710 55%,#050308 100%)}
-  #stage{position:relative;inset:auto;width:430px;height:100vh;border-radius:26px;overflow:hidden;
+  #stage{position:relative;inset:auto;width:min(94vw,760px);height:min(100vh,780px);border-radius:26px;overflow:hidden;
     box-shadow:0 26px 70px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.07),0 0 90px rgba(255,110,50,.10)}
 }
 @media (max-height:560px){.abtn{font-size:10px}.panel{padding:14px 14px 12px}.title{font-size:25px}.rules{gap:5px}.rule{font-size:12px}.btn{padding:11px;margin-top:10px}}
@@ -266,6 +266,10 @@ const keys = { left: false, right: false, block: false };
 
 /* ---------- input ---------- */
 const held = {};
+function clearHeld(){
+  for (const k in held) held[k] = false;
+  document.querySelectorAll('.abtn.press').forEach(b => b.classList.remove('press'));
+}
 function press(act, on){
   held[act] = on;
   if (!on) return;
@@ -288,7 +292,12 @@ window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 'arrowleft' || k === 'a') press('left', true);
   else if (k === 'arrowright' || k === 'd') press('right', true);
-  else if (k === 'arrowup' || k === 'w' || k === ' ') press('jump', true);
+  else if (k === 'arrowup' || k === 'w' || k === ' ') {
+    if (M.state === 'menu' || M.state === 'end') { startMatch(); e.preventDefault(); return; }
+    press('jump', true);
+  }
+  else if (k === 'enter' && (M.state === 'menu' || M.state === 'end')) { startMatch(); e.preventDefault(); return; }
+  else if (k === 'm') { document.getElementById('bSound').click(); e.preventDefault(); return; }
   else if (k === 'j') press('punch', true);
   else if (k === 'k') press('kick', true);
   else if (k === 'l' || k === 'shift') press('block', true);
@@ -304,6 +313,7 @@ window.addEventListener('keyup', e => {
   else if (k === 'k') press('kick', false);
   else if (k === 'l' || k === 'shift') press('block', false);
 });
+window.addEventListener('blur', clearHeld);
 
 /* ---------- combat ---------- */
 function doJump(f){
@@ -313,9 +323,10 @@ function doJump(f){
 function startAtk(f, type){
   if (f.stun > 0 || f.ko || f.atk || f.y > 0 || f.blocking) return;
   f.atk = type; f.atkT = 0; f.hitDone = false; f.state = 'attack';
+  sfx.whiff();
 }
 function spark(x, y, n, col){
-  for (let i = 0; i < n; i++) parts.push({ x: x, y: y, vx: (Math.random() - 0.5) * 7, vy: Math.random() * 5 + 1,
+  for (let i = 0; i < n; i++) parts.push({ x: x, y: y, vx: (Math.random() - 0.5) * 260, vy: -Math.random() * 190 - 40,
     life: 0.3 + Math.random() * 0.3, max: 0.6, col: col, r: 2 + Math.random() * 3 });
 }
 function tryHit(f, o, d){
@@ -334,6 +345,7 @@ function tryHit(f, o, d){
     o.vx = f.facing * 1.1; o.stun = 0.14; o.absorbT = 0.18;
     sfx.block(); spark(hx, hy, 8, '150,200,255'); addBurst(hx, hy, 0.7);
     M.shake = 3; M.hitStop = 0.035;
+    if (o.hp <= 0) knockOut(o, f);
   } else {
     o.hp = Math.max(0, o.hp - d.dmg);
     o.stun = 0.32; o.vx = f.facing * d.knock; o.flash = 0.055;
@@ -345,7 +357,7 @@ function tryHit(f, o, d){
 }
 function knockOut(o, f){
   o.ko = true; o.state = 'ko'; o.t = 0; o.vx = f.facing * 4.5; o.vy = 5;
-  sfx.ko(); M.shake = 14; spark(o.x, groundY - 60, 20, '255,90,70');
+  sfx.ko(); M.shake = 14; spark(cx + (o.x - camX) * camU, groundY - 60, 20, '255,90,70');
   if (M.state === 'fight'){
     M.state = 'ko'; M.bannerT = 1.9;
     M.banner = o === E ? 'فوز!' : 'خسارة';
@@ -363,7 +375,7 @@ function updateFighter(f, o, dt){
     f.t += dt;
     f.vy -= GRAV * dt; f.y = Math.max(0, f.y + f.vy * dt);
     if (f.y === 0) f.vy = 0;
-    f.x += f.vx * dt; f.vx *= 0.9;
+    f.x += f.vx * dt; f.vx *= Math.pow(0.9, dt * 60);
     f.x = Math.max(-ARENA, Math.min(ARENA, f.x));
     return;
   }
@@ -375,10 +387,10 @@ function updateFighter(f, o, dt){
   }
   if (f.vy !== 0 || f.y > 0){
     f.vy -= GRAV * dt; f.y += f.vy * dt;
-    if (f.y <= 0){ f.y = 0; f.vy = 0; if (f.state === 'jump') f.state = 'idle'; spark(f.x, groundY - 4, 5, '190,180,210'); }
+    if (f.y <= 0){ f.y = 0; f.vy = 0; if (f.state === 'jump') f.state = 'idle'; spark(cx + (f.x - camX) * camU, groundY - 4, 5, '190,180,210'); }
   }
   f.x += f.vx * dt;
-  if (!f.atk) f.vx *= 0.82;
+  if (!f.atk) f.vx *= Math.pow(0.82, dt * 60);
   f.x = Math.max(-ARENA, Math.min(ARENA, f.x));
   if (!f.atk && f.stun <= 0 && f.y === 0) f.facing = o.x >= f.x ? 1 : -1;
   f.anim += dt * (Math.abs(f.vx) > 0.6 ? 9 : 4);
@@ -390,14 +402,14 @@ function playerControl(dt){
   if (P.blocking){ P.state = 'block'; P.vx = 0; return; }
   const mv = (held.right ? 1 : 0) - (held.left ? 1 : 0);
   if (mv){ P.vx = mv * WALK; P.state = 'walk'; }
-  else { P.state = 'idle'; P.vx *= 0.6; }
+  else { P.state = 'idle'; P.vx *= Math.pow(0.6, dt * 60); }
 }
 const DIFF = [
-  { react: 0.62, agg: 0.34, blk: 0.16, rng: 1.42, speed: 0.78 },
-  { react: 0.34, agg: 0.6, blk: 0.36, rng: 1.62, speed: 0.9 },
-  { react: 0.17, agg: 0.86, blk: 0.62, rng: 1.82, speed: 1.0 }
+  { react: 0.62, agg: 0.34, blk: 0.16, rng: 1.24, speed: 0.78 },
+  { react: 0.34, agg: 0.6, blk: 0.36, rng: 1.28, speed: 0.9 },
+  { react: 0.17, agg: 0.86, blk: 0.62, rng: 1.32, speed: 1.0 }
 ];
-let aiT = 0, aiBlockT = 0;
+let aiT = 0, aiBlockT = 0, aiMoveDir = 0;
 function aiControl(dt){
   if (E.ko || E.stun > 0 || E.atk) return;
   const D = DIFF[M.diff];
@@ -407,23 +419,30 @@ function aiControl(dt){
   aiT -= dt;
   if (aiT <= 0){
     aiT = D.react * (0.7 + Math.random() * 0.7);
-    const inRange = dist < D.rng;
-    if (P.atk && dist < 2.5 && Math.random() < D.blk){ aiBlockT = 0.3 + Math.random() * 0.25; return; }
-    if (inRange && Math.random() < D.agg){
-      startAtk(E, dist < 1.45 ? 'punch' : 'kick');
+    if (P.atk && dist < 1.9 && Math.random() < D.blk){ aiBlockT = 0.28 + Math.random() * 0.22; aiMoveDir = 0; return; }
+    if (dist <= ATK.kick.range && Math.random() < D.agg){
+      aiMoveDir = 0;
+      startAtk(E, dist <= ATK.punch.range ? 'punch' : 'kick');
       return;
     }
-    if (dist > D.rng - 0.15){
-      E.vx = Math.sign(P.x - E.x) * WALK * D.speed;
-      E.state = 'walk';
-    } else if (Math.random() < 0.4){
-      E.vx = -Math.sign(P.x - E.x) * WALK * 0.6;
-      E.state = 'walk';
+    if (dist > ATK.kick.range - 0.08){
+      aiMoveDir = Math.sign(P.x - E.x);
+    } else if (Math.random() < 0.38){
+      aiMoveDir = -Math.sign(P.x - E.x) * 0.6;
     } else if (Math.random() < 0.12 && M.diff > 0){
+      aiMoveDir = 0;
       doJump(E);
+      return;
     } else {
-      E.vx = 0; E.state = 'idle';
+      aiMoveDir = 0;
     }
+  }
+  if (Math.abs(aiMoveDir) > 0.01 && E.y === 0){
+    E.vx = aiMoveDir * WALK * D.speed;
+    E.state = 'walk';
+  } else if (E.y === 0) {
+    E.vx = 0;
+    E.state = 'idle';
   }
 }
 
@@ -431,12 +450,13 @@ function aiControl(dt){
 function resetFighters(){
   P = makeFighter(-2.3, 1, PAL_P, 'نار');
   E = makeFighter(2.3, -1, PAL_E, 'ظل');
-  aiT = 0.4; aiBlockT = 0;
+  clearHeld();
+  aiT = 0.4; aiBlockT = 0; aiMoveDir = 0;
 }
 function startRound(){
   resetFighters();
   M.time = 60; M.state = 'banner'; M.bannerT = 1.5;
-  M.banner = 'الجولة ' + ['١','٢','٣'][Math.min(2, M.round - 1)];
+  M.banner = 'الجولة ' + (M.round <= 3 ? ['١','٢','٣'][M.round - 1] : M.round);
   sfx.round(); updateHud();
 }
 function startMatch(){
@@ -452,11 +472,12 @@ function endRound(winner){
   startRound();
 }
 function endMatch(win){
-  M.state = 'end'; M.over = true;
+  M.state = 'end'; M.over = true; clearHeld();
   if (win){
     M.wins++; M.streak++;
     if (M.streak > M.bestStreak) M.bestStreak = M.streak;
     store.set('mk:wins', M.wins); store.set('mk:streak', M.streak); store.set('mk:best', M.bestStreak);
+    try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'mortal-kombat', wins: M.wins, score: M.pWins * 100 }, '*'); } catch (e) {}
     sfx.win();
   } else {
     M.streak = 0; store.set('mk:streak', 0); sfx.lose();
@@ -469,7 +490,7 @@ function endMatch(win){
 }
 function togglePause(){
   if (M.state === 'pause'){ M.state = M.prevState || 'fight'; hideAll(); }
-  else if (M.state === 'fight' || M.state === 'banner' || M.state === 'ko'){ M.prevState = M.state; M.state = 'pause'; show('sPause'); }
+  else if (M.state === 'fight' || M.state === 'banner' || M.state === 'ko'){ clearHeld(); M.prevState = M.state; M.state = 'pause'; show('sPause'); }
 }
 function updateHud(){
   document.getElementById('pBar').style.width = Math.max(0, P.hp) + '%';
@@ -1390,12 +1411,12 @@ function update(dt){
     M.time -= dt;
     if (M.time <= 0){
       M.time = 0; M.state = 'ko'; M.bannerT = 1.9;
-      M.koWinner = P.hp >= E.hp ? 'p' : 'e';
+      M.koWinner = P.hp > E.hp ? 'p' : (P.hp < E.hp ? 'e' : 'draw');
       M.banner = P.hp > E.hp ? 'فوز!' : (P.hp === E.hp ? 'تعادل' : 'خسارة');
     }
   } else if (M.state === 'ko'){
     M.bannerT -= dt;
-    if (M.bannerT <= 0){ M.banner = ''; endRound(M.koWinner || 'p'); }
+    if (M.bannerT <= 0){ M.banner = ''; endRound(M.koWinner || 'draw'); }
   }
   if (M.state === 'fight' || M.state === 'banner' || M.state === 'ko'){
     if (M.state === 'fight'){ playerControl(dt); aiControl(dt); }
@@ -1403,7 +1424,7 @@ function update(dt){
   }
   for (let i = parts.length - 1; i >= 0; i--){
     const p = parts[i];
-    p.life -= dt; p.vy -= 22 * dt;
+    p.life -= dt; p.vy += 420 * dt;
     p.x += p.vx * dt; p.y += p.vy * dt;
     if (p.life <= 0) parts.splice(i, 1);
   }
@@ -1460,6 +1481,11 @@ requestAnimationFrame(frame);
 (function(){
   if (window.__gridoraBack) return; window.__gridoraBack = 1;
   function mount(){
+    if (window.parent !== window) {
+      var hud = document.querySelector('.hud');
+      if (hud) hud.style.top = 'calc(env(safe-area-inset-top,0px) + 12px)';
+      return;
+    }
     if (document.getElementById("gridora-back")) return;
     var b = document.createElement("a");
     b.id = "gridora-back"; b.href = "../?place=arcade"; b.dir = "rtl";

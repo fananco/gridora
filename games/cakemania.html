@@ -92,7 +92,7 @@ var SKINS = [
   { id: 'mint', name: 'ستاند نعناعي', top: '#7ee8c6', base: '#3fae8e', cost: 45 }
 ];
 var CSS = [
-'.ck-root{--accent:#ff6bd6;--accent2:#8b7bff;--ink:#f6f2ff;--dim:#a99fc4;font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Cairo",sans-serif;background:radial-gradient(120% 90% at 50% -10%,#2a1b45 0%,#150f27 55%,#0a0714 100%);color:var(--ink);position:relative;overflow:hidden;direction:rtl;-webkit-tap-highlight-color:transparent;user-select:none;box-sizing:border-box;padding:10px 10px 12px;}',
+'.ck-root{--accent:#ff6bd6;--accent2:#ffb067;--ink:#fff6fb;--dim:#c9b4d8;font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Cairo",sans-serif;background:radial-gradient(120% 90% at 50% -10%,#3d2045 0%,#1f1330 55%,#0e0918 100%);color:var(--ink);position:relative;overflow:hidden;direction:rtl;-webkit-tap-highlight-color:transparent;user-select:none;box-sizing:border-box;padding:10px 10px 12px;}',
 '.ck-root *{box-sizing:border-box;}',
 '.ck-stage{direction:ltr;}.ck-over,.ck-card,.ck-shop{direction:rtl;}.ck-ctl{direction:ltr;}',
 '.ck-stage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#1d1436,#0e0a1d);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06),inset 0 0 60px rgba(255,107,214,.05);}',
@@ -181,7 +181,8 @@ function build(root) {
   el.panel.innerHTML = '<div class="ck-palette">' +
     '<div class="ck-row" id="ck-rowl"></div><div class="ck-row" id="ck-rowf"></div><div class="ck-row" id="ck-rowt"></div></div>' +
     '<div class="ck-side"><button class="ck-serve" id="ck-serve" disabled>' + TXT.serve + '</button>' +
-    '<button class="ck-trash" id="ck-trash">🗑 ' + TXT.trash + '</button></div>';
+    '<div style="display:flex;gap:4px"><button class="ck-trash" id="ck-undo" style="flex:1;padding:7px 2px" aria-label="تراجع">↩</button>' +
+    '<button class="ck-trash" id="ck-trash" style="flex:1;padding:7px 2px" aria-label="سلة">🗑</button></div></div>';
   root.appendChild(hud); root.appendChild(el.stage); root.appendChild(el.panel);
   el.lv = hud.querySelector('#ck-lv'); el.goal = hud.querySelector('#ck-goal');
   el.coins = hud.querySelector('#ck-coins'); el.lives = hud.querySelector('#ck-lives');
@@ -189,10 +190,11 @@ function build(root) {
   hud.querySelector('#ck-bpause').onclick = function () { AU.on(); if (mode === 'play' && !paused) doPause(); else if (mode === 'play' && paused) doResume(); };
   el.bsound.onclick = function () { AU.on(); AU.muted = !AU.muted; sset('cakemania:mute', AU.muted ? '1' : '0'); el.bsound.textContent = AU.muted ? '🔇' : '🔊'; if (!AU.muted) AU.pop(); };
   el.bsound.textContent = AU.muted ? '🔇' : '🔊';
-  hud.querySelector('#ck-brestart').onclick = function () { AU.on(); doPause(); };
+  hud.querySelector('#ck-brestart').onclick = function () { AU.on(); if (mode === 'play' || mode === 'over') startRun(); else doPause(); };
   el.serve = el.panel.querySelector('#ck-serve');
   el.serve.onclick = function () { AU.on(); serve(); };
-  el.panel.querySelector('#ck-trash').onclick = function () { AU.on(); if (G && mode === 'play' && !paused) { G.cake = []; AU.bad(); } };
+  el.panel.querySelector('#ck-undo').onclick = function () { AU.on(); if (G && mode === 'play' && !paused && G.cake.length) { G.cake.pop(); AU.pop(); } };
+  el.panel.querySelector('#ck-trash').onclick = function () { AU.on(); if (G && mode === 'play' && !paused && G.cake.length) { G.cake = []; AU.bad(); } };
   renderPalette();
 }
 function toast(msg) { el.toast.textContent = msg; el.toast.classList.add('on'); clearTimeout(el.toastT); el.toastT = setTimeout(function () { el.toast.classList.remove('on'); }, 1400); }
@@ -211,21 +213,25 @@ function renderPalette() {
   row(el.panel.querySelector('#ck-rowl'), LAYERS, 'layer');
   row(el.panel.querySelector('#ck-rowf'), FROST, 'frost');
   row(el.panel.querySelector('#ck-rowt'), TOPS, 'top');
+  el.ings = Array.prototype.slice.call(el.panel.querySelectorAll('.ck-ing'));
 }
 
 /* ---------- state ---------- */
+function activeSlots(cfg) {
+  return Math.max(2, cfg.slots - (W.up().slow ? 1 : 0));
+}
 function levelCfg(i) {
   if (i < LEVELS.length) return LEVELS[i];
   var last = LEVELS[LEVELS.length - 1], k = i - LEVELS.length + 1;
-  return { goal: Math.round(last.goal * 1.3), gap: Math.max(2.6, last.gap * 0.94), patience: Math.max(16, last.patience - k * 1.4), slots: 5, cust: 3 };
+  return { goal: Math.round(last.goal * Math.pow(1.25, k)), gap: Math.max(2.5, last.gap * Math.pow(0.94, k)), patience: Math.max(16, last.patience - k * 1.4), slots: 5, cust: 3 };
 }
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 function makeOrder(slots) {
   var o = [];
   o.push({ kind: 'layer', id: pick(LAYERS).id });
   if (slots >= 4) o.push({ kind: 'layer', id: pick(LAYERS).id });
-  o.push({ kind: 'frost', id: pick(FROST).id });
-  if (slots >= 5) o.push({ kind: 'frost', id: pick(FROST).id });
+  if (slots >= 5) o.push({ kind: 'layer', id: pick(LAYERS).id });
+  if (slots >= 3) o.push({ kind: 'frost', id: pick(FROST).id });
   o.push({ kind: 'top', id: pick(TOPS).id });
   return o;
 }
@@ -250,7 +256,7 @@ function startLevel(i) {
 function addIng(kind, id) {
   if (mode !== 'play' || paused || !G) return;
   AU.on();
-  var maxLen = G.cfg.slots;
+  var maxLen = activeSlots(G.cfg);
   if (G.cake.length >= maxLen) { toast('التورتة خلصت، قدميها أو ارميها'); AU.bad(); return; }
   G.cake.push({ kind: kind, id: id });
   AU.add();
@@ -292,7 +298,7 @@ function spawn() {
   var up = W.up();
   var pat = G.cfg.patience * (1 + 0.12 * (up.pat || 0)) * (0.94 + Math.random() * 0.12);
   var c = {
-    order: makeOrder(G.cfg.slots), pat: pat, patMax: pat, state: 'wait',
+    order: makeOrder(activeSlots(G.cfg)), pat: pat, patMax: pat, state: 'wait',
     shirt: ['#ff8a5c', '#6ad0ff', '#c78bff', '#8ef0a0', '#ffd166', '#ff7fa8'][Math.floor(Math.random() * 6)],
     hair: ['#3a2418', '#111318', '#8a5a2b', '#d9b06a'][Math.floor(Math.random() * 4)],
     skinC: ['#f0c9a4', '#d9a678', '#a9714a', '#7d4f34'][Math.floor(Math.random() * 4)],
@@ -381,9 +387,8 @@ function updateServeBtn() {
   var ok = false;
   for (var i = 0; i < G.customers.length; i++) if (G.customers[i].state === 'wait' && cakeMatches(G.cake, G.customers[i].order)) ok = true;
   el.serve.disabled = !ok;
-  Array.prototype.forEach.call(el.panel.querySelectorAll('.ck-ing'), function (b) {
-    if (G.cake.length >= G.cfg.slots) b.classList.add('dim'); else b.classList.remove('dim');
-  });
+  var full = G.cake.length >= activeSlots(G.cfg);
+  if (el.ings) for (var j = 0; j < el.ings.length; j++) el.ings[j].classList.toggle('dim', full);
 }
 
 /* ---------- overlays ---------- */
@@ -415,16 +420,20 @@ function doPause() {
     '<div class="ck-sub">' + TXT.level + ' ' + (G.level + 1) + ' · ' + Math.round(G.levelMoney) + '/' + G.levelGoal + '</div>' + statHtml() +
     '<div class="ck-rowb"><button class="ck-btn" id="ck-res">' + TXT.resume + '</button>' +
     '<button class="ck-btn ghost" id="ck-shopb">' + TXT.shop + '</button></div>' +
-    '<div class="ck-rowb" style="margin-top:10px"><button class="ck-btn ghost" id="ck-home">' + TXT.home + '</button></div></div>';
+    '<div class="ck-rowb" style="margin-top:10px"><button class="ck-btn ghost" id="ck-rest">' + TXT.again + '</button>' +
+    '<button class="ck-btn ghost" id="ck-home">' + TXT.home + '</button></div></div>';
   el.over.querySelector('#ck-res').onclick = function () { AU.on(); doResume(); };
   el.over.querySelector('#ck-shopb').onclick = function () { AU.pop(); showShop(); };
+  el.over.querySelector('#ck-rest').onclick = function () { AU.on(); startRun(); };
   el.over.querySelector('#ck-home').onclick = function () { AU.pop(); showStart(); };
 }
 function doResume() { el.over.style.display = 'none'; el.shop.style.display = 'none'; paused = false; mode = 'play'; }
 function levelWin() {
   G.levelDone = true; paused = true;
   var bonus = 5 + Math.floor(G.level / 2);
-  G.coinsRun += bonus; W.addCoins(bonus); W.setBest(G.score); AU.level();
+  G.coinsRun += bonus; W.addCoins(bonus); W.setBest(G.score);
+  try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'cakemania', score: Math.round(G.score), level: G.level + 1 }, '*'); } catch (e) {}
+  AU.level();
   el.over.style.display = 'flex';
   el.over.innerHTML = '<div class="ck-card"><div style="font-size:32px">🎂</div><h2 class="ck-big">' + TXT.win + '</h2>' +
     '<div class="ck-sub">' + TXT.level + ' ' + (G.level + 1) + ' خلص · ' + Math.round(G.levelMoney) + ' نقطة · +' + bonus + ' عملة</div>' +
@@ -513,7 +522,7 @@ function ingCol(kind, id) {
   return list[0];
 }
 function drawPerson(c, p) {
-  var s = p.scale || 1, bob = Math.sin((G.t * 2.4) + (p.ph || 0)) * 1.4;
+  var s = p.scale || 1, bob = Math.sin((G.t * 2.4) + (p.bob || 0)) * 1.4;
   c.save(); c.translate(p.x, p.y + bob); c.scale(s, s);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(0, 26, 15, 5, 0, 0, 6.2832); c.fill();
   c.fillStyle = p.shirt; rr(c, -10, 2, 20, 22, 8); c.fill();
@@ -645,7 +654,7 @@ function drawScene(c) {
   c.globalAlpha = 1;
   if (G.combo > 1) {
     c.font = '900 12px "Segoe UI",sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,209,102,.9)';
-    c.fillText('كومبو ×' + (1 + Math.min(8, G.combo)).toFixed(0), VW / 2, 14);
+    c.fillText('كومبو ×' + (1 + Math.min(0.8, G.combo * 0.08)).toFixed(2), VW / 2, 14);
   }
 }
 function render() {
@@ -682,6 +691,12 @@ function mount(root) {
   document.addEventListener('keydown', function (ev) {
     if (ev.key === ' ' || ev.key === 'Escape') { ev.preventDefault(); if (mode === 'play') { if (paused) doResume(); else doPause(); } }
     if (ev.key === 'Enter') { if (mode === 'play' && !paused) serve(); }
+    if (ev.key === 'Backspace' && mode === 'play' && !paused && G && G.cake.length) { ev.preventDefault(); G.cake.pop(); AU.pop(); }
+    if (ev.key === 'm' || ev.key === 'M') { el.bsound.click(); }
+    if (mode === 'play' && !paused && ev.key >= '1' && ev.key <= '9' && el.ings) {
+      var btn = el.ings[parseInt(ev.key, 10) - 1];
+      if (btn) btn.click();
+    }
   });
   window.__ck = { get G() { return G; }, get mode() { return mode; }, get paused() { return paused; }, add: addIng, serve: serve, W: W, get VW() { return VW; }, get VH() { return VH; } };
 }
@@ -695,6 +710,7 @@ window.__mountCake = mount;
 (function(){
   if (window.__gridoraBack) return; window.__gridoraBack = 1;
   function mount(){
+    if (window.parent !== window) return;
     if (document.getElementById("gridora-back")) return;
     var b = document.createElement("a");
     b.id = "gridora-back"; b.href = "../?place=arcade"; b.dir = "rtl";

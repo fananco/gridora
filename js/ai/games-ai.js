@@ -75,25 +75,52 @@
     return null;
   }
 
+  var AXES = [[0, 1], [1, 0], [1, 1], [1, -1]];
+  function winAt(b, r, c) {
+    var p = b[r * COLS + c];
+    if (!p) return null;
+    for (var a = 0; a < 4; a++) {
+      var dr = AXES[a][0], dc = AXES[a][1];
+      var cells = [r * COLS + c];
+      for (var s = 1; s < 4; s++) {
+        var rr = r + dr * s, cc = c + dc * s;
+        if (rr < 0 || rr >= ROWS || cc < 0 || cc >= COLS || b[rr * COLS + cc] !== p) break;
+        cells.push(rr * COLS + cc);
+      }
+      for (var s2 = 1; s2 < 4; s2++) {
+        var rr2 = r - dr * s2, cc2 = c - dc * s2;
+        if (rr2 < 0 || rr2 >= ROWS || cc2 < 0 || cc2 >= COLS || b[rr2 * COLS + cc2] !== p) break;
+        cells.push(rr2 * COLS + cc2);
+      }
+      if (cells.length >= 4) return { player: p, cells: cells.slice(0, 4) };
+    }
+    return null;
+  }
+
   function isFull(b) {
     for (var c = 0; c < COLS; c++) if (!b[c]) return false;
     return true;
   }
 
+  function isPlayable(b, idx) {
+    var r = (idx / COLS) | 0;
+    return r === ROWS - 1 || !!b[(r + 1) * COLS + (idx % COLS)];
+  }
+
   function scoreWindow(b, w, me, opp) {
-    var myC = 0, opC = 0, empty = 0;
+    var myC = 0, opC = 0, empty = 0, emptyIdx = -1;
     for (var i = 0; i < 4; i++) {
       var v = b[w[i]];
       if (v === me) myC++;
       else if (v === opp) opC++;
-      else empty++;
+      else { empty++; emptyIdx = w[i]; }
     }
     if (myC === 4) return 100000;
     if (opC === 4) return -100000;
-    if (myC === 3 && empty === 1) return 55;
+    if (myC === 3 && empty === 1) return isPlayable(b, emptyIdx) ? 90 : 60;
     if (myC === 2 && empty === 2) return 8;
-    if (opC === 3 && empty === 1) return -80;
-    if (opC === 2 && empty === 2) return -10;
+    if (opC === 3 && empty === 1) return isPlayable(b, emptyIdx) ? -98 : -65;
+    if (opC === 2 && empty === 2) return -9;
     return 0;
   }
 
@@ -117,7 +144,7 @@
       var r = dropRow(b, c);
       if (r < 0) continue;
       b[r * COLS + c] = p;
-      var w = winner(b);
+      var w = winAt(b, r, c);
       b[r * COLS + c] = null;
       if (w && w.player === p) return c;
     }
@@ -136,25 +163,24 @@
     var cols = validCols(b);
     if (!cols.length) return { col: -1, row: -1, score: 0, nodes: 0, ms: 0, depth: depth, pruned: prune };
     if (cols.length === 1) {
-      return { col: cols[0], row: dropRow(b, cols[0]), score: 0, nodes: 0, ms: 0, depth: depth, pruned: prune };
+      return { col: cols[0], row: dropRow(b, cols[0]), score: 0, nodes: 1, ms: 0, depth: depth, pruned: prune };
     }
 
     // Take immediate win or block immediately on every level except beginner
     if (randomize < 0.6) {
       var winCol = immediateCol(b, me);
       if (winCol >= 0) {
-        return { col: winCol, row: dropRow(b, winCol), score: 100000, nodes: 0, ms: Math.round((now() - t0) * 100) / 100, depth: depth, pruned: prune };
+        return { col: winCol, row: dropRow(b, winCol), score: 100000, nodes: 1, ms: Math.round((now() - t0) * 100) / 100, depth: depth, pruned: prune };
       }
       var blockCol = immediateCol(b, other(me));
       if (blockCol >= 0) {
-        return { col: blockCol, row: dropRow(b, blockCol), score: 90000, nodes: 0, ms: Math.round((now() - t0) * 100) / 100, depth: depth, pruned: prune };
+        return { col: blockCol, row: dropRow(b, blockCol), score: 90000, nodes: 1, ms: Math.round((now() - t0) * 100) / 100, depth: depth, pruned: prune };
       }
     }
 
-    function negamax(player, d, alpha, beta, ply) {
+    function negamax(player, d, alpha, beta, ply, lastR, lastC) {
       nodes++;
-      var w = winner(b);
-      if (w) return w.player === player ? 100000 - ply : -100000 + ply;
+      if (lastR >= 0 && winAt(b, lastR, lastC)) return -100000 + ply;
       var moves = validCols(b);
       if (!moves.length) return 0;
       if (d <= 0) return evaluate(b, player);
@@ -163,7 +189,7 @@
         var c = moves[i];
         var r = dropRow(b, c);
         b[r * COLS + c] = player;
-        var sc = -negamax(other(player), d - 1, prune ? -beta : -Infinity, prune ? -alpha : Infinity, ply + 1);
+        var sc = -negamax(other(player), d - 1, prune ? -beta : -Infinity, prune ? -alpha : Infinity, ply + 1, r, c);
         b[r * COLS + c] = null;
         if (sc > best) best = sc;
         if (prune) {
@@ -180,7 +206,8 @@
       var c = cols[i];
       var r = dropRow(b, c);
       b[r * COLS + c] = me;
-      var sc = -negamax(other(me), depth - 1, -Infinity, Infinity, 1);
+      var rootAlpha = prune && bestScore > -Infinity ? bestScore - 1 : -Infinity;
+      var sc = -negamax(other(me), depth - 1, -Infinity, prune ? -rootAlpha : Infinity, 1, r, c);
       b[r * COLS + c] = null;
       if (sc > bestScore) {
         bestScore = sc;

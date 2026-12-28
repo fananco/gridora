@@ -20,7 +20,7 @@
     ["mortal-kombat", "مورتال كومبات", "🥊", 1]
   ];
 
-  function gameUrl(id) { return "./games/" + encodeURIComponent(id) + ".html?embed=1"; }
+  function gameUrl(id) { return "./games/" + encodeURIComponent(id) + ".html?embed=1&v=p11"; }
 
   var activeOverlay = null;
 
