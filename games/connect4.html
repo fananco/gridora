@@ -5,102 +5,250 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1119">
 <title>أربعة في صف</title>
+<link rel="stylesheet" href="../css/fonts.css">
 <style>
   *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
   html,body{min-height:100%}
   body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;color:#efe9dc;
     background:radial-gradient(ellipse at 30% 0%,#1d2b3f 0,#0c1119 55%,#05070b 100%);
     display:flex;align-items:center;justify-content:center;padding:12px;overflow-x:hidden}
+  html[data-embed="1"] #gridora-back{display:none!important}
   .panel{width:min(96vw,470px);text-align:center;
     background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff1f;
-    border-radius:18px;padding:16px;box-shadow:0 20px 50px #0008}
+    border-radius:20px;padding:16px;box-shadow:0 24px 60px #000a;backdrop-filter:blur(8px)}
+  .top{display:flex;align-items:center;justify-content:center;position:relative}
   h1{font-size:24px;color:#ffd166}
+  .snd{position:absolute;left:0;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;
+    border-radius:50%;display:grid;place-items:center;font-size:16px}
   .sub{opacity:.66;font-size:12px;margin:2px 0 8px}
-  .ai{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
-    color:#bff6ea;background:rgba(127,214,196,.13);border:1px solid #7fd6c488;
-    border-radius:999px;padding:3px 10px;margin-bottom:10px}
   button,select{font:inherit;color:#efe9dc;background:#ffffff12;border:1px solid #ffffff2a;
     border-radius:10px;padding:8px 10px;cursor:pointer;transition:.15s}
   select option{color:#111}
-  button:hover{background:#ffffff22}
-  button:active{transform:scale(.97)}
+  button:hover:not(:disabled){background:#ffffff22}
+  button:active:not(:disabled){transform:scale(.96)}
+  button:focus-visible,select:focus-visible{outline:2px solid #7fd6c4;outline-offset:2px}
   .gold{background:linear-gradient(#e8c04a,#b98d2b);color:#1b1305;font-weight:800;border:0}
-  .row{display:flex;gap:8px;margin:8px 0}
+  .row{display:flex;gap:7px;margin:8px 0}
   .row>*{flex:1;min-width:0}
-  .stat{display:flex;gap:8px;margin:8px 0}
-  .stat div{flex:1;background:#00000040;border-radius:10px;padding:6px 4px;font-size:11px}
+  .stat{display:flex;gap:8px;margin:8px 0 6px}
+  .stat div{flex:1;background:#00000040;border:1.5px solid transparent;border-radius:12px;padding:6px 4px;font-size:11px;transition:.2s}
+  .stat div.active-r{border-color:#e63946;box-shadow:0 0 14px #e6394644;background:#e6394618}
+  .stat div.active-y{border-color:#ffd166;box-shadow:0 0 14px #ffd16644;background:#ffd16618}
   .stat b{display:block;font-size:17px;color:#ffd166}
-  .board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:10px;margin:10px 0;
-    background:#17325c;border:2px solid #3c69a8;border-radius:14px;direction:ltr;
-    box-shadow:inset 0 8px 18px #0006,0 14px 30px #0006}
-  .cell{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:#0b1424;
-    box-shadow:inset 0 3px 8px #000a;cursor:pointer;position:relative;transition:transform .12s,background .18s}
-  .cell:hover{transform:translateY(-1px)}
-  .cell.r{background:radial-gradient(circle at 35% 30%,#ff9a8b,#e63946 62%,#8f1b24)}
-  .cell.y{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd166 62%,#b78413)}
-  .cell.win{box-shadow:0 0 0 3px #7fd6c4,0 0 18px #7fd6c4cc}
-  .msg{margin:6px 0 4px;padding:9px;border-radius:10px;background:#00000040;font-weight:700;min-height:40px;font-size:14px}
-  .search{font-size:10.5px;opacity:.65;line-height:1.6}
-  .search b{color:#7fd6c4}
+  .stat .rd b{color:#ff7b82}
+  .tray{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:0 12px;height:28px;direction:ltr;margin-top:4px}
+  .tray span{display:flex;align-items:center;justify-content:center}
+  .tray i{width:20px;height:20px;border-radius:50%;opacity:0;transform:translateY(-4px);transition:.14s;display:block}
+  .tray span.on i{opacity:.95;transform:translateY(0)}
+  .tray span.on.r i{background:radial-gradient(circle at 35% 30%,#ff9a8b,#e63946 65%,#8f1b24);box-shadow:0 0 10px #e63946aa}
+  .tray span.on.y i{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd166 65%,#b78413);box-shadow:0 0 10px #ffd166aa}
+  .board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:10px;margin:0 0 10px;
+    background:linear-gradient(180deg,#204882,#142e57);border:2px solid #4e82c9;border-radius:16px;direction:ltr;
+    box-shadow:inset 0 8px 18px #0007,0 16px 34px #0008;overflow:hidden;position:relative}
+  .cell{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:#0a1322;
+    box-shadow:inset 0 4px 10px #000c,0 1px 0 #ffffff1a;cursor:pointer;position:relative;overflow:visible}
+  .cell.col-hi{background:#112340}
+  .cell.full{cursor:not-allowed}
+  .disc{position:absolute;inset:0;border-radius:50%;pointer-events:none;display:block}
+  .disc.r{background:radial-gradient(circle at 33% 28%,#ffaba0,#e63946 60%,#871720);box-shadow:inset 0 -3px 6px #0005,0 2px 6px #0006}
+  .disc.y{background:radial-gradient(circle at 33% 28%,#fff5bf,#ffd166 60%,#ad7b0f);box-shadow:inset 0 -3px 6px #0004,0 2px 6px #0006}
+  .disc.drop{animation:c4drop var(--dur,.38s) cubic-bezier(.34,1.28,.64,1) forwards}
+  @keyframes c4drop{0%{transform:translateY(var(--dy,-260px))}72%{transform:translateY(4px)}86%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+  .cell.last .disc::after{content:"";position:absolute;inset:24%;border-radius:50%;border:2.5px solid #ffffffcc;box-shadow:0 0 8px #fff8}
+  .cell.win .disc{box-shadow:0 0 0 3px #7fd6c4,0 0 22px #7fd6c4ee;animation:wp .7s ease-in-out infinite alternate}
+  @keyframes wp{from{transform:scale(1)}to{transform:scale(1.08)}}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+  .msg{margin:6px 0 4px;padding:9px;border-radius:12px;background:#00000048;border:1px solid #ffffff12;
+    font-weight:800;min-height:40px;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .hint{font-size:10.5px;opacity:.58;margin-top:3px}
   .back{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;
     border-radius:20px;border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;
     text-decoration:none;font-weight:800;font-size:12.5px}
 </style>
 </head>
 <body>
+<canvas id="fx"></canvas>
 <div class="panel">
-  <h1>🔴🟡 أربعة في صف</h1>
-  <div class="sub">وصّل 4 أقراص ورا بعض قبل الكمبيوتر</div>
-  <div class="ai">🧠 Negamax + Alpha-Beta • يعمل بدون نت</div>
+  <div class="top">
+    <h1>🔴🟡 أربعة في صف</h1>
+    <button type="button" class="snd" id="snd" aria-label="كتم أو تشغيل الصوت">🔊</button>
+  </div>
+  <div class="sub">وصّل 4 أقراص متتالية أفقياً أو رأسياً أو مائلاً</div>
 
   <div class="row">
+    <select id="mode" aria-label="الوضع">
+      <option value="cpu" selected>ضد الكمبيوتر</option>
+      <option value="pvp">ضد صاحبك</option>
+    </select>
     <select id="lv" aria-label="الصعوبة">
       <option value="easy">سهل</option>
       <option value="medium">متوسط</option>
       <option value="hard" selected>صعب</option>
       <option value="impossible">خبير</option>
     </select>
-    <button class="gold" id="n">جولة جديدة</button>
+    <select id="first" aria-label="البداية">
+      <option value="R" selected>أبدأ أنا (أحمر)</option>
+      <option value="Y">يبدأ الكمبيوتر</option>
+    </select>
   </div>
 
   <div class="stat">
-    <div><b id="sw">0</b>فوز</div>
+    <div id="pr" class="rd"><b id="sw">0</b><span id="lblR">فوز</span></div>
     <div><b id="sd">0</b>تعادل</div>
-    <div><b id="sl">0</b>خسارة</div>
+    <div id="py"><b id="sl">0</b><span id="lblY">خسارة</span></div>
   </div>
 
+  <div class="tray" id="tray"></div>
   <div class="board" id="b"></div>
   <div class="msg" id="m">دورك (الأحمر)</div>
-  <div class="search" id="srch">اختار أي عمود للبدء</div>
+  <div class="row" style="margin-top:8px">
+    <button id="undo">↩ تراجع</button>
+    <button class="gold" id="n">جولة جديدة</button>
+  </div>
+  <div class="hint">اضغط على أي عمود أو استخدم أرقام 1–7 أو الأسهم + Enter</div>
   <a class="back" id="gridora-back" href="../?place=arcade">🏙️ العودة للمحل</a>
 </div>
 
-<script src="../js/ai/games-ai.js?v=p9a"></script>
+<script src="../js/ai/games-ai.js?v=p11"></script>
 <script>
 (function () {
+  if (window.parent !== window || /[?&]embed=1/.test(location.search)) {
+    document.documentElement.dataset.embed = "1";
+  }
   var C4 = window.GRAI && window.GRAI.games && window.GRAI.games.connect4;
   var $ = function (i) { return document.getElementById(i); };
-  var board, turn = "R", done = false, sc = { w: 0, d: 0, l: 0 }, winSet = new Set();
 
-  function draw() {
-    var el = $("b");
-    el.innerHTML = "";
-    for (var i = 0; i < board.length; i++) {
-      var col = i % C4.COLS;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("aria-label", "عمود " + (col + 1));
-      var v = board[i];
-      btn.className = "cell" + (v === "R" ? " r" : v === "Y" ? " y" : "") + (winSet.has(i) ? " win" : "");
-      (function (c) { btn.onclick = function () { play(c); }; })(col);
-      el.appendChild(btn);
+  var ac = null, muted = false;
+  try { muted = localStorage.getItem("gr-c4-mute") === "1"; } catch (e) {}
+  function syncMute() { $("snd").textContent = muted ? "🔇" : "🔊"; }
+  syncMute();
+  function tone(f, d, t, v) {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === "suspended") ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = t || "triangle"; o.frequency.setValueAtTime(f, ac.currentTime);
+      g.gain.setValueAtTime(v || 0.09, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (d || 0.1));
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (d || 0.1));
+    } catch (e) {}
+  }
+  function sfxDrop(r) {
+    tone(190 + (5 - r) * 18, 0.09, "triangle", 0.12);
+    setTimeout(function () { tone(130 + (5 - r) * 12, 0.07, "sine", 0.07); }, 180);
+  }
+  function sfxWin() { [523, 659, 784, 1046].forEach(function (f, i) { setTimeout(function () { tone(f, 0.16, "triangle", 0.11); }, i * 85); }); }
+  $("snd").onclick = function () { muted = !muted; try { localStorage.setItem("gr-c4-mute", muted ? "1" : "0"); } catch (e) {} syncMute(); tone(420, 0.06); };
+
+  var fxc = $("fx"), fxx = fxc.getContext("2d"), parts = [];
+  function fxResize() {
+    var d = Math.min(2, devicePixelRatio || 1);
+    fxc.width = innerWidth * d; fxc.height = innerHeight * d;
+    fxx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener("resize", fxResize); fxResize();
+  function confetti(col) {
+    var cols = [col, "#ffd166", "#7fd6c4", "#fff"];
+    for (var i = 0; i < 48; i++) {
+      parts.push({ x: innerWidth / 2, y: innerHeight * 0.4, vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 8 - 2,
+        r: Math.random() * 5 + 3, c: cols[i % cols.length], life: 1 });
     }
+    if (parts.length <= 48) requestAnimationFrame(fxLoop);
+  }
+  function fxLoop() {
+    fxx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(function (p) { return p.life > 0.02; });
+    parts.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life -= 0.017;
+      fxx.globalAlpha = p.life; fxx.fillStyle = p.c;
+      fxx.fillRect(p.x, p.y, p.r, p.r * 0.7);
+    });
+    fxx.globalAlpha = 1;
+    if (parts.length) requestAnimationFrame(fxLoop);
+  }
+
+  var board, turn = "R", done = false, mode = "cpu", hoverCol = 3, lastIdx = -1, aiTimer = null;
+  var hist = [], winSet = new Set();
+  var sc = { w: 0, d: 0, l: 0 };
+  try { var saved = JSON.parse(localStorage.getItem("gr-c4-score") || "null"); if (saved && typeof saved.w === "number") sc = saved; } catch (e) {}
+  function saveSc() { try { localStorage.setItem("gr-c4-score", JSON.stringify(sc)); } catch (e) {} }
+
+  var slots = [], traySlots = [];
+  (function buildDOM() {
+    var tr = $("tray"), el = $("b");
+    for (var c = 0; c < C4.COLS; c++) {
+      var sp = document.createElement("span");
+      sp.innerHTML = "<i></i>";
+      tr.appendChild(sp);
+      traySlots.push(sp);
+    }
+    for (var i = 0; i < C4.ROWS * C4.COLS; i++) {
+      (function (col) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cell";
+        btn.setAttribute("aria-label", "عمود " + (col + 1));
+        btn.onmouseenter = function () { setHover(col); };
+        btn.onfocus = function () { setHover(col); };
+        btn.onclick = function () { play(col); };
+        el.appendChild(btn);
+        slots.push(btn);
+      })(i % C4.COLS);
+    }
+  })();
+
+  function setHover(c) {
+    hoverCol = c;
+    updateTrayAndHighlight();
+  }
+
+  function updateTrayAndHighlight() {
+    var showPreview = !done && (mode === "pvp" || turn === "R");
+    for (var c = 0; c < C4.COLS; c++) {
+      var full = !!board && !!board[c];
+      traySlots[c].className = (showPreview && c === hoverCol && !full) ? ("on " + turn.toLowerCase()) : "";
+    }
+    for (var i = 0; i < slots.length; i++) {
+      var col = i % C4.COLS;
+      slots[i].classList.toggle("col-hi", showPreview && col === hoverCol && !(board && board[col]));
+      slots[i].classList.toggle("full", !!(board && board[col]));
+    }
+  }
+
+  function updateBoard(dropIdx, dropRow) {
+    for (var i = 0; i < board.length; i++) {
+      var btn = slots[i], v = board[i];
+      btn.classList.toggle("win", winSet.has(i));
+      btn.classList.toggle("last", i === lastIdx);
+      if (!v) {
+        if (btn.firstChild) btn.innerHTML = "";
+      } else if (i === dropIdx || !btn.firstChild || btn.firstChild.getAttribute("data-v") !== v) {
+        var d = document.createElement("span");
+        d.setAttribute("data-v", v);
+        d.className = "disc " + v.toLowerCase() + (i === dropIdx ? " drop" : "");
+        if (i === dropIdx) {
+          d.style.setProperty("--dy", -((dropRow + 1.2) * 58) + "px");
+          d.style.setProperty("--dur", (0.22 + dropRow * 0.055) + "s");
+        }
+        btn.innerHTML = "";
+        btn.appendChild(d);
+      }
+    }
+    $("pr").className = "rd" + (!done && turn === "R" ? " active-r" : "");
+    $("py").className = !done && turn === "Y" ? "active-y" : "";
+    updateTrayAndHighlight();
   }
 
   function upd() {
     $("sw").textContent = sc.w;
     $("sd").textContent = sc.d;
     $("sl").textContent = sc.l;
+    $("lblR").textContent = mode === "pvp" ? "أحمر" : "فوز";
+    $("lblY").textContent = mode === "pvp" ? "أصفر" : "خسارة";
+    $("lv").style.display = mode === "pvp" ? "none" : "";
+    $("first").style.display = mode === "pvp" ? "none" : "";
+    $("undo").disabled = !hist.length || (mode === "cpu" && turn === "Y" && !done);
   }
 
   function finishCheck() {
@@ -108,63 +256,132 @@
     if (w) {
       done = true;
       winSet = new Set(w.cells);
-      draw();
-      if (w.player === "R") {
+      updateBoard(-1, 0);
+      if (mode === "pvp") {
+        if (w.player === "R") sc.w++; else sc.l++;
+        $("m").textContent = (w.player === "R" ? "الأحمر" : "الأصفر") + " كسب! 🎉";
+        sfxWin(); confetti(w.player === "R" ? "#e63946" : "#ffd166");
+      } else if (w.player === "R") {
         sc.w++;
-        $("m").textContent = "كسبت! 🎉";
+        $("m").textContent = "مبروك، كسبت! 🎉";
+        sfxWin(); confetti("#e63946");
         try { if (window.parent && window.parent !== window) window.parent.postMessage({ gridoraWin: 1 }, "*"); } catch (e) {}
       } else {
         sc.l++;
-        $("m").textContent = "الكمبيوتر كسب 😅";
+        $("m").textContent = "الكمبيوتر كسب! 😅";
+        tone(220, 0.25, "sawtooth", 0.08);
       }
-      upd();
+      saveSc(); upd();
       return true;
     }
     if (C4.isFull(board)) {
       done = true;
       sc.d++;
-      $("m").textContent = "تعادل 🤝";
-      upd();
+      $("m").textContent = "تعادل! 🤝";
+      tone(320, 0.14, "triangle", 0.08);
+      saveSc(); upd();
       return true;
     }
     return false;
   }
 
   function play(col) {
-    if (done || turn !== "R") return;
+    if (done) return;
+    if (mode === "cpu" && turn !== "R") return;
     var r = C4.dropRow(board, col);
     if (r < 0) return;
-    board[r * C4.COLS + col] = "R";
-    draw();
+    var idx = r * C4.COLS + col;
+    hist.push({ idx: idx, turn: turn });
+    board[idx] = turn;
+    lastIdx = idx;
+    hoverCol = col;
+    sfxDrop(r);
+    updateBoard(idx, r);
     if (finishCheck()) return;
-    turn = "Y";
-    $("m").textContent = "الكمبيوتر بيفكر…";
-    setTimeout(cpuMove, 140);
+    turn = turn === "R" ? "Y" : "R";
+    upd();
+    updateTrayAndHighlight();
+    $("pr").className = "rd" + (turn === "R" ? " active-r" : "");
+    $("py").className = turn === "Y" ? "active-y" : "";
+    if (mode === "cpu") {
+      $("m").textContent = "الكمبيوتر بيفكر…";
+      clearTimeout(aiTimer);
+      aiTimer = setTimeout(cpuMove, 180);
+    } else {
+      $("m").textContent = turn === "R" ? "دور الأحمر" : "دور الأصفر";
+    }
   }
 
   function cpuMove() {
-    if (done) return;
+    if (done || mode !== "cpu" || turn !== "Y") return;
     var res = C4.bestMove(board, "Y", { level: $("lv").value });
     if (res.col < 0 || res.row < 0) return;
-    board[res.row * C4.COLS + res.col] = "Y";
+    var idx = res.row * C4.COLS + res.col;
+    hist.push({ idx: idx, turn: "Y" });
+    board[idx] = "Y";
+    lastIdx = idx;
     turn = "R";
-    draw();
-    $("srch").innerHTML = "آخر نقلة: <b>" + res.nodes + "</b> عقدة · <b>" + res.ms + "</b> مللي ثانية · عمق " + res.depth + " · alpha-beta شغال";
+    sfxDrop(res.row);
+    updateBoard(idx, res.row);
     if (!finishCheck()) $("m").textContent = "دورك (الأحمر)";
+    upd();
+  }
+
+  function undo() {
+    clearTimeout(aiTimer); aiTimer = null;
+    if (!hist.length) return;
+    var steps = mode === "cpu" ? Math.min(done && turn === "R" ? 2 : (turn === "Y" ? 1 : 2), hist.length) : 1;
+    for (var i = 0; i < steps; i++) {
+      var h = hist.pop();
+      board[h.idx] = null;
+      turn = h.turn;
+    }
+    done = false;
+    winSet = new Set();
+    lastIdx = hist.length ? hist[hist.length - 1].idx : -1;
+    updateBoard(-1, 0);
+    $("m").textContent = mode === "pvp" ? (turn === "R" ? "دور الأحمر" : "دور الأصفر") : "دورك (الأحمر)";
+    if (mode === "cpu" && turn === "Y") {
+      $("m").textContent = "الكمبيوتر بيفكر…";
+      aiTimer = setTimeout(cpuMove, 220);
+    }
+    upd();
   }
 
   function start() {
+    clearTimeout(aiTimer); aiTimer = null;
+    mode = $("mode").value;
     board = C4.createBoard();
-    turn = "R";
-    done = false;
+    turn = mode === "cpu" ? $("first").value : "R";
+    done = false; hist = []; lastIdx = -1;
     winSet = new Set();
-    draw();
-    $("m").textContent = "دورك (الأحمر)";
-    $("srch").textContent = "اختار أي عمود للبدء";
+    updateBoard(-1, 0);
+    upd();
+    if (mode === "cpu" && turn === "Y") {
+      $("m").textContent = "الكمبيوتر بيبدأ…";
+      aiTimer = setTimeout(cpuMove, 260);
+    } else {
+      $("m").textContent = mode === "pvp" ? "دور الأحمر" : "دورك (الأحمر)";
+    }
   }
 
+  document.addEventListener("keydown", function (e) {
+    if (e.key >= "1" && e.key <= "7") { play(parseInt(e.key, 10) - 1); return; }
+    if (e.key === "ArrowLeft") { e.preventDefault(); setHover((hoverCol + C4.COLS - 1) % C4.COLS); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); setHover((hoverCol + 1) % C4.COLS); }
+    else if (e.key === "Enter" || e.key === " ") {
+      if (e.target.tagName === "BUTTON" || e.target.tagName === "SELECT") return;
+      e.preventDefault();
+      if (done) start(); else play(hoverCol);
+    } else if (e.key.toLowerCase() === "m") { $("snd").click(); }
+    else if (e.key.toLowerCase() === "z" && (e.ctrlKey || e.metaKey)) { undo(); }
+  });
+
   $("n").onclick = start;
+  $("undo").onclick = undo;
   $("lv").onchange = start;
+  $("mode").onchange = start;
+  $("first").onchange = start;
   start();
 })();
 </script>

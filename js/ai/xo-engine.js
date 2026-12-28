@@ -89,18 +89,49 @@
     var b = board.slice();
     var cells = empties(b);
     if (!cells.length) return { move: -1, score: 0, nodes: 0, ms: 0, depth: depth, pruned: prune };
-    if (cells.length === 1) return { move: cells[0], score: 0, nodes: 0, ms: 0, depth: depth, pruned: prune };
+    if (cells.length === 1) {
+      b[cells[0]] = me;
+      var lastW = winAt(b, cells[0]);
+      b[cells[0]] = null;
+      return { move: cells[0], score: lastW ? 1000 : 0, nodes: 1, ms: 0, depth: depth, pruned: prune };
+    }
 
     // an immediate win / block is taken on every level except the beginner one
     var win = immediate(b, me);
     var forced = win != null ? win : immediate(b, other(me));
     if (forced != null && randomize < 0.65) {
-      return { move: forced, score: 0, nodes: 0, ms: Math.round((now() - t0) * 100) / 100, depth: depth, pruned: prune };
+      return { move: forced, score: win != null ? 1000 : 0, nodes: 1, ms: Math.round((now() - t0) * 100) / 100, depth: depth, pruned: prune };
+    }
+
+    function evalPos(bb, player) {
+      var opp = other(player);
+      var sc = 0;
+      if (bb[4] === player) sc += 4;
+      else if (bb[4] === opp) sc -= 4;
+      var corners = [0, 2, 6, 8];
+      for (var ci = 0; ci < 4; ci++) {
+        if (bb[corners[ci]] === player) sc += 2;
+        else if (bb[corners[ci]] === opp) sc -= 2;
+      }
+      for (var li = 0; li < LINES.length; li++) {
+        var l = LINES[li];
+        var my = 0, op = 0;
+        for (var k = 0; k < 3; k++) {
+          if (bb[l[k]] === player) my++;
+          else if (bb[l[k]] === opp) op++;
+        }
+        if (my && op) continue;
+        if (my === 2) sc += 12;
+        else if (my === 1) sc += 2;
+        else if (op === 2) sc -= 15;
+        else if (op === 1) sc -= 2;
+      }
+      return sc;
     }
 
     function negamax(bb, player, d, alpha, beta, ply) {
       nodes++;
-      if (d <= 0) return 0;
+      if (d <= 0) return evalPos(bb, player);
       var cs = empties(bb);
       if (!cs.length) return 0;
       var best = -Infinity;

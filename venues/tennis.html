@@ -270,15 +270,15 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   A.sprite = sprite;
 
   /* ---------- input ---------- */
-  var IN = { left: false, right: false, up: false, down: false, a: false, b: false, c: false, start: false, menu: false };
+  var IN = { left: false, right: false, up: false, down: false, a: false, b: false, c: false, start: false, menu: false, mute: false };
   var EDGE = {};
   var input = A.input = {
     s: IN,
-    set: function (k, v) { if (k in IN) { if (v && !IN[k]) EDGE[k] = true; IN[k] = v; } },
+    set: function (k, v) { if (k === 'mute') { if (v) toggleMute(); return; } if (k in IN) { if (v && !IN[k]) EDGE[k] = true; IN[k] = v; } },
     down: function (k) { return !!IN[k]; },
     hit: function (k) { return !!EDGE[k]; },
-    endFrame: function () { EDGE = {}; },
-    clear: function () { for (var k in IN) IN[k] = false; EDGE = {}; }
+    endFrame: function () { EDGE = {}; ptr.tap = false; },
+    clear: function () { for (var k in IN) IN[k] = false; EDGE = {}; ptr.down = false; ptr.tap = false; }
   };
   var KEYMAP = {
     ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down',
@@ -315,6 +315,10 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var mb = document.createElement('button');
     mb.className = 'mbtn'; mb.dataset.k = 'menu'; mb.textContent = 'II';
     padEl.appendChild(mb);
+    var sb = document.createElement('button');
+    sb.className = 'mbtn' + (muted ? ' on' : ''); sb.dataset.k = 'mute'; sb.textContent = muted ? 'OFF' : 'SFX';
+    sb.addEventListener('pointerdown', function (e) { e.stopPropagation(); e.preventDefault(); audioUnlock(); toggleMute(); sb.classList.toggle('on', muted); sb.textContent = muted ? 'OFF' : 'SFX'; });
+    padEl.appendChild(sb);
     var cl = document.createElement('div'); cl.className = 'cluster btns';
     keys.filter(function (k) { return k === 'a' || k === 'b' || k === 'c'; }).forEach(function (k) {
       var b = document.createElement('button');
@@ -339,8 +343,8 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var k = keyAt(e.clientX, e.clientY);
     var prev = pointers.get(e.pointerId);
     if (prev === k) return;
-    if (prev) input.set(prev, false);
-    if (k) { input.set(k, true); if (navigator.vibrate) { try { navigator.vibrate(6); } catch (err) { } } }
+    if (prev) { input.set(prev, false); btnEls.forEach(function (b) { if (b.dataset.k === prev) b.classList.remove('on'); }); }
+    if (k && k !== 'mute') { input.set(k, true); btnEls.forEach(function (b) { if (b.dataset.k === k) b.classList.add('on'); }); if (navigator.vibrate) { try { navigator.vibrate(6); } catch (err) { } } }
     pointers.set(e.pointerId, k);
   }
   padEl.addEventListener('pointerdown', function (e) {
@@ -351,7 +355,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   padEl.addEventListener('pointermove', function (e) { if (pointers.has(e.pointerId)) { e.preventDefault(); padPress(e); } });
   function padUp(e) {
     var prev = pointers.get(e.pointerId);
-    if (prev) input.set(prev, false);
+    if (prev) { input.set(prev, false); btnEls.forEach(function (b) { if (b.dataset.k === prev) b.classList.remove('on'); }); }
     pointers.delete(e.pointerId);
   }
   padEl.addEventListener('pointerup', padUp);
@@ -359,13 +363,13 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   padEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* canvas pointer (drag control) */
-  var ptr = A.pointer = { x: 0, y: 0, down: false, active: false };
+  var ptr = A.pointer = { x: 0, y: 0, down: false, active: false, tap: false };
   function toLogical(e) {
     var r = canvas.getBoundingClientRect();
     ptr.x = (e.clientX - r.left) / r.width * W;
     ptr.y = (e.clientY - r.top) / r.height * H;
   }
-  canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); audioUnlock(); toLogical(e); ptr.down = true; ptr.active = true; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } });
+  canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); audioUnlock(); toLogical(e); ptr.down = true; ptr.tap = true; ptr.active = true; try { canvas.setPointerCapture(e.pointerId); } catch (err) { } });
   canvas.addEventListener('pointermove', function (e) { toLogical(e); if (ptr.down) ptr.active = true; });
   canvas.addEventListener('pointerup', function (e) { toLogical(e); ptr.down = false; });
   canvas.addEventListener('pointercancel', function () { ptr.down = false; });
@@ -793,7 +797,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     G.rally = 0;
     G.msg = '';
     G.ball.bounces = 0;
-    G.com.plan = -1; G.com.delay = 0;
+    G.com.plan = -1; G.com.delay = 0; G.com.short = false; G.com.lu = 0.78;
     G.you.x = 0; G.you.u = -0.78;
     G.com.x = 0; G.com.u = 0.78;
     G.you.swing = 0; G.com.swing = 0;
@@ -806,10 +810,10 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   }
 
   function serve() {
-    var b = G.ball, T = 0.95;
+    var b = G.ball, T = 0.92;
     var sgn = G.serveWho === 'you' ? 1 : -1;
-    var tx = clamp((Math.random() * 1.4 - 0.7), -0.62, 0.62);
-    var tu = sgn * (0.55 + Math.random() * 0.18);
+    var tx = clamp((Math.random() * 1.2 - 0.6), -0.58, 0.58);
+    var tu = sgn * (0.20 + Math.random() * 0.28);
     var from = b.u;
     b.vx = (tx - b.x) / T; b.vu = (tu - from) / T;
     b.vh = (0.5 * 2.6 * T * T - b.h) / T;
@@ -824,8 +828,9 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var off = clamp((b.x - pl.x) / 0.24, -1, 1);
     var tx, tu, T;
     if (who === 'you') {
-      var away = (G.com.x > 0 ? -1 : 1);
-      tx = clamp(-off * 0.75 + away * 0.72, -0.95, 0.95);
+      var aim = (A.input.down('right') ? 1 : 0) - (A.input.down('left') ? 1 : 0);
+      var away = aim !== 0 ? aim : (G.com.x > 0 ? -1 : 1);
+      tx = clamp(-off * 0.5 + away * 0.72, -0.95, 0.95);
       tu = power ? 0.90 : 0.84;
       T = (power ? 0.56 : 0.74);
     } else {
@@ -848,7 +853,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     var tc = (0 - b.u) / b.vu;
     if (tc > 0 && tc < T) {
       var hn = b.h + b.vh * tc - 0.5 * 2.6 * tc * tc;
-      if (hn < 0.18) b.vh = (0.18 - b.h + 0.5 * 2.6 * tc * tc) / tc;
+      if (hn < 0.18) { b.vh = (0.18 - b.h + 0.5 * 2.6 * tc * tc) / tc; b.vu *= 0.94; }
     }
     G.lastHit = who;
     G.rally++;
@@ -874,7 +879,10 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     if (why === 'net') G.msg = 'NET! ' + G.msg;
     if (why === 'out') G.msg = 'OUT! ' + G.msg;
     /* game? */
-    if ((G.pYou >= 4 && G.pYou - G.pCom >= 2)) { G.phase = 'won'; G.pointT = 0; addScore(250 * G.stage); A.sfx.clear(); }
+    if ((G.pYou >= 4 && G.pYou - G.pCom >= 2)) {
+      G.phase = 'won'; G.pointT = 0; addScore(250 * G.stage); A.sfx.clear();
+      try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'tennis', score: G.score, level: G.stage }, '*'); } catch (e) {}
+    }
     else if ((G.pCom >= 4 && G.pCom - G.pYou >= 2)) { G.phase = 'lost'; G.pointT = 0; A.store.set('tennis.best', G.best); }
   }
 
@@ -890,11 +898,19 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
       G.titleT++;
       if (A.input.hit('up') && G.selLevel < maxLevel()) { G.selLevel++; A.sfx.blip(700, 0.05); }
       if (A.input.hit('down') && G.selLevel > 1) { G.selLevel--; A.sfx.blip(500, 0.05); }
-      if ((A.input.hit('a') || A.input.hit('start')) && G.titleT > 12) startGame();
+      if ((A.input.hit('a') || A.input.hit('start') || A.pointer.tap) && G.titleT > 12) startGame();
       return;
     }
     if (G.mode === 'pause') {
       if (A.input.hit('up') || A.input.hit('down')) { G.pauseSel = 1 - G.pauseSel; A.sfx.blip(500, 0.04); }
+      if (A.pointer.tap) {
+        if (A.pointer.y > 138 && A.pointer.y < 164) G.pauseSel = 1;
+        else G.pauseSel = 0;
+        if (G.pauseSel === 0) G.mode = 'play';
+        else { G.mode = 'title'; G.titleT = 0; G.selLevel = maxLevel(); A.store.set('tennis.best', G.best); }
+        A.sfx.blip(700, 0.05);
+        return;
+      }
       if (A.input.hit('a') || A.input.hit('start')) {
         if (G.pauseSel === 0) G.mode = 'play';
         else { G.mode = 'title'; G.titleT = 0; G.selLevel = maxLevel(); A.store.set('tennis.best', G.best); }
@@ -905,7 +921,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     }
     if (G.mode === 'clear') {
       G.clearT += dt;
-      if (G.clearT > 0.7 && (A.input.hit('a') || A.input.hit('start') || A.pointer.down || G.clearT > 5)) {
+      if (G.clearT > 0.7 && (A.input.hit('a') || A.input.hit('start') || A.pointer.tap || G.clearT > 5)) {
         G.stage++;
         G.pYou = 0; G.pCom = 0;
         G.server = G.server === 'you' ? 'com' : 'you';
@@ -917,7 +933,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
     }
     if (G.mode === 'over') {
       G.pointT += dt;
-      if (G.pointT > 0.8 && (A.input.hit('a') || A.input.hit('start'))) { G.mode = 'title'; G.titleT = 0; G.selLevel = maxLevel(); }
+      if (G.pointT > 0.8 && (A.input.hit('a') || A.input.hit('start') || A.pointer.tap)) { G.mode = 'title'; G.titleT = 0; G.selLevel = maxLevel(); }
       return;
     }
     if (G.mode !== 'play') return;
@@ -972,7 +988,7 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
       G.serveT += dt;
       if (G.serveWho === 'you') {
         b.x = y.x * 0.55; b.u = y.u + 0.08; b.h = 0.34 + Math.sin(G.t * 0.2) * 0.02;
-        if (A.input.hit('a') || A.input.hit('start') || A.pointer.down) { serve(); }
+        if (A.input.hit('a') || A.input.hit('start') || A.pointer.tap) { serve(); }
       } else {
         b.x = ai.x * 0.55; b.u = ai.u - 0.08; b.h = 0.34;
         if (G.serveT > 0.9) serve();
@@ -996,17 +1012,17 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
         b.h = 0;
         if (b.vh < 0) {
           b.vh = -b.vh * 0.7;
+          b.bounces = (b.bounces || 0) + 1;
+          if (b.bounces >= 2) {
+            point(G.lastHit, '');
+            return;
+          }
           if (Math.abs(b.x) > 1.04 || Math.abs(b.u) > 1.05) {
             point(G.lastHit === 'you' ? 'com' : 'you', 'out');
             return;
           }
-          b.bounces = (b.bounces || 0) + 1;
           A.sfx.bounce();
           A.fx.burst(sx(b.x, b.u), sy(b.u), 4, '#00a800', 30);
-          if (b.bounces >= 2) {
-            point(G.lastHit === 'you' ? 'com' : 'you', '');
-            return;
-          }
         }
       }
       if (Math.abs(b.u) > 1.26 || Math.abs(b.x) > 1.45) {
@@ -1085,14 +1101,16 @@ var __grBackToCity=function(){if(window.parent!==window){try{window.parent.postM
   function drawBall() {
     var b = G.ball;
     var gx = sx(b.x, b.u), gy = sy(b.u);
-    var hgt = b.h * 78 * (hw(b.u) / CAM.hwNear);
+    var sc = hw(b.u) / CAM.hwNear;
+    var hgt = b.h * 78 * sc;
     var by = gy - hgt;
+    var r = Math.max(1, Math.round(1.4 + sc * 1.4));
     ctx.globalAlpha = 0.35;
-    rect(gx - 2, gy - 1, 5, 2, '#000');
+    rect(gx - r, gy - 1, r * 2 + 1, 2, '#000');
     ctx.globalAlpha = 1;
-    rect(gx - 1, by - 2, 3, 4, '#fcfcfc');
-    rect(gx - 1, by - 2, 3, 1, '#fce0a8');
-    rect(gx, by - 1, 1, 2, '#f8b800');
+    rect(gx - r, by - r, r * 2, r * 2, '#fcfcfc');
+    rect(gx - r, by - r, r * 2, 1, '#fce0a8');
+    rect(gx - Math.max(0, r - 1), by - Math.max(0, r - 1), Math.max(1, r), Math.max(1, r), '#f8b800');
   }
 
   function drawHud() {

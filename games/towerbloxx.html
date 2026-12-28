@@ -118,6 +118,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 </style>
 <style>/* Keep the return link clear of the gameplay counters. */
 @media (max-width: 720px){.hud{top:43px}}
+html[data-embed="1"] #gridora-back{display:none!important}
+html[data-embed="1"] .hud{top:8px!important}
 </style>
 </head>
 <body>
@@ -352,6 +354,11 @@ var SHOP = [
   { id:'skin-gold', icon:'🏆', name:'سكين دهبي', desc:'برج دهبي بلمعة.', price:150, type:'skin', skin:'gold' },
   { id:'skin-classic', icon:'🏢', name:'كلاسيك', desc:'اللون الأصلي.', price:0, type:'skin', skin:'classic' }
 ];
+function hasSkin(id){
+  if(id === 'classic') return true;
+  if(!Array.isArray(wallet.owned.skins)) wallet.owned.skins = ['classic'].concat(wallet.owned.skin && wallet.owned.skin !== 'classic' ? [wallet.owned.skin] : []);
+  return wallet.owned.skins.indexOf(id) >= 0;
+}
 function ownedState(it){
   if(it.type === 'skin') return wallet.owned.skin === it.skin;
   if(it.id === 'lives') return wallet.owned.lives > 0;
@@ -362,10 +369,11 @@ function renderShop(){
   var box = $('shopList'); box.innerHTML = '';
   SHOP.forEach(function(it){
     var owned = ownedState(it);
+    var unlocked = it.type === 'skin' && hasSkin(it.skin);
     var el = document.createElement('div'); el.className = 'item';
     var label, disabled = false;
     if(it.type === 'skin'){
-      if(owned){ label = 'مختار'; disabled = true; } else if(it.price === 0){ label = 'تختاري'; } else { label = it.price + ' 🪙'; disabled = wallet.coins < it.price; }
+      if(owned){ label = 'مختار'; disabled = true; } else if(unlocked || it.price === 0){ label = 'تختاري'; } else { label = it.price + ' 🪙'; disabled = wallet.coins < it.price; }
     } else {
       label = it.price + ' 🪙'; disabled = wallet.coins < it.price;
     }
@@ -382,8 +390,10 @@ function renderShop(){
 }
 function buy(it){
   if(it.type === 'skin'){
-    if(it.price > 0 && wallet.owned.skin !== it.skin && wallet.coins >= it.price){
+    if(!hasSkin(it.skin)){
+      if(wallet.coins < it.price) return;
       wallet.coins -= it.price;
+      wallet.owned.skins.push(it.skin);
     }
     wallet.owned.skin = it.skin;
     Sound.coin(); toast('اتغير السكين');
@@ -402,9 +412,9 @@ function buy(it){
 
 /* ================= game ================= */
 var SKINS = {
-  classic:{ top:'#63dcff', body:'#1f7fa4', win:'#ffe9a8', edge:'#9ceaff' },
-  neon:   { top:'#ff7fdf', body:'#a0217c', win:'#ffe6fb', edge:'#ffb3ee' },
-  gold:   { top:'#ffd970', body:'#a97a12', win:'#fff7cf', edge:'#ffe9a6' }
+  classic:{ top:'#63dcff', body:'#1f7fa4', dark:'#114257', win:'#ffe9a8', edge:'#9ceaff', roof:'#2c92b8' },
+  neon:   { top:'#ff7fdf', body:'#a0217c', dark:'#520d3f', win:'#ffe6fb', edge:'#ffb3ee', roof:'#c93ba1' },
+  gold:   { top:'#ffd970', body:'#b08012', dark:'#5c4106', win:'#fff7cf', edge:'#ffe9a6', roof:'#d9a223' }
 };
 var BUILDINGS = [
   { top:'#8fe6ff', body:'#1f5f7a', dark:'#123443', edge:'#a8ecff', win:'#ffe9a8', roof:'#2b7c9b' },
@@ -413,7 +423,11 @@ var BUILDINGS = [
   { top:'#a8ffd8', body:'#1f6b52', dark:'#10382c', edge:'#c2ffe8', win:'#fff0b0', roof:'#2a8a68' },
   { top:'#ffb6c8', body:'#8a2f4a', dark:'#4a1626', edge:'#ffd0dd', win:'#ffe9a8', roof:'#a83c5c' }
 ];
-function palFor(i){ return BUILDINGS[((i % BUILDINGS.length) + BUILDINGS.length) % BUILDINGS.length]; }
+function palFor(i){
+  var sk = wallet && wallet.owned && wallet.owned.skin;
+  if(sk && sk !== 'classic' && SKINS[sk]) return SKINS[sk];
+  return BUILDINGS[((i % BUILDINGS.length) + BUILDINGS.length) % BUILDINGS.length];
+}
 function targetFloors(b){ return 8 + b; }
 var STAGES = [
   { min:0, name:'بداية البناء', tag:'سهل' },
@@ -427,7 +441,7 @@ function stageFor(floor){
   return out;
 }
 function blockW(floor){ return clamp(Game.BW * (1 - floor * 0.045), Game.BW * 0.44, Game.BW); }
-function baseOmega(){ return (wallet.owned.calm > 0 ? 0.82 : 1.0) * (1.02 + (Game.building - 1) * 0.16); }
+function baseOmega(){ return (Game.calmActive ? 0.80 : 1.0) * (1.02 + (Game.building - 1) * 0.16); }
 function mixHex(a, b, t){
   function hx(c){ return [parseInt(c.slice(1,3),16), parseInt(c.slice(3,5),16), parseInt(c.slice(5,7),16)]; }
   var A = hx(a), B = hx(b);
@@ -442,7 +456,7 @@ var Game = {
   gust:0, gustT:9, gustWarn:false, gustDir:1, swayAmp:1, stageName:'بداية البناء', stageTag:'سهل',
   camY:0, camTarget:0, pivotX:180, phase:0, omega:1.35, armLen:120,
   ropeY:0, sway:0, shake:0, flash:0, usedLife:false, collapse:null,
-  msg:null, msgT:0
+  msg:null, msgT:0, lives:3, calmActive:false, collapseTimer:null
 };
 
 function layout(){
@@ -476,6 +490,7 @@ function topSurfaceScreenY(){
 }
 
 function resetRun(){
+  if(Game.collapseTimer){ clearTimeout(Game.collapseTimer); Game.collapseTimer = null; }
   layout();
   Game.blocks = []; Game.falling = null; Game.particles = []; Game.floats = [];
   Game.score = 0; Game.floor = 0; Game.level = 1; Game.combo = 0; Game.coinsRun = 0;
@@ -484,6 +499,9 @@ function resetRun(){
   Game.usedLife = false; Game.collapse = null; Game.shake = 0; Game.flash = 0;
   Game.building = 1; Game.floors = 0; Game.target = targetFloors(1); Game.skyline = [];
   Game.pending = 0; Game.celebrate = 0; Game.gust = 0; Game.gustT = 9; Game.gustWarn = false; Game.swayAmp = 1;
+  Game.lives = 3;
+  Game.calmActive = wallet.owned.calm > 0;
+  if(Game.calmActive){ wallet.owned.calm = Math.max(0, wallet.owned.calm - 1); saveWallet(); }
   Game.omega = baseOmega();
   Game.pivotX = VW / 2;
   Game.blocks.push({ x: VW / 2, w: Game.BW * 1.35, base: true, pal: 0 });
@@ -510,10 +528,14 @@ function startGame(){
   toast('دوسي في أي مكان عشان تنزّلي البلوك');
 }
 
+function craneX(){
+  var raw = Game.pivotX + Math.sin(Game.phase) * Game.armLen * Game.swayAmp;
+  return clamp(raw, VW * 0.16, VW * 0.84);
+}
 function drop(){
   if(Game.state !== 'playing' || Game.falling || Game.collapse || Game.pending > 0) return;
-  var hx = Game.pivotX + Math.sin(Game.phase) * Game.armLen * Game.swayAmp;
-  Game.falling = { x: hx, y: Game.craneY + 30, vy: 60, w: blockW(Game.floors), rot: 0 };
+  var hx = craneX();
+  Game.falling = { x: hx, y: Game.craneY + 18, vy: 60, w: blockW(Game.floors), rot: 0 };
   Sound.drop();
 }
 
@@ -531,11 +553,23 @@ function addFloat(x, y, text, col){
 
 function placeBlock(fx, bw){
   var n = Game.blocks.length;
-  var tc = topCenter();
+  var sup = Game.blocks[n - 1];
+  var tc = sup ? sup.x : VW / 2;
+  var supW = sup ? sup.w : Game.BW * 1.35;
   var dx = fx - tc;
-  var tol = (n === 1 ? Game.BW * 1.35 : bw) * 0.5 + bw * 0.22;
+  var tol = supW * 0.58;
 
   if(Math.abs(dx) > tol){
+    Game.lives = Math.max(0, Game.lives - 1);
+    Game.combo = 0;
+    Game.shake = 10;
+    spawnSparks(fx, topSurfaceScreenY(), 18, '#ff7b82');
+    Sound.fail();
+    if(Game.lives > 0){
+      toast('فاتك البلوك! متبقي ' + '❤️'.repeat(Game.lives));
+      updateHUD();
+      return;
+    }
     collapse(fx, 'طاح من البرج');
     return;
   }
@@ -588,6 +622,7 @@ function completeBuilding(){
   spawnSparks(topCenter(), sy, 46, '#ffd166');
   spawnSparks(topCenter(), sy, 20, '#9fe8ff');
   addFloat(topCenter(), sy - 34, 'عمارة خلصت! +' + bonus, '#ffd166');
+  try { if (window.parent && window.parent !== window) window.parent.postMessage({ gridoraWin: 1 }, '*'); } catch (_) {}
   toast('عمارة ' + Game.building + ' خلصت · +' + bonus);
   Game.celebrate = 1.8;
   Game.pending = 1.9;
@@ -598,8 +633,11 @@ function completeBuilding(){
 
 function nextBuilding(){
   Game.building++;
+  Game.level = Game.building;
   Game.blocks = [{ x: VW / 2, w: Game.BW * 1.35, base: true, pal: Game.building }];
+  Game.floor = 0;
   Game.floors = 0;
+  Game.lives = 3;
   Game.target = targetFloors(Game.building);
   Game.camY = 0; Game.camTarget = 0; Game.pivotX = VW / 2; Game.phase = 0;
   Game.falling = null; Game.combo = 0; Game.gust = 0; Game.gustT = 8; Game.gustWarn = false;
@@ -617,7 +655,8 @@ function collapse(atX, why){
   for(var i = 0; i < 40; i++){
     Game.particles.push({ x: atX + rnd(-30, 30), y: topSurfaceScreenY(), vx: rnd(-220, 220), vy: rnd(-320, -60), life: rnd(0.5, 1.1), max: 1.1, col: '#9fb3c8', r: rnd(2, 5) });
   }
-  setTimeout(function(){ endRun(why); }, 700);
+  if(Game.collapseTimer) clearTimeout(Game.collapseTimer);
+  Game.collapseTimer = setTimeout(function(){ Game.collapseTimer = null; endRun(why); }, 700);
 }
 
 function endRun(why){
@@ -661,8 +700,11 @@ function continueRun(){
   // trim the tower back to a stable core
   while(Game.blocks.length > 1 && Math.abs(topCenter() - Game.blocks[0].x) > Game.BW * 0.45){ Game.blocks.pop(); }
   Game.floor = Game.blocks.length - 1;
+  Game.floors = Game.floor;
+  Game.lives = 1;
   Game.combo = 0; Game.collapse = null; Game.state = 'playing';
   Game.camY = Game.camTarget = camTarget(Game.blocks.length);
+  updateHUD();
   showScreen(null);
   toast('رجعتِ من جديد ❤️');
 }
@@ -731,6 +773,7 @@ function update(dt, t){
       if(Game.falling) Game.falling.x += Game.gustDir * 95 * dt;
     }
     Game.phase += Game.omega * dt;
+    Game.sway = Math.sin(performance.now() * 0.0014) * Math.min(18, Math.max(0, Game.floors - 2) * 1.6);
     var tx = topCenter();
     Game.pivotX = lerp(Game.pivotX, clamp(tx, VW * 0.30, VW * 0.70), 1 - Math.pow(0.0004, dt));
 
@@ -819,13 +862,14 @@ function drawSky(){
       }
     }
   }
-  // finished buildings from this run: her skyline grows
-  for(var k = 0; k < Game.skyline.length; k++){
-    var sb = Game.skyline[k];
+  // finished buildings from this run: her skyline grows (wrapped neatly within 5 slots)
+  var skyShow = Game.skyline.slice(-5);
+  for(var k = 0; k < skyShow.length; k++){
+    var sb = skyShow[k];
     var p = palFor(sb.pal);
     var sw = VW * 0.17;
     var sh = 46 + Math.min(150, sb.floors * 11);
-    var sx = VW * 0.06 + k * (VW * 0.19);
+    var sx = VW * 0.04 + k * (VW * 0.19);
     ctx.fillStyle = p.dark;
     ctx.fillRect(sx, base - sh, sw, sh);
     ctx.fillStyle = p.roof;
@@ -947,8 +991,8 @@ function drawTower(){
     var b = Game.blocks[i];
     var y = Game.groundY - (i + 1) * Game.BH + Game.camY;
     if(y > VH + 60 || y < -Game.BH - 60) continue;
-    var ox = 0, oy = 0;
-    if(ct > 0 && i > 0){ ox = (i % 5 - 2) * ct * 26; oy = ct * ct * (26 + (i % 3) * 22); }
+    var ox = i > 0 ? Game.sway * (i / Math.max(1, n)) : 0, oy = 0;
+    if(ct > 0 && i > 0){ ox += (i % 5 - 2) * ct * 26; oy = ct * ct * (26 + (i % 3) * 22); }
     drawBlock(b.x + ox, y + oy, b.w, Game.BH, palFor(b.pal == null ? 0 : b.pal), i === 0, false);
   }
 }
@@ -966,7 +1010,7 @@ function drawCrane(){
   roundRect(VW * 0.14, beamY - 5, VW * 0.72, 10, 5); ctx.fill();
   ctx.strokeStyle = 'rgba(140,235,255,.45)'; ctx.lineWidth = 1; ctx.stroke();
 
-  var hx = Game.pivotX + Math.sin(Game.phase) * Game.armLen * Game.swayAmp;
+  var hx = craneX();
   var tx = topCenter();
   // cable
   ctx.strokeStyle = 'rgba(200,235,255,.75)'; ctx.lineWidth = 1.6;
@@ -978,7 +1022,7 @@ function drawCrane(){
   ctx.strokeStyle = '#bfefff'; ctx.lineWidth = 2.4;
   ctx.beginPath(); ctx.arc(hx, cy + 12, 6, 0.2, Math.PI - 0.2, false); ctx.stroke();
 
-  if(Game.state === 'playing' && !Game.falling && !Game.collapse){
+  if(Game.state === 'playing' && !Game.falling && !Game.collapse && Game.pending <= 0){
     drawBlock(hx, cy + 18, blockW(Game.floors), Game.BH, palFor(Game.building), false, true);
     // aim guide
     var surf = topSurfaceScreenY();
@@ -1031,7 +1075,7 @@ function syncTextOverlays(){
   var mt = (Game.msgT > 0 && Game.msg) ? Game.msg : '';
   if(m.textContent !== mt) m.textContent = mt;
   var mo = mt ? '1' : '0'; if(m.style.opacity !== mo) m.style.opacity = mo;
-  var ft = 'طابق ' + Game.floor;
+  var ft = 'طابق ' + Game.floor + ' · ' + '❤️'.repeat(Math.max(0, Game.lives));
   if(f.textContent !== ft) f.textContent = ft;
   var fd = (Game.state === 'playing') ? 'block' : 'none';
   if(f.style.display !== fd) f.style.display = fd;
@@ -1070,8 +1114,9 @@ function loop(now){
 /* ================= input & wiring ================= */
 cv.addEventListener('pointerdown', function(e){ e.preventDefault(); Sound.init(); drop(); }, { passive:false });
 window.addEventListener('keydown', function(e){
-  if(e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter'){ e.preventDefault(); Sound.init(); if(Game.state === 'playing') drop(); else if(Game.state === 'start') startGame(); }
+  if(e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter'){ e.preventDefault(); Sound.init(); if(Game.state === 'playing') drop(); else if(Game.state === 'start' || Game.state === 'over') startGame(); }
   if(e.code === 'KeyP' || e.code === 'Escape'){ if(Game.state === 'playing') pauseGame(); else if(Game.state === 'paused') resumeGame(); }
+  if(e.code === 'KeyM'){ $('bSound').click(); }
 });
 document.addEventListener('visibilitychange', function(){ if(document.hidden) pauseGame(); });
 
@@ -1110,6 +1155,7 @@ requestAnimationFrame(loop);
 <script>
 /* Gridora — زر الرجوع لمحل الألعاب */
 (function(){
+  if (window.parent !== window || /[?&]embed=1/.test(location.search)) { document.documentElement.dataset.embed = "1"; return; }
   if (window.__gridoraBack) return; window.__gridoraBack = 1;
   function mount(){
     if (document.getElementById("gridora-back")) return;

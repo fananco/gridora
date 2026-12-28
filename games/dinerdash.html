@@ -86,7 +86,7 @@ var TXT = {
 
 /* ---------- css ---------- */
 var CSS = [
-'.dd-root{--accent:#ffb02e;--accent2:#ff4d6d;--ink:#f4f7ff;--dim:#93a0bd;font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Cairo",sans-serif;background:radial-gradient(120% 90% at 50% -10%,#1b2340 0%,#0d1224 55%,#070a14 100%);color:var(--ink);position:relative;overflow:hidden;direction:rtl;-webkit-tap-highlight-color:transparent;user-select:none;box-sizing:border-box;padding:10px 10px 12px;}',
+'.dd-root{--accent:#ffb02e;--accent2:#ff4d6d;--ink:#fff6e8;--dim:#c4b39b;font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Cairo",sans-serif;background:radial-gradient(120% 90% at 50% -10%,#332138 0%,#1a1324 55%,#0b0812 100%);color:var(--ink);position:relative;overflow:hidden;direction:rtl;-webkit-tap-highlight-color:transparent;user-select:none;box-sizing:border-box;padding:10px 10px 12px;}',
 '.dd-root *{box-sizing:border-box;}',
 '.dd-stage{direction:ltr;}.dd-over,.dd-card,.dd-shop{direction:rtl;}.dd-ctl{direction:ltr;}.dd-chips{direction:rtl;}',
 '.dd-stage{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#131a30,#0a0f1d);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06),inset 0 0 60px rgba(255,176,46,.05);}',
@@ -201,7 +201,7 @@ function build(root) {
   el.coins = hud.querySelector('#dd-coins'); el.lives = hud.querySelector('#dd-lives');
   el.bpause.onclick = function () { AU.on(); if (mode === 'play' && !paused) doPause(); else if (mode === 'play' && paused) doResume(); };
   el.bsound.onclick = function () { AU.on(); AU.muted = !AU.muted; sset('diner:mute', AU.muted ? '1' : '0'); el.bsound.textContent = AU.muted ? '🔇' : '🔊'; if (!AU.muted) AU.tap(); };
-  el.brestart.onclick = function () { AU.on(); doPause(); };
+  el.brestart.onclick = function () { AU.on(); if (mode === 'play' || mode === 'over') startRun(); else doPause(); };
   el.bsound.textContent = AU.muted ? '🔇' : '🔊';
 }
 
@@ -253,7 +253,8 @@ function placeTables() {
 function slotQueue(c, idx) {
   var q = L.queue, gap = Math.min(58, (q.w - 60) / 6);
   c.qx = q.x + q.w - 68 - idx * gap; c.qy = q.y + q.h * 0.52;
-  if (!c.moving) { c.x = c.qx; c.y = c.qy; }
+  c.tx = c.qx; c.ty = c.qy;
+  c.moving = Math.hypot(c.x - c.tx, c.y - c.ty) > 3;
 }
 
 /* ---------- state ---------- */
@@ -274,7 +275,7 @@ function newGame() {
   G = {
     score: 0, levelMoney: 0, level: 0, levelGoal: 0, cfg: null,
     lives: 3 + (up.life || 0), livesMax: 3 + (up.life || 0),
-    tables: [], queue: [], orders: [], pass: [], particles: [], floats: [],
+    tables: [], queue: [], leaving: [], orders: [], pass: [], particles: [], floats: [],
     combo: 0, comboT: 0, spawnT: 1.6, t: 0, levelDone: false, over: false, shake: 0,
     coinsRun: 0, served: 0, angry: 0, carry: null, cooking: null, cookLeft: 0, cookTotal: 1,
     wr: { x: 0, y: 0, queue: [], walk: 0, face: 1, hold: 0 },
@@ -286,9 +287,9 @@ function newGame() {
 function startLevel(i) {
   var cfg = levelCfg(i);
   G.level = i; G.cfg = cfg; G.levelGoal = cfg.goal; G.levelMoney = 0;
-  G.levelDone = false; G.queue = []; G.orders = []; G.pass = [];
+  G.levelDone = false; G.queue = []; G.leaving = []; G.orders = []; G.pass = [];
   G.tables = [];
-  for (var k = 0; k < cfg.tables; k++) G.tables.push({ i: k, x: 0, y: 0, r: 30, state: 'empty', customer: null, order: null, eatT: 0, prog: 0 });
+  for (var k = 0; k < cfg.tables; k++) G.tables.push({ i: k, x: 0, y: 0, r: 30, state: 'empty', customer: null, order: null, eatT: 0, prog: 0, pending: false });
   G.spawnT = 1.8;
   G.wr.x = L.home.x; G.wr.y = L.home.y; G.wr.queue = [];
   placeTables();
@@ -312,13 +313,21 @@ function spawnCustomer() {
     skin: ['#f0c9a4', '#d9a678', '#a9714a', '#7d4f34'][Math.floor(Math.random() * 4)],
     table: null, bob: Math.random() * 6, happy: 0
   };
-  G.queue.push(c); slotQueue(c, G.queue.length - 1);
+  G.queue.push(c);
   c.x = L.door.x + 40; c.y = L.door.y;
+  slotQueue(c, G.queue.length - 1);
+  c.moving = true;
 }
 
 /* ---------- waitress actions ---------- */
 function wrGo(x, y, run, hold) { G.wr.queue.push({ x: x, y: y, run: run || null, hold: hold || 0, t: 0 }); }
-function wrReset() { G.wr.queue = []; }
+function wrReset() {
+  G.wr.queue = [];
+  if (G) {
+    for (var i = 0; i < G.queue.length; i++) G.queue[i].queued = false;
+    for (var j = 0; j < G.tables.length; j++) G.tables[j].pending = false;
+  }
+}
 function updateWr(dt) {
   var w = G.wr, q = w.queue;
   if (!q.length) { w.walk *= 0.86; return; }
@@ -340,18 +349,24 @@ function seat(c) {
   wrReset(); c.queued = true;
   wrGo(c.qx, c.qy + 16, function () {
     c.queued = false;
+    if (c.state !== 'queue' || t.state !== 'empty') return;
     removeFromQueue(c);
     c.state = 'seated'; c.table = t; c.moving = true;
     t.state = 'filling'; t.customer = c;
     c.tx = t.x; c.ty = t.y + t.r * 0.8;
-    wrGo(t.x, t.y + t.r + 16, function () { t.state = 'ordering'; AU.seat(); });
+    wrGo(t.x, t.y + t.r + 16, function () {
+      if (t.state === 'filling' && t.customer === c) { t.state = 'ordering'; AU.seat(); }
+    });
   });
 }
 
 function takeOrder(t) {
-  if (t.state !== 'ordering') return;
-  var c = t.customer;
+  if (t.state !== 'ordering' || t.pending || !t.customer) return;
+  t.pending = true;
   wrGo(t.x, t.y + t.r + 16, function () {
+    t.pending = false;
+    if (!t.customer || t.state !== 'ordering') return;
+    var c = t.customer;
     t.state = 'waiting'; t.order = c.dish;
     G.orders.push({ table: t, dish: c.dish });
     AU.order(); addFloat(t.x, t.y - t.r - 10, DISHES[c.dish].name, '#ffd166');
@@ -359,17 +374,27 @@ function takeOrder(t) {
 }
 
 function tapTable(t) {
-  var c = t.customer;
   if (t.state === 'ordering') { takeOrder(t); return; }
   if (t.state === 'waiting') {
+    if (G.carry && G.carry.table === t) {
+      if (t.pending) return;
+      t.pending = true;
+      wrGo(t.x, t.y + t.r + 16, function () { t.pending = false; serveDone(t, G.carry ? G.carry.dish : t.order); });
+      return;
+    }
+    if (G.carry) { toast('وصّلي الطبق اللي في إيدك الأول'); return; }
     var idx = -1;
     for (var i = 0; i < G.pass.length; i++) if (G.pass[i].table === t) idx = i;
     if (idx >= 0) {
-      var dish = G.pass[idx].dish;
+      if (t.pending) return;
+      t.pending = true;
       wrGo(L.pass.x + L.pass.w * 0.5, L.pass.y + L.pass.h - 4, function () {
-        for (var k = 0; k < G.pass.length; k++) if (G.pass[k].table === t) { G.pass.splice(k, 1); break; }
-        G.carry = dish;
-        wrGo(t.x, t.y + t.r + 16, function () { serveDone(t, dish); });
+        var found = -1;
+        for (var k = 0; k < G.pass.length; k++) if (G.pass[k].table === t) { found = k; break; }
+        if (found < 0 || !t.customer) { t.pending = false; return; }
+        var dish = G.pass.splice(found, 1)[0].dish;
+        G.carry = { table: t, dish: dish };
+        wrGo(t.x, t.y + t.r + 16, function () { t.pending = false; serveDone(t, dish); });
       });
       return;
     }
@@ -383,8 +408,12 @@ function tapTable(t) {
     return;
   }
   if (t.state === 'bill') {
+    if (t.pending) return;
+    t.pending = true;
     wrGo(t.x, t.y + t.r + 16, function () {
-      AU.coin(); G.combo++; G.comboT = 3.2; G.coinsRun += 2; W.addCoins(2);
+      t.pending = false;
+      if (t.state !== 'bill') return;
+      AU.coin(); G.combo++; G.comboT = 3.6; G.coinsRun += 2; W.addCoins(2);
       addFloat(t.x, t.y - t.r - 12, '+2', '#ffd166');
       burst(t.x, t.y - t.r, '#ffd166', 10);
       t.state = 'dirty'; t.customer = null; syncHud();
@@ -392,26 +421,35 @@ function tapTable(t) {
     return;
   }
   if (t.state === 'dirty') {
-    wrGo(t.x, t.y + t.r + 16, null, 0.55);
-    G.wr.queue[0].run = function () {
+    if (t.pending) return;
+    t.pending = true;
+    wrGo(t.x, t.y + t.r + 16);
+    wrGo(t.x, t.y + t.r + 16, function () {
+      t.pending = false;
+      if (t.state !== 'dirty') return;
       t.state = 'empty'; t.order = null; AU.tap();
       burst(t.x, t.y, '#9fe8ff', 8);
-    };
+    }, 0.55);
     return;
   }
   if (t.state === 'empty') { toast('الترابيزة فاضية'); return; }
 }
 
 function serveDone(t, dish) {
+  G.carry = null;
+  if (!t || !t.customer || t.state !== 'waiting') {
+    if (t && t.state === 'waiting') { t.state = 'dirty'; t.order = null; }
+    return;
+  }
   var price = DISHES[dish].price;
-  var frac = t.customer ? Math.max(0, t.customer.pat / t.customer.patMax) : 0.5;
+  var frac = Math.max(0, t.customer.pat / t.customer.patMax);
   var tip = Math.round(price * 0.65 * frac);
   var mult = 1 + Math.min(0.8, G.combo * 0.08);
   var money = Math.round((price + tip) * mult);
   G.score += money; G.levelMoney += money; W.addTotal(money); W.setBest(G.score);
   var cRun = Math.max(1, Math.round(money / 7));
   G.coinsRun += cRun; W.addCoins(cRun);
-  G.served++; G.carry = null; t.state = "eating"; t.eatT = 2.5; t.customer.state = 'eating'; t.customer.happy = 1;
+  G.served++; t.state = "eating"; t.eatT = 2.5; t.customer.state = 'eating'; t.customer.happy = 1;
   AU.serve();
   addFloat(t.x, t.y - t.r - 10, '+' + money, '#8ef0a0');
   if (tip > price * 0.4) addFloat(t.x + 6, t.y - t.r - 26, 'بقشيش!', '#ffd166');
@@ -437,9 +475,17 @@ function tapStove() {
 
 function angryLeave(c) {
   G.angry++; G.combo = 0; G.shake = 1; AU.angry();
-  if (c.table) { c.table.state = 'dirty'; c.table.customer = null; c.table.order = null; }
+  if (c.table) {
+    var tb = c.table;
+    tb.state = 'dirty'; tb.customer = null; tb.order = null; tb.pending = false;
+    for (var i = G.orders.length - 1; i >= 0; i--) if (G.orders[i].table === tb) G.orders.splice(i, 1);
+    for (var j = G.pass.length - 1; j >= 0; j--) if (G.pass[j].table === tb) G.pass.splice(j, 1);
+    if (G.cooking && G.cooking.table === tb) G.cooking = null;
+    if (G.carry && G.carry.table === tb) G.carry = null;
+  }
   removeFromQueue(c);
-  c.state = 'leaving'; c.moving = true; c.tx = L.door.x + 30; c.ty = L.door.y;
+  c.state = 'leaving'; c.moving = true; c.tx = L.door.x + 36; c.ty = L.door.y;
+  G.leaving.push(c);
   addFloat(c.x, c.y - 24, '😡', '#ff4d6d');
   G.lives--; syncHud();
   if (G.lives <= 0) gameOver();
@@ -490,7 +536,7 @@ function tick(dt) {
     if (G.cookLeft <= 0) {
       var tb = G.cooking.table, dh = G.cooking.dish;
       G.pass.push({ table: tb, dish: dh, t: 0 });
-      if (G.pass.length > 4) G.pass.shift();
+      if (G.pass.length > 6) G.pass.shift();
       burst(L.pass.x + L.pass.w * 0.5, L.pass.y + L.pass.h * 0.5, '#ffd166', 8);
       AU.tone(880, 0.1, 'triangle', 0.08);
       G.cooking = null;
@@ -499,6 +545,10 @@ function tick(dt) {
   updateWr(dt);
 
   for (i = G.queue.length - 1; i >= 0; i--) { moveCustomer(G.queue[i], dt); }
+  for (i = G.leaving.length - 1; i >= 0; i--) {
+    var lv = G.leaving[i]; moveCustomer(lv, dt);
+    if (!lv.moving) G.leaving.splice(i, 1);
+  }
   for (i = 0; i < G.tables.length; i++) { if (G.tables[i].customer) moveCustomer(G.tables[i].customer, dt); }
 
   for (i = G.particles.length - 1; i >= 0; i--) {
@@ -576,9 +626,11 @@ function doPause() {
     '<div class="dd-sub">' + TXT.level + ' ' + (G.level + 1) + ' · ' + Math.round(G.levelMoney) + '/' + G.levelGoal + '</div>' + statHtml() +
     '<div class="dd-row"><button class="dd-btn" id="dd-res">' + TXT.resume + '</button>' +
     '<button class="dd-btn ghost" id="dd-shopb">' + TXT.shop + '</button></div>' +
-    '<div class="dd-row" style="margin-top:10px"><button class="dd-btn ghost" id="dd-home">' + TXT.home + '</button></div></div>';
+    '<div class="dd-row" style="margin-top:10px"><button class="dd-btn ghost" id="dd-rest">' + TXT.again + '</button>' +
+    '<button class="dd-btn ghost" id="dd-home">' + TXT.home + '</button></div></div>';
   el.over.querySelector('#dd-res').onclick = function () { AU.on(); doResume(); };
   el.over.querySelector('#dd-shopb').onclick = function () { AU.tap(); showShop(); };
+  el.over.querySelector('#dd-rest').onclick = function () { AU.on(); startRun(); };
   el.over.querySelector('#dd-home').onclick = function () { AU.tap(); showStart(); };
 }
 
@@ -589,6 +641,7 @@ function levelWin() {
   var bonus = 5 + Math.floor(G.level / 2);
   G.coinsRun += bonus; W.addCoins(bonus);
   W.setBest(G.score); W.addTotal(0);
+  try { if (window.parent !== window) window.parent.postMessage({ gridoraWin: 1, game: 'dinerdash', score: Math.round(G.score), level: G.level + 1 }, '*'); } catch (e) {}
   AU.level();
   el.over.style.display = 'flex';
   el.over.innerHTML = '<div class="dd-card">' +
@@ -625,7 +678,7 @@ function gameOver() {
 
 function saveProgress() {
   if (!G) return;
-  W.setBest(G.score); G.score = 0;
+  W.setBest(G.score);
   lastHud = '';
 }
 
@@ -766,7 +819,7 @@ function drawIcon(c, kind, x, y, s) {
 function drawPerson(c, p, isWr) {
   var bob = p.moving ? Math.sin(p.bob) * 2 : Math.sin(G.t * 2 + (p.ph || 0)) * 0.9;
   var x = p.x, y = p.y + bob, s = p.scale || 1;
-  c.save(); c.translate(x, y); c.scale(s, s);
+  c.save(); c.translate(x, y); c.scale(isWr ? (p.face || 1) * s : s, s);
   c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(0, 20, 13, 4.5, 0, 0, 6.2832); c.fill();
   var body = isWr ? (G.skin ? G.skin.shirt : '#f2f5ff') : p.shirt;
   var apron = isWr ? (G.skin ? G.skin.apron : '#5b8cff') : null;
@@ -810,7 +863,7 @@ function drawRing(c, x, y, r, frac, col) {
 
 function drawScene(c) {
   var g = c.createLinearGradient(0, 0, 0, VH);
-  g.addColorStop(0, '#1c2545'); g.addColorStop(0.45, '#141c33'); g.addColorStop(1, '#0a0e1c');
+  g.addColorStop(0, '#2a1d32'); g.addColorStop(0.45, '#1d1526'); g.addColorStop(1, '#100c18');
   c.fillStyle = g; c.fillRect(0, 0, VW, VH);
 
   var d = L.dining;
@@ -837,12 +890,18 @@ function drawScene(c) {
     drawIcon(c, cu.dish, cu.x + 20, cu.y - 30, 0.62);
   }
 
+  for (var lv = 0; lv < G.leaving.length; lv++) {
+    var lc = G.leaving[lv];
+    drawPerson(c, { x: lc.x, y: lc.y, shirt: lc.shirt, hair: lc.hair, skinC: lc.skin, moving: true, bob: lc.bob, ph: lv, pat: 0, patMax: 1 });
+  }
+
   var w = G.wr;
-  drawPerson(c, { x: w.x, y: w.y, moving: w.walk > 0.4, bob: w.walk, ph: 3, pat: 1, patMax: 1 }, true);
+  drawPerson(c, { x: w.x, y: w.y, moving: w.walk > 0.4, bob: w.walk, ph: 3, pat: 1, patMax: 1, face: w.face || 1 }, true);
   if (G.carry) {
     var bob = Math.sin(G.t * 8) * 1.2;
-    drawIcon(c, G.carry, w.x, w.y - 22 + bob, 0.8);
-    c.save(); c.fillStyle = 'rgba(255,255,255,.08)'; circle(c, w.x, w.y - 22 + bob, 13); c.fill(); c.restore();
+    c.save(); c.fillStyle = 'rgba(255,209,102,.22)'; circle(c, w.x, w.y - 22 + bob, 14); c.fill();
+    c.strokeStyle = 'rgba(255,209,102,.55)'; c.lineWidth = 1.4; c.stroke(); c.restore();
+    drawIcon(c, G.carry.dish || G.carry, w.x, w.y - 22 + bob, 0.82);
   }
 
   for (var p = 0; p < G.particles.length; p++) {
@@ -864,7 +923,7 @@ function drawScene(c) {
   if (G.combo > 1) {
     c.font = '900 13px "Segoe UI",system-ui,sans-serif'; c.textAlign = 'center';
     c.fillStyle = 'rgba(255,209,102,.92)';
-    c.fillText('كومبو ×' + (1 + Math.min(8, G.combo)).toFixed(0), VW / 2, L.dining.y + 14);
+    c.fillText('كومبو ×' + (1 + Math.min(0.8, G.combo * 0.08)).toFixed(2), VW / 2, L.dining.y + 14);
   }
 }
 
@@ -915,7 +974,7 @@ function drawKitchen(c) {
 
   var p = L.pass;
   c.fillStyle = 'rgba(255,255,255,.04)'; rr(c, p.x, p.y, p.w, p.h, 12); c.fill();
-  var slots = 4, sw = p.w / slots;
+  var slots = Math.max(4, Math.min(6, G.pass.length)), sw = p.w / slots;
   for (var i = 0; i < slots; i++) {
     var sx = p.x + sw * i + sw / 2, sy = p.y + p.h / 2;
     var dish = G.pass[i];
@@ -976,9 +1035,9 @@ function drawTable(c, t) {
     var pulse = 0.5 + 0.5 * Math.sin(G.t * 5);
     c.strokeStyle = 'rgba(255,209,102,' + (0.35 + 0.45 * pulse) + ')'; c.lineWidth = 2.5;
     c.beginPath(); c.ellipse(x, y, r + 6 + pulse * 2, r * 0.44 + 4 + pulse, 0, 0, 6.2832); c.stroke();
-    c.fillStyle = 'rgba(20,26,46,.92)'; rr(c, x - 15, y - r * 0.5 - 52, 30, 22, 8); c.fill();
-    c.strokeStyle = 'rgba(255,209,102,.6)'; c.lineWidth = 1.5; c.stroke();
-    drawIcon(c, t.order, x, y - r * 0.5 - 41, 0.72);
+    c.fillStyle = 'rgba(20,26,46,.94)'; rr(c, x - 16, y - r * 0.5 - 53, 32, 24, 9); c.fill();
+    c.strokeStyle = 'rgba(255,209,102,.75)'; c.lineWidth = 1.5; c.stroke();
+    drawIcon(c, (t.customer && t.customer.dish) || t.order, x, y - r * 0.5 - 41, 0.74);
   } else if (t.state === 'waiting') {
     c.globalAlpha = 0.5;
     drawIcon(c, t.order, x, y - 1, 0.85);
@@ -1031,7 +1090,7 @@ function onDown(e) {
     var t = G.tables[i];
     if (Math.hypot(p.x - t.x, p.y - t.y) < t.r + 26) { tapTable(t); return; }
   }
-  var pp = L.pass, sw = pp.w / 4;
+  var pp = L.pass, slots = Math.max(4, Math.min(6, G.pass.length)), sw = pp.w / slots;
   if (p.x > pp.x && p.x < pp.x + pp.w && p.y > pp.y && p.y < pp.y + pp.h) {
     var idx = Math.floor((p.x - pp.x) / sw);
     if (G.pass[idx]) { tapTable(G.pass[idx].table); return; }
@@ -1044,7 +1103,7 @@ function onDown(e) {
 /* ---------- loop ---------- */
 function drawIdle(c) {
   var g = c.createLinearGradient(0, 0, 0, VH);
-  g.addColorStop(0, '#1c2545'); g.addColorStop(0.45, '#141c33'); g.addColorStop(1, '#0a0e1c');
+  g.addColorStop(0, '#2a1d32'); g.addColorStop(0.45, '#1d1526'); g.addColorStop(1, '#100c18');
   c.fillStyle = g; c.fillRect(0, 0, VW, VH);
 
   var d = L.dining;
@@ -1100,7 +1159,7 @@ function drawIdle(c) {
   var tr = Math.min(VW * 0.1, 32);
   var spots = [[0.28, 0.28], [0.72, 0.28], [0.50, 0.74]];
   for (var t2 = 0; t2 < spots.length; t2++) {
-    drawTable(c, { x: d.x + d.w * spots[t2][0], y: d.y + d.h * spots[t2][1], r: tr });
+    drawTable(c, { i: t2, state: 'empty', x: d.x + d.w * spots[t2][0], y: d.y + d.h * spots[t2][1], r: tr });
   }
 }
 
@@ -1171,6 +1230,7 @@ window.__mountDiner = mount;
 (function(){
   if (window.__gridoraBack) return; window.__gridoraBack = 1;
   function mount(){
+    if (window.parent !== window) return;
     if (document.getElementById("gridora-back")) return;
     var b = document.createElement("a");
     b.id = "gridora-back"; b.href = "../?place=arcade"; b.dir = "rtl";

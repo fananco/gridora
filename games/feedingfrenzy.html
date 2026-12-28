@@ -32,6 +32,7 @@ html,body{
   font-feature-settings:"tnum" 1;
 }
 #app{position:fixed;inset:0;overflow:hidden}
+html[data-embed="1"] #backShop,html[data-embed="1"] #bOverBack{display:none!important}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 
 /* ================= HUD ================= */
@@ -874,11 +875,13 @@ var Game = {
 var BASE_R = 16;
 
 function playerRadius() {
-  return Math.min(BASE_R * 1.75, BASE_R * (1 + (Game.level - 1) * 0.055));
+  var stageProgress = Math.min(1, Game.eaten / Math.max(1, Game.goal));
+  return Math.min(BASE_R * 2.1, BASE_R * (1 + (Game.level - 1) * 0.14 + stageProgress * 0.22));
 }
 
 function resetRun() {
   var boost = wallet.owned.boost > 0 ? 1.15 : 1;
+  if (wallet.owned.boost > 0) { wallet.owned.boost = Math.max(0, wallet.owned.boost - 1); saveWallet(); }
   Game.p = {
     x: VW * 0.5, y: VH * 0.58, vx: 0, vy: 0,
     r: BASE_R, face: 1, faceT: 1, turn: 0, tilt: 0,
@@ -891,7 +894,7 @@ function resetRun() {
   Game.coinsRun = 0; Game.combo = 0; Game.comboT = 0;
   Game.shake = 0; Game.flash = 0; Game.spawnT = 0;
   Game.bankedScore = 0; Game.bankedCoins = 0; Game.newBest = false; Game.dead = false;
-  Game.lives = 3 + (wallet.owned.lives || 0);
+  Game.lives = 3;
   Game.aim.x = Game.p.x; Game.aim.y = Game.p.y; Game.hasAim = false;
   for (var i = 0; i < 13; i++) spawnFish(true);
   refreshHUD();
@@ -1012,7 +1015,7 @@ function eatFish(f) {
     floatText(f.x, cy, '+' + coins, '#ffd166', 12);
   }
 
-  Game.p.r = Math.min(playerRadius() * 1.02, Game.p.r + f.r * 0.055);
+  Game.p.r = Math.min(playerRadius(), Game.p.r + f.r * 0.08);
   Snd.eat(Game.combo - 1);
   Game.p.faceT = f.x < Game.p.x ? -1 : 1;
   refreshHUD();
@@ -1032,6 +1035,7 @@ function hurtPlayer(f) {
   var d = Math.hypot(dx, dy) || 1;
   p.vx = (dx / d) * 320;
   p.vy = (dy / d) * 320;
+  Game.aim.x = p.x; Game.aim.y = p.y; Game.hasAim = false;
   particleBurst(p.x, p.y, '#ff8f6a', 12, 1.2);
   Snd.hurt();
   refreshHUD();
@@ -1049,7 +1053,8 @@ function levelUp() {
   Snd.level();
   ring(Game.p.x, Game.p.y, Game.p.r * 0.7, Game.p.r * 2.6, 'rgba(255,205,165,.40)', 0.36);
   particleBurst(Game.p.x, Game.p.y, '#ffb27a', 18, 1.3);
-  for (var i = 0; i < 4; i++) spawnFish(true);
+  for (var i = 0; i < 4; i++) spawnFish(false);
+  try { if (window.parent && window.parent !== window) window.parent.postMessage({ gridoraWin: 1 }, '*'); } catch (_) {}
   refreshHUD();
 }
 
@@ -1080,15 +1085,18 @@ function update(dt) {
 
   /* --- input target --- */
   var kx = 0, ky = 0;
-  if (Game.keys.ArrowLeft || Game.keys.a) kx -= 1;
-  if (Game.keys.ArrowRight || Game.keys.d) kx += 1;
-  if (Game.keys.ArrowUp || Game.keys.w) ky -= 1;
-  if (Game.keys.ArrowDown || Game.keys.s) ky += 1;
+  if (Game.keys.ArrowLeft || Game.keys.a || Game.keys.A) kx -= 1;
+  if (Game.keys.ArrowRight || Game.keys.d || Game.keys.D) kx += 1;
+  if (Game.keys.ArrowUp || Game.keys.w || Game.keys.W) ky -= 1;
+  if (Game.keys.ArrowDown || Game.keys.s || Game.keys.S) ky += 1;
   if (kx || ky) {
     var kn = Math.hypot(kx, ky) || 1;
     Game.aim.x = p.x + (kx / kn) * 170;
     Game.aim.y = p.y + (ky / kn) * 170;
     Game.hasAim = true;
+    Game.kbAim = true;
+  } else if (Game.kbAim) {
+    Game.aim.x = p.x; Game.aim.y = p.y; Game.kbAim = false;
   }
 
   /* --- player --- */
@@ -1124,7 +1132,8 @@ function update(dt) {
     f.phase += f.phSp * dt;
     f.bob = Math.sin(T * f.bobSp + f.seed) * f.bobA;
 
-    /* steer */
+    /* steer dynamically based on live player radius */
+    f.danger = f.r > p.r * 1.02;
     var ddx = p.x - f.x, ddy = p.y - f.y;
     var dd = Math.hypot(ddx, ddy) || 1;
     if (f.danger && dd < 190 && Game.level >= 2) {
@@ -1154,18 +1163,19 @@ function update(dt) {
       continue;
     }
 
-    /* collision with the player */
+    /* oriented ellipse collision matching elongated species (barracuda/shark) */
     if (!Game.dead && Game.state === 'playing') {
-      var hitD = p.r * 0.95 + f.r * 0.62;
-      if (dd < hitD) {
-        if (f.r < p.r * 0.92) {
+      var rx = f.r * (f.sp.L || 1.2) * 0.72 + p.r * 0.82;
+      var ry = f.r * (f.sp.H || 0.7) * 0.92 + p.r * 0.72;
+      var normD = (ddx * ddx) / (rx * rx) + (ddy * ddy) / (ry * ry);
+      if (normD < 1) {
+        if (f.r < p.r * 0.95) {
           eatFish(f);
           Game.fish.splice(i, 1);
           continue;
         } else if (f.r > p.r * 1.02) {
           hurtPlayer(f);
         } else {
-          /* same size: gentle push apart */
           f.vy += (ddy > 0 ? 1 : -1) * 40 * dt;
         }
       }
@@ -1489,16 +1499,23 @@ var SHOP = [
   { id: 'skin-classic', ico: 'drop', name: 'اللون الأصلي', desc: 'مرجاني دافي.', price: 0, skin: 'classic' }
 ];
 
+function hasSkin(id) {
+  if (id === 'classic') return true;
+  if (!Array.isArray(wallet.owned.skins)) wallet.owned.skins = ['classic'].concat(wallet.owned.skin && wallet.owned.skin !== 'classic' ? [wallet.owned.skin] : []);
+  return wallet.owned.skins.indexOf(id) >= 0;
+}
+
 function renderShop() {
   var box = $('shopList');
   box.innerHTML = '';
   for (var i = 0; i < SHOP.length; i++) {
     (function (it) {
       var owned = it.skin ? wallet.owned.skin === it.skin : false;
+      var unlocked = it.skin ? hasSkin(it.skin) : false;
       var label, disabled = false;
       if (it.skin) {
         if (owned) { label = 'مختار'; disabled = true; }
-        else if (it.price === 0) { label = 'اختاري'; }
+        else if (unlocked || it.price === 0) { label = 'اختاري'; }
         else { label = '<bdi dir="ltr">' + it.price + '</bdi> عملة'; disabled = wallet.coins < it.price; }
       } else {
         label = '<bdi dir="ltr">' + it.price + '</bdi> عملة';
@@ -1525,9 +1542,10 @@ function renderShop() {
 
 function buy(it) {
   if (it.skin) {
-    if (it.price > 0 && wallet.owned.skin !== it.skin) {
+    if (!hasSkin(it.skin)) {
       if (wallet.coins < it.price) return;
       wallet.coins -= it.price;
+      wallet.owned.skins.push(it.skin);
     }
     wallet.owned.skin = it.skin;
     if (Game.p) Game.p.sp = SKIN_SP[it.skin] || SP.coral;
@@ -1615,26 +1633,28 @@ function openShop(from) {
 /* =========================================================
    المدخلات
    ========================================================= */
-function aimAt(cx, cy) {
+function aimAt(cx, cy, isTouch) {
   var r = cv.getBoundingClientRect();
   Game.aim.x = cx - r.left;
-  Game.aim.y = cy - r.top;
+  Game.aim.y = cy - r.top - (isTouch ? 24 : 0);
   Game.hasAim = true;
 }
 
-cv.addEventListener('pointerdown', function (e) { Snd.init(); aimAt(e.clientX, e.clientY); }, { passive: true });
+cv.addEventListener('pointerdown', function (e) { Snd.init(); aimAt(e.clientX, e.clientY, e.pointerType === 'touch'); }, { passive: true });
 cv.addEventListener('pointermove', function (e) {
-  if (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) aimAt(e.clientX, e.clientY);
+  if (e.pointerType === 'mouse' || e.buttons || e.pressure > 0) aimAt(e.clientX, e.clientY, e.pointerType === 'touch');
 }, { passive: true });
 
 window.addEventListener('keydown', function (e) {
   var k = e.key;
   Game.keys[k] = true;
-  if (k === ' ' || k === 'p' || k === 'P') {
+  if (k === ' ' || k === 'p' || k === 'P' || k === 'Escape') {
     e.preventDefault();
     if (Game.state === 'playing') pauseGame();
     else if (Game.state === 'paused') resumeGame();
+    else if (k === ' ' && (Game.state === 'start' || Game.state === 'over')) startGame();
   }
+  if (k === 'm' || k === 'M') { $('bSound').click(); }
   if (k === 'Enter') {
     if (Game.state === 'start' || Game.state === 'over') { startGame(); }
   }
@@ -1729,7 +1749,7 @@ function loop(now) {
   var dt = Math.min(0.048, (now - lastT) / 1000);
   lastT = now;
   if (Game.state === 'playing') update(dt);
-  else idle(dt);
+  else if (Game.state !== 'paused') idle(dt);
   render();
   requestAnimationFrame(loop);
 }
@@ -1738,6 +1758,7 @@ function loop(now) {
    تشغيل
    ========================================================= */
 function boot() {
+  if (window.parent !== window || /[?&]embed=1/.test(location.search)) document.documentElement.dataset.embed = '1';
   resize();
   resetRun();
   refreshHUD();
