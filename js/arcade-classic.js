@@ -262,6 +262,9 @@
     var root = (desk.closest && desk.closest(".sh-desk")) || desk;
     var frame = root.querySelector("iframe") || document.querySelector("iframe");
     if (!frame) return;
+    /* Built-in street.js games already mount inside a fullscreen overlay with
+       their own top "↩ رجوع للمحل" header bar; hiding siblings hid that button. */
+    if (frame.closest && frame.closest(".gr-b")) return;
     if (!root.contains(frame)) root = document.body;
     var hidden = [];
     var node = frame;
@@ -272,6 +275,7 @@
       for (var i = 0; i < sibs.length; i++) {
         var c = sibs[i];
         if (c === node || c.style.display === "none") continue;
+        if (c.querySelector && c.querySelector('[data-close],a[href*="place=arcade"]')) continue;
         hidden.push(c);
         c.style.display = "none";
       }

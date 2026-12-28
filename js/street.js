@@ -28713,20 +28713,24 @@ function tf(e, t) {
   }
   function p(w, L) {
     g();
-    let q = c();
     ((r = wt(
       "div",
-      "position:absolute;left:0;top:0;width:100%;max-width:100vw;box-sizing:border-box;z-index:30;background:linear-gradient(#0d0a18,#07080d);color:#fff;direction:rtl;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;" +
+      "position:fixed;inset:0;width:100vw;height:100dvh;max-width:100vw;box-sizing:border-box;z-index:2147483600;background:linear-gradient(#0d0a18,#07080d);color:#fff;direction:rtl;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;" +
         Gc,
     )),
-      (r.style.height = q.h + "px"));
-    let B = wt("div", "width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;flex-shrink:0");
+      r.setAttribute("data-gr-game-ov", "1"));
+    let B = wt(
+      "div",
+      "width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));gap:8px;flex-shrink:0;background:#101623;border-bottom:1px solid #263244;min-height:52px",
+    );
+    B.setAttribute("data-gr-game-bar", "1");
     B.innerHTML = '<div style="font-weight:900;font-size:14px;line-height:1.4;color:#e6d9ff;min-width:0;flex:1;overflow-wrap:anywhere">' + w + "</div>";
     let Y = wt(
       "button",
-      bi + "padding:8px 12px;flex-shrink:0;white-space:nowrap;font-size:13px",
+      bi + "border:2px solid #7fd6c4;background:rgba(9,22,20,.93);color:#dcfff6;border-radius:18px;padding:7px 13px;min-height:38px;flex-shrink:0;white-space:nowrap;font-size:13px",
       "\u21A9 \u0631\u062C\u0648\u0639 \u0644\u0644\u0645\u062D\u0644",
     );
+    Y.setAttribute("data-gr-game-back", "1");
     ((Y.type = "button"),
       Y.addEventListener("click", () => {
         (g(), L && L());
@@ -29215,10 +29219,14 @@ function tf(e, t) {
   }
   function M(w, L, q, B) {
     let Y = p(L, B);
-    Y.style.padding = "0";
-    let Q = Math.max(320, c().h - 58),
-      G = document.createElement("iframe");
-    ((G.style.cssText = "width:100%;height:" + Q + "px;border:0;flex-shrink:0;display:block;background:#0c1119"), G.setAttribute("allow", "autoplay"));
+    ((Y.style.padding = "0"),
+      (Y.style.flex = "1 1 0%"),
+      (Y.style.minHeight = "0"),
+      (Y.style.width = "100%"),
+      (Y.style.overflow = "hidden"),
+      r && (r.style.overflow = "hidden"));
+    let G = document.createElement("iframe");
+    ((G.style.cssText = "width:100%;height:100%;flex:1;min-height:0;border:0;display:block;background:#0c1119"), G.setAttribute("allow", "autoplay"));
     let ee = () => {
         G.srcdoc = Zp[w];
       },
@@ -29337,7 +29345,7 @@ function tf(e, t) {
         (Q.type = "button"),
         Q.addEventListener("click", () =>
           Y.run(() => {
-            N(w, L);
+            hubApi.renderHub(w, L);
           }),
         ),
         B.appendChild(Q));
@@ -29347,7 +29355,7 @@ function tf(e, t) {
       w.querySelector("[data-out]").addEventListener("click", L.onExit),
       w.querySelector("[data-wallet]").addEventListener("click", u));
   }
-  return {
+  let hubApi = {
     renderHub: N,
     closeAll() {
       (g(), l());
@@ -29369,6 +29377,7 @@ function tf(e, t) {
     isOpen: () => !!r,
     _chessSolve() {},
   };
+  return hubApi;
 }
 var pa =
     "box-sizing:border-box;min-width:0;font-family:inherit;cursor:pointer;border-radius:12px;border:1px solid #3a4150;background:#0f141c;color:#fff;font-weight:800;font-size:14px;padding:10px 12px;",
